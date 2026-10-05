@@ -18,7 +18,7 @@ def _code(s: str) -> str:
 
 
 def tree_report(plans: list[FilePlan], refs: dict, inline: list, other_inline: dict, validated: bool,
-                mapped_files: set, sl_name: str, ns_name: str, comps=None) -> str:
+                mapped_files: set, sl_name: str, ns_name: str, comps=None, scoped_plan=None) -> str:
     L: list[str] = []
     a = L.append
     a("# Tree swaps (B1)")
@@ -202,6 +202,30 @@ def tree_report(plans: list[FilePlan], refs: dict, inline: list, other_inline: d
           "`beehives`, `boulder`/`ice_sheet`/`icebergs`, `creaking_hearts`, `magma_blocks_*`. Say if one of these should follow the new trees too.")
         a("")
 
+    # ------------------------------------------------ scoped swaps
+    if scoped_plan and scoped_plan.items:
+        a("## Biome-scoped swaps (new species on Still Life's own shapes)")
+        a("")
+        a("Still Life's bushes and some trees are generic filler used in dozens of biomes, so these are **not** swapped globally. Each item transforms the "
+          "source tree/bush like any other swap (Still Life's shape, the species' Nature's Spirit blocks), makes a copy of Still Life's placed feature "
+          "(same placement) pointing at it, and rewrites only the listed biome group files. Nature's Spirit's own tree shapes are never used.")
+        a("")
+        for it in scoped_plan.items:
+            a(f"### {it.id}")
+            a("")
+            a(f"{it.note}")
+            a("")
+            a(f"- Sources (Still Life shapes): " + ", ".join(f"`{s}`" for s in it.sources))
+            a(f"- Blocks: log `{it.log}`, wood `{it.wood}`, leaves " + ", ".join(f"`{b}` x{w}" for b, w in it.leaves))
+            a(f"- Group files rewritten (references replaced): " + (", ".join(f"`{g}` ({c})" for g, c in sorted(it.replaced.items())) or "none"))
+            miss = [g for g in it.groups if g not in it.replaced]
+            if miss:
+                a(f"- Listed but containing none of the sources (left untouched): " + ", ".join(f"`{g}`" for g in miss))
+            for src, fp in it.plans:
+                r = fp.variants[0].result
+                a(f"- `{src}`: " + ", ".join(f"{s.from_name.split(':',1)[1]} -> {s.to_name.split(':',1)[1]}" for s in {(x.from_name, x.to_name): x for x in r.subs}.values()))
+            a("")
+
     # ------------------------------------------------ references / inline copies
     a("## Where Still Life uses these trees")
     a("")
@@ -241,6 +265,7 @@ CATEGORY_TITLES = {
     "flowers": "Flowers",
     "succulents_desert": "Succulents and other desert plants",
     "cold_vegetation": "Cold vegetation (red moss, tundra vegetation)",
+    "ground_stone": "Ground and stone (Nature's Spirit rocks, boulders, surface 'cliffs', plus this mod's own sandy-soil and red-moss patches)",
     "mushrooms": "Mushrooms (polypore, shiitake)",
 }
 CATEGORY_RATIONALE = {
@@ -275,8 +300,8 @@ def vegetation_report(features: dict, cfg: dict, sets: dict, missing: list, unkn
     exc = [f for f in features.values() if f.category in veg.EXCLUDE_CATEGORIES]
     used = [f for f in inc if f.sources]
     enabled = [f for f in features.values() if f.enabled]
-    skipped = [f for f in inc if f.skip_reason and f.sources]
-    unused = [f for f in features.values() if not f.sources and f.category in veg.INCLUDE_CATEGORIES + ["ambiguous"]]
+    skipped = [f for f in inc if f.skip_reason and f.skip_reason != veg.ALLOW_SKIP and f.sources]
+    unused = [f for f in features.values() if not f.sources and not f.enabled and f.category in veg.INCLUDE_CATEGORIES + ["ambiguous"]]
     nbiomes = lambda f: len({b for s in f.sets for b in sets.get(s, [])})
 
     a("# Vegetation plan (B2)")
@@ -328,7 +353,7 @@ def vegetation_report(features: dict, cfg: dict, sets: dict, missing: list, unkn
             a("No NS placed feature exists for polypore or shiitake - see decision 1.")
             a("")
             continue
-        fs = [f for f in fs if f.sources and not f.skip_reason]
+        fs = [f for f in fs if f.enabled]
         if not fs:
             a("None.")
             a("")
@@ -381,13 +406,20 @@ def vegetation_report(features: dict, cfg: dict, sets: dict, missing: list, unkn
     # ---------------------------------------------------------- excluded
     a("## Excluded features")
     a("")
-    for cat, title in [("trees_bushes", "Trees and bushes"), ("ground_stone", "Ground and stone (rocks, cliffs, layers, ores, chert, travertine, kaolin, terracotta, sand layers)"),
-                       ("terrain", "Terrain-altering (water, ponds, deltas, springs, fixers, snow patch)"), ("other", "Other (pumpkins, bamboo)")]:
+    for cat, title in [("trees_bushes", "Trees and bushes (Nature's Spirit shapes are never used; trees/bushes are done with Still Life shapes in tree_swaps.md)"),
+                       ("terrain", "Terrain-altering (water, ponds, deltas, springs, fixers, snow patch, ice)"), ("other", "Other (pumpkins, bamboo)")]:
         fs = [f for f in exc if f.category == cat]
         a(f"### {title} - {len(fs)}")
         a("")
         a(", ".join(f"`{f.id.split(':',1)[1]}`" for f in fs) or "none")
         a("")
+    ng = [f for f in features.values() if f.category == "ground_stone" and not f.enabled and f.id.startswith("natures_spirit:")]
+    a(f"### Ground and stone not selected - {len(ng)}")
+    a("")
+    a("Left out on purpose: the NS ores (Still Life has its own), the kaolin/terracotta/chert **layers** (they overwrite whole strata and would fight Still Life's own "
+      "painted-desert layering), `grass_on_sandy_soil` (replaced by this mod's own soil patches), chalk, pink-sandstone and terracotta cliffs (their ground blocks "
+      "don't exist in Still Life), granite rock (unused by NS), `kaolin_rock`, sand layers. " + ", ".join(f"`{f.id.split(':',1)[1]}`" for f in ng) + ".")
+    a("")
 
     # ---------------------------------------------------------- unused
     a("## Include-category features no NS biome uses")
@@ -419,13 +451,22 @@ def vegetation_report(features: dict, cfg: dict, sets: dict, missing: list, unkn
     # ---------------------------------------------------------- planned modifiers
     a("## Planned biome modifiers")
     a("")
-    a(f"{len(groups)} modifiers (one per category per target biome set), each `neoforge:add_features` at `vegetal_decoration`:")
+    a(f"{len(groups)} modifiers (one per category, target biome set and decoration step), each `neoforge:add_features`. Plants use `vegetal_decoration`; "
+      f"ground features use the step Nature's Spirit itself uses (surface 'cliffs' `raw_generation`, this mod's soil/moss patches `surface_structures`, so the plants that need them come after).")
     a("")
     a("Multi-set targets are named `mix_<hash>` (readable names would exceed Windows path limits); each line lists its sets and features.")
     a("")
-    for (cat, sets_), fids in sorted(groups.items(), key=lambda kv: (kv[0][0], veg.target_name(list(kv[0][1])))):
-        a(f"- `{cat}/{veg.target_name(list(sets_))}` -> " + " + ".join(sets_) + f" ({len({b for s in sets_ for b in sets.get(s, [])})} biomes): " + ", ".join(f"`{x.split(':',1)[1]}`" for x in fids))
+    for (cat, sets_, step), fids in sorted(groups.items(), key=lambda kv: (kv[0][0], veg.target_name(list(kv[0][1])), kv[0][2])):
+        a(f"- `{cat}/{veg.target_name(list(sets_))}` [{veg.STEP_NAMES[step]}] -> " + " + ".join(sets_) + f" ({len({b for s in sets_ for b in sets.get(s, [])})} biomes): " + ", ".join(f"`{x.split(':',1)[1]}`" for x in fids))
     a("")
+    pcs = cfg.get("patches", [])
+    if pcs and cfg.get("enabled", True):
+        a("## Generated ground patches")
+        a("")
+        for p in pcs:
+            a(f"- **{p['id']}**: `minecraft:disk` of `{p['block']}` (radius {p['radius'][0]}-{p['radius'][1]}) replacing {', '.join(x.split(':',1)[1] for x in p['replace'])}, "
+              f"one attempt per chunk with chance 1/{p['rarity']}, in {' + '.join(p['sets'])}. {p.get('_note','')}")
+        a("")
 
     # ---------------------------------------------------------- appendices
     a("## Appendix A: biome sets")

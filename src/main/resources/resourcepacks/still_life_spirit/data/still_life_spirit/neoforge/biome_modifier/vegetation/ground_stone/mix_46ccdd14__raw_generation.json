@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:targets/mix_46ccdd14",
+  "features": [
+    "natures_spirit:andesite_cliff",
+    "natures_spirit:granite_cliff",
+    "natures_spirit:stone_cliff"
+  ],
+  "step": "raw_generation"
+}

@@ -7,14 +7,14 @@ from __future__ import annotations
 
 import hashlib
 import re
-from collections import OrderedDict, defaultdict
+from collections import Counter, OrderedDict, defaultdict
 from dataclasses import dataclass, field
 
 from common import PACK_NAMESPACE, Jar
 
 NS_DATA = "data/natures_spirit/"
-INCLUDE_CATEGORIES = ["wetland", "grasses_ferns", "flowers", "succulents_desert", "cold_vegetation", "mushrooms"]
-EXCLUDE_CATEGORIES = ["trees_bushes", "ground_stone", "terrain", "other"]
+INCLUDE_CATEGORIES = ["wetland", "grasses_ferns", "flowers", "succulents_desert", "cold_vegetation", "mushrooms", "ground_stone"]
+EXCLUDE_CATEGORIES = ["trees_bushes", "terrain", "other"]
 STEP_NAMES = ["raw_generation", "lakes", "local_modifications", "underground_structures", "surface_structures",
               "strongholds", "underground_ores", "underground_decoration", "fluid_springs", "vegetal_decoration", "top_layer_modification"]
 
@@ -110,6 +110,7 @@ class Feature:
     risks: list = field(default_factory=list)
     skip_reason: str = ""
     enabled: bool = False
+    step: int = 9                                      # decoration step: the one NS itself uses (most common over its biomes)
 
 
 def classify(data: NsData, cfg: dict) -> dict[str, Feature]:
@@ -139,6 +140,10 @@ def classify(data: NsData, cfg: dict) -> dict[str, Feature]:
             for ft in feats:
                 if isinstance(ft, str) and ft in out:
                     out[ft].sources.append((bname, step))
+    for f in out.values():
+        # plants always go in vegetal_decoration (as specified); only the ground/stone features keep the step NS itself uses
+        if f.sources and f.category == "ground_stone":
+            f.step = Counter(s for _, s in f.sources).most_common(1)[0][0]
     return out
 
 
@@ -180,6 +185,9 @@ def expand_sets(cfg: dict, sl: Jar) -> tuple[dict[str, list[str]], list[str]]:
     return sets, missing
 
 
+ALLOW_SKIP = "not on the allow list"
+
+
 def assign_targets(features: dict[str, Feature], cfg: dict, sets: dict[str, list[str]], ns_biomes: set[str]) -> list[str]:
     analogs = cfg["ns_biome_analogs"]
     unknown = sorted(ns_biomes - set(analogs))
@@ -205,9 +213,11 @@ def assign_targets(features: dict[str, Feature], cfg: dict, sets: dict[str, list
         if allow is not None:
             # curated mode: only listed features, optionally with their own (narrower) target sets
             if f.id not in allow:
-                f.skip_reason = f.skip_reason or "not on the allow list"
-            elif allow[f.id]:
-                f.sets = list(allow[f.id])
+                f.skip_reason = f.skip_reason or ALLOW_SKIP
+            else:
+                included = True
+                if allow[f.id]:
+                    f.sets = list(allow[f.id])
         f.enabled = bool(included and f.sets and not f.skip_reason)
     return unknown
 
@@ -233,8 +243,11 @@ def analyse_risks(data: NsData, features: dict[str, Feature]) -> None:
                 members = data.block_tags.get(p[1:], [])
                 if not any(m.startswith("minecraft:") or m.startswith("#minecraft:") for m in members):
                     ns_only.append(p)
-        if ns_only:
-            f.risks.append("NO-OP RISK: needs NS-only block " + ", ".join(f"`{x}`" for x in ns_only) + " (Still Life never generates it, so this would silently place nothing)")
+        vanilla_ok = any(p.startswith("minecraft:") or p.startswith("#minecraft:") for p in needed)
+        if ns_only and not vanilla_ok:
+            f.risks.append("NO-OP RISK: needs NS-only block " + ", ".join(f"`{x}`" for x in ns_only) + " (Still Life never generates it unless this mod's ground patches do)")
+        elif ns_only:
+            f.risks.append("also accepts NS blocks " + ", ".join(f"`{x}`" for x in ns_only) + " (optional)")
         for p in needed:
             if p == "minecraft:grass_block":
                 f.risks.append("only places on `grass_block`")
@@ -291,16 +304,40 @@ def target_name(sets_: list[str]) -> str:
 
 
 def plan_modifiers(features: dict[str, Feature]) -> "OrderedDict[tuple, list]":
-    """(category, sorted sets tuple) -> [placed feature ids]; one modifier each."""
+    """(category, sorted sets tuple, step) -> [placed feature ids]; one modifier each."""
     groups: "OrderedDict[tuple, list]" = OrderedDict()
     for pid in sorted(features):
         f = features[pid]
         if not f.enabled:
             continue
-        groups.setdefault((f.category, tuple(sorted(f.sets))), []).append(pid)
+        groups.setdefault((f.category, tuple(sorted(f.sets)), f.step), []).append(pid)
     return groups
 
 
-def modifier_json(category: str, sets_: tuple, feature_ids: list) -> dict:
+def modifier_json(category: str, sets_: tuple, feature_ids: list, step: int = 9) -> dict:
     biomes = f"#{PACK_NAMESPACE}:sets/{sets_[0]}" if len(sets_) == 1 else f"#{PACK_NAMESPACE}:targets/{target_name(list(sets_))}"
-    return OrderedDict(type="neoforge:add_features", biomes=biomes, features=list(feature_ids), step="vegetal_decoration")
+    return OrderedDict(type="neoforge:add_features", biomes=biomes, features=list(feature_ids), step=STEP_NAMES[step])
+
+
+# ---------------------------------------------------------------- our own ground patches (sandy soil, red moss)
+
+def plan_patches(cfg: dict) -> tuple[dict, dict, list]:
+    """Disk features that put Nature's Spirit ground blocks back in small patches (they only came from NS surface rules, which are gone).
+    Returns (configured, placed, features) where features are pseudo placed-feature entries for the shared modifier planner."""
+    configured, placed, feats = OrderedDict(), OrderedDict(), []
+    for p in cfg.get("patches", []):
+        cj = OrderedDict(type="minecraft:disk", config=OrderedDict(
+            half_height=1,
+            radius={"type": "minecraft:uniform", "min_inclusive": p["radius"][0], "max_inclusive": p["radius"][1]},
+            state_provider={"fallback": {"type": "minecraft:simple_state_provider", "state": {"Name": p["block"]}}, "rules": []},
+            target={"type": "minecraft:matching_blocks", "blocks": list(p["replace"])}))
+        configured[f"ground/{p['id']}"] = cj
+        placed[f"ground/{p['id']}"] = OrderedDict(
+            feature=f"{PACK_NAMESPACE}:ground/{p['id']}",
+            placement=[{"type": "minecraft:rarity_filter", "chance": p["rarity"]}, {"type": "minecraft:in_square"},
+                       {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 0},
+                       {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"}, {"type": "minecraft:biome"}])
+        f = Feature(f"{PACK_NAMESPACE}:ground/{p['id']}", "ground_stone", "generated ground patch", sets=list(p["sets"]), step=p["step"], enabled=True)
+        f.placement = f"1/{p['rarity']}, radius {p['radius'][0]}-{p['radius'][1]}"
+        feats.append(f)
+    return configured, placed, feats

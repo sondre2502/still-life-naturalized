@@ -152,8 +152,50 @@
       "files": ["pink_trumpet_tree"],
       "log": "natures_spirit:wisteria_log",
       "wood": "natures_spirit:wisteria_wood",
-      "leaves": [{"block": "natures_spirit:pink_wisteria_leaves", "weight": 1}],
-      "ns_tree": "natures_spirit:pink_wisteria_tree"
+      "leaves": [
+        {"block": "natures_spirit:pink_wisteria_leaves", "weight": 2},
+        {"block": "natures_spirit:white_wisteria_leaves", "weight": 1},
+        {"block": "natures_spirit:purple_wisteria_leaves", "weight": 1},
+        {"block": "natures_spirit:blue_wisteria_leaves", "weight": 1}
+      ],
+      "ns_trees": {
+        "natures_spirit:pink_wisteria_leaves": "natures_spirit:pink_wisteria_tree",
+        "natures_spirit:white_wisteria_leaves": "natures_spirit:white_wisteria_tree",
+        "natures_spirit:purple_wisteria_leaves": "natures_spirit:purple_wisteria_tree",
+        "natures_spirit:blue_wisteria_leaves": "natures_spirit:blue_wisteria_tree"
+      }
     }
-  }
+  },
+  "scoped": [
+    {
+      "id": "aspen_bush",
+      "_note": "Still Life's birch bushes become aspen shrubs (aspen leaves, about 1 in 4 yellow) only in the aspen biomes' groups.",
+      "sources": ["bushes/birch_bush", "bushes/birch_bush_small"],
+      "log": "natures_spirit:aspen_log",
+      "wood": "natures_spirit:aspen_wood",
+      "leaves": [
+        {"block": "natures_spirit:aspen_leaves", "weight": 3},
+        {"block": "natures_spirit:yellow_aspen_leaves", "weight": 1}
+      ],
+      "groups": ["aspen_parkland", "aspen_prairie", "aspen_prairie_shrubs", "aspen_swamp", "aspen_taiga", "aspen_taiga_additional", "aspen_woods"]
+    },
+    {
+      "id": "palo_verde",
+      "_note": "Desert acacias and acacia shrubs become palo verde, only in the semi-arid desert and desert-wetland groups (savanna acacias stay).",
+      "sources": ["trees/acacia", "bushes/acacia_bush_big"],
+      "log": "natures_spirit:palo_verde_log",
+      "wood": "natures_spirit:palo_verde_wood",
+      "leaves": [{"block": "natures_spirit:palo_verde_leaves", "weight": 1}],
+      "groups": ["semiarid_desert", "semiarid_bushes", "desert_wetlands"]
+    },
+    {
+      "id": "saxaul",
+      "_note": "Still Life's dead desert trees get saxaul wood (gnarled desert tree) in the desert groups only; mire and marl-prairie dead trees stay.",
+      "sources": ["trees/dead_tree"],
+      "log": "natures_spirit:saxaul_log",
+      "wood": "natures_spirit:saxaul_wood",
+      "leaves": [{"block": "natures_spirit:saxaul_leaves", "weight": 1}],
+      "groups": ["desert_vegetation", "semiarid_desert"]
+    }
+  ]
 }

@@ -7,7 +7,7 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "Still Life: Spirit"
 authors = "personal"
-description = '''Personal integration: Still Life's tree shapes re-skinned with Nature's Spirit wood, leaves and tree features, matching fallen logs, and a small set of wetland plants. Not for redistribution.'''
+description = '''Personal integration: Still Life's tree shapes re-skinned with Nature's Spirit wood, leaves and tree features, matching fallen logs, extra species on Still Life shapes (wisteria colours, aspen shrubs, palo verde, saxaul), wetland plants and Nature's Spirit ground/stone accents. Not for redistribution.'''
 
 [[dependencies."${mod_id}"]]
 modId = "neoforge"

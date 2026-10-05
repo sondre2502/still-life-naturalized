@@ -39,7 +39,7 @@ Block validation against the registry report: **ON - every substituted state che
 | `palm_crown` | coconut | `minecraft:disk` | `coconut_log` | `coconut_wood` | coconut_leaves x1 | 54 | - | - |
 | `juniper` | sugi | `minecraft:random_patch` | `sugi_log` | `sugi_wood` | sugi_leaves x1 | 3 | - | - |
 | `mopane` | ghaf | `minecraft:tree` | `ghaf_log` | `ghaf_wood` | ghaf_leaves x1 | 2 | - | - |
-| `pink_trumpet_tree` | wisteria | `minecraft:simple_random_selector` | `wisteria_log` | `wisteria_wood` | pink_wisteria_leaves x1 | 12 | - | wisteria_vines_tree_decorator |
+| `pink_trumpet_tree` | wisteria | `minecraft:simple_random_selector` | `wisteria_log` | `wisteria_wood` | pink_wisteria_leaves x2, white_wisteria_leaves x1, purple_wisteria_leaves x1, blue_wisteria_leaves x1 | 12 | 4 | wisteria_vines_tree_decorator |
 
 All other Still Life trees (including everything in `fallen/` and `snowy/`) stay vanilla and are not touched.
 
@@ -358,6 +358,8 @@ Unchanged blocks: `minecraft:air` x1, `minecraft:dirt` x1.
 
 Wrapper `minecraft:simple_random_selector` - rough match for pink_trumpet_tree. Overrides `data/still_life/worldgen/configured_feature/cf_foliage/trees/pink_trumpet_tree.json`.
 
+**Colour per tree:** the file becomes a `simple_random_selector` over 5 entries pointing at 4 generated copies (`pink_wisteria_leaves` x2, `white_wisteria_leaves` x1, `purple_wisteria_leaves` x1, `blue_wisteria_leaves` x1) at `still_life_spirit:trees/pink_trumpet_tree/<leaf>`. Copies differ only in the leaf block.
+
 | role | vanilla | -> | NS | n | where | notes |
 |---|---|---|---|---|---|---|
 | leaves | `minecraft:cherry_leaves`{distance=7, persistent=false, waterlogged=false} | -> | `natures_spirit:pink_wisteria_leaves`{distance=7, persistent=false, waterlogged=false} | 4 | decorators.block_provider | decorator |
@@ -366,7 +368,13 @@ Wrapper `minecraft:simple_random_selector` - rough match for pink_trumpet_tree. 
 
 Unchanged blocks: `minecraft:rooted_dirt` x4.
 
-NS decorators added, from `natures_spirit:pink_wisteria_tree`: `wisteria_vines_tree_decorator` (0.45).
+NS decorators added (`pink_wisteria_leaves` copy), from `natures_spirit:pink_wisteria_tree`: `wisteria_vines_tree_decorator` (0.45).
+
+NS decorators added (`white_wisteria_leaves` copy), from `natures_spirit:white_wisteria_tree`: `wisteria_vines_tree_decorator` (0.45).
+
+NS decorators added (`purple_wisteria_leaves` copy), from `natures_spirit:purple_wisteria_tree`: `wisteria_vines_tree_decorator` (0.45).
+
+NS decorators added (`blue_wisteria_leaves` copy), from `natures_spirit:blue_wisteria_tree`: `wisteria_vines_tree_decorator` (0.45).
 
 ## Block-id strings (predicates, `muddy_roots_in`)
 
@@ -390,13 +398,46 @@ These are not trees, but they look for the vanilla logs/leaves of the trees we r
 
 - **`placed_feature/pf_foliage/trees/palm_crown`** (marker rename, 37 predicate lists): `minecraft:oak_wood` -> `natures_spirit:coconut_wood`. Still Life's palms place `oak_wood` markers and this separate placed feature scans for them to finish the crown; without the rename, palms near chunk edges end up with no crown or half a crown.
 - **`placed_feature/pf_foliage/trees/palm_crown_additional`** (marker rename, 37 predicate lists): `minecraft:oak_wood` -> `natures_spirit:coconut_wood`. Still Life's palms place `oak_wood` markers and this separate placed feature scans for them to finish the crown; without the rename, palms near chunk edges end up with no crown or half a crown.
-- **`placed_feature/pf_foliage/ground/leaf_litter_normal`** (tree vicinity, 12 predicate lists): vanilla logs/leaves already listed stay; 27 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
-- **`placed_feature/pf_foliage/ground/leaf_litter_rare`** (tree vicinity, 12 predicate lists): vanilla logs/leaves already listed stay; 27 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
-- **`configured_feature/cf_terrain/forest/podzol_patches`** (tree vicinity, 15 predicate lists): vanilla logs/leaves already listed stay; 27 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
-- **`configured_feature/cf_terrain/forest/coarse_dirt_patches`** (tree vicinity, 16 predicate lists): vanilla logs/leaves already listed stay; 27 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
-- **`configured_feature/cf_terrain/forest/rooted_dirt_patches`** (tree vicinity, 15 predicate lists): vanilla logs/leaves already listed stay; 27 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
+- **`placed_feature/pf_foliage/ground/leaf_litter_normal`** (tree vicinity, 12 predicate lists): vanilla logs/leaves already listed stay; 30 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
+- **`placed_feature/pf_foliage/ground/leaf_litter_rare`** (tree vicinity, 12 predicate lists): vanilla logs/leaves already listed stay; 30 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
+- **`configured_feature/cf_terrain/forest/podzol_patches`** (tree vicinity, 15 predicate lists): vanilla logs/leaves already listed stay; 30 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
+- **`configured_feature/cf_terrain/forest/coarse_dirt_patches`** (tree vicinity, 16 predicate lists): vanilla logs/leaves already listed stay; 30 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
+- **`configured_feature/cf_terrain/forest/rooted_dirt_patches`** (tree vicinity, 15 predicate lists): vanilla logs/leaves already listed stay; 30 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
 
 Looked at and **left alone** (they tie to specific vanilla woods, not 'any tree'): `vines`, `spanish_moss*`, `hanging_vines*`, `banyan_roots`, `beehives`, `boulder`/`ice_sheet`/`icebergs`, `creaking_hearts`, `magma_blocks_*`. Say if one of these should follow the new trees too.
+
+## Biome-scoped swaps (new species on Still Life's own shapes)
+
+Still Life's bushes and some trees are generic filler used in dozens of biomes, so these are **not** swapped globally. Each item transforms the source tree/bush like any other swap (Still Life's shape, the species' Nature's Spirit blocks), makes a copy of Still Life's placed feature (same placement) pointing at it, and rewrites only the listed biome group files. Nature's Spirit's own tree shapes are never used.
+
+### aspen_bush
+
+Still Life's birch bushes become aspen shrubs (aspen leaves, about 1 in 4 yellow) only in the aspen biomes' groups.
+
+- Sources (Still Life shapes): `bushes/birch_bush`, `bushes/birch_bush_small`
+- Blocks: log `natures_spirit:aspen_log`, wood `natures_spirit:aspen_wood`, leaves `natures_spirit:aspen_leaves` x3, `natures_spirit:yellow_aspen_leaves` x1
+- Group files rewritten (references replaced): `aspen_parkland` (2), `aspen_prairie` (3), `aspen_prairie_shrubs` (3), `aspen_swamp` (2), `aspen_taiga` (2), `aspen_taiga_additional` (2), `aspen_woods` (2)
+- `bushes/birch_bush`: birch_leaves -> aspen_leaves, oak_log -> aspen_log
+- `bushes/birch_bush_small`: oak_log -> aspen_log, birch_leaves -> aspen_leaves
+
+### palo_verde
+
+Desert acacias and acacia shrubs become palo verde, only in the semi-arid desert and desert-wetland groups (savanna acacias stay).
+
+- Sources (Still Life shapes): `trees/acacia`, `bushes/acacia_bush_big`
+- Blocks: log `natures_spirit:palo_verde_log`, wood `natures_spirit:palo_verde_wood`, leaves `natures_spirit:palo_verde_leaves` x1
+- Group files rewritten (references replaced): `desert_wetlands` (2), `semiarid_bushes` (2), `semiarid_desert` (2)
+- `trees/acacia`: acacia_leaves -> palo_verde_leaves, acacia_log -> palo_verde_log
+- `bushes/acacia_bush_big`: acacia_leaves -> palo_verde_leaves, acacia_log -> palo_verde_log
+
+### saxaul
+
+Still Life's dead desert trees get saxaul wood (gnarled desert tree) in the desert groups only; mire and marl-prairie dead trees stay.
+
+- Sources (Still Life shapes): `trees/dead_tree`
+- Blocks: log `natures_spirit:saxaul_log`, wood `natures_spirit:saxaul_wood`, leaves `natures_spirit:saxaul_leaves` x1
+- Group files rewritten (references replaced): `desert_vegetation` (2), `semiarid_desert` (1)
+- `trees/dead_tree`: stripped_dark_oak_log -> saxaul_log
 
 ## Where Still Life uses these trees
 

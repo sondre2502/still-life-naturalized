@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:targets/mix_d1116a71",
+  "features": [
+    "natures_spirit:succulent_patch",
+    "natures_spirit:succulent_patch_2"
+  ],
+  "step": "vegetal_decoration"
+}

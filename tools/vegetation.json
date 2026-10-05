@@ -164,7 +164,7 @@
   "enabled": true,
 
   "allow": {
-    "_note": "0.3.0 curated set: wetland plants only, plus five low-density flowers/plants each limited to ONE biome family. Everything else (all grass and fern patches, other flowers, succulents, cacti) stays off. null = the feature's default analog sets.",
+    "_note": "0.4.0 curated set. Wetland plants, five low-density single-biome plants, the succulents and tundra plants that live on this mod's own ground patches, and a conservative selection of Nature's Spirit stone/rock/cliff surface features. No grass or fern patches, no beach grass, no snow/ice features (a frost mod is in use). null = the feature's default analog sets; a list overrides them.",
     "natures_spirit:cattails_placed": null,
     "natures_spirit:patch_sedge_grass": null,
     "natures_spirit:patch_tall_sedge_grass": null,
@@ -172,19 +172,55 @@
     "natures_spirit:patch_azolla": null,
     "natures_spirit:patch_waterlily_noise": null,
     "natures_spirit:lotus_plant_placed": ["wetland_temperate", "wetland_cold", "wetland_warm"],
-    "natures_spirit:patch_beach_grass": null,
+
     "natures_spirit:flower_redwood_placed": ["temperate_rainforest"],
     "natures_spirit:flower_fir_placed": ["boreal_forest"],
     "natures_spirit:flower_tropical_woods": ["tropical_forest"],
     "natures_spirit:flower_xeric": ["mediterranean", "shrub_arid"],
-    "natures_spirit:rooted_desert_turnip_placed": ["desert_core"]
+    "natures_spirit:rooted_desert_turnip_placed": ["desert_core"],
+
+    "natures_spirit:succulent_patch": ["desert_core", "shrub_arid", "arid_highlands"],
+    "natures_spirit:succulent_patch_2": ["desert_core", "shrub_arid", "arid_highlands"],
+    "natures_spirit:patch_tundra_red_vegetation": ["tundra", "snowy_forest"],
+
+    "natures_spirit:stone_cliff": ["arid_highlands", "alpine_meadow"],
+    "natures_spirit:andesite_cliff": ["arid_highlands", "alpine_meadow"],
+    "natures_spirit:granite_cliff": ["arid_highlands", "alpine_meadow"],
+    "natures_spirit:kaolin_cliff": ["shrub_arid", "arid_highlands"],
+    "natures_spirit:chert_cliff": ["shrub_arid", "arid_highlands"],
+    "natures_spirit:travertine_cliff": ["shrub_arid", "arid_highlands"],
+    "natures_spirit:stone_rock": ["arid_highlands", "alpine_meadow"],
+    "natures_spirit:andesite_rock": ["arid_highlands", "alpine_meadow"],
+    "natures_spirit:stone_block_feature": ["arid_highlands", "alpine_meadow"],
+    "natures_spirit:andesite_block_feature": ["arid_highlands", "alpine_meadow"],
+    "natures_spirit:travertine_block_feature": ["desert_core", "shrub_arid"],
+    "natures_spirit:redwood_rock_placed": ["temperate_rainforest"]
   },
+
+  "patches": [
+    {
+      "id": "sandy_soil_patch",
+      "_note": "Nature's Spirit's sandy soil only ever came from its (removed) surface rules. Small disks of it on arid ground; the succulents above live on these.",
+      "block": "natures_spirit:sandy_soil",
+      "replace": ["minecraft:sand", "minecraft:red_sand", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:grass_block"],
+      "radius": [3, 6],
+      "rarity": 4,
+      "step": 4,
+      "sets": ["desert_core", "shrub_arid", "arid_highlands"]
+    },
+    {
+      "id": "red_moss_patch",
+      "_note": "Nature's Spirit's red moss only ever came from its (removed) surface rules. Small disks of it on cold ground; the red tundra plants above live on these.",
+      "block": "natures_spirit:red_moss_block",
+      "replace": ["minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:podzol", "minecraft:moss_block"],
+      "radius": [2, 5],
+      "rarity": 4,
+      "step": 4,
+      "sets": ["tundra", "snowy_forest"]
+    }
+  ],
 
   "include_ambiguous": [],
 
-  "skip": {
-    "natures_spirit:succulent_patch": "places only on natures_spirit:sandy_soil, which Still Life never generates (ground rules are out of scope) - would silently place nothing",
-    "natures_spirit:succulent_patch_2": "places only on natures_spirit:sandy_soil, which Still Life never generates (ground rules are out of scope) - would silently place nothing",
-    "natures_spirit:patch_tundra_red_vegetation": "places only on natures_spirit:red_moss_block, which Still Life never generates (ground rules are out of scope) - would silently place nothing"
-  }
+  "skip": {}
 }

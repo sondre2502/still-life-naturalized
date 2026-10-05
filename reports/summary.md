@@ -7,8 +7,8 @@ Personal-use only. Nature's Spirit is "All Rights Reserved" (its `mods.toml` say
 | file | what |
 |---|---|
 | `dist/natures_spirit-2.2.5-1.21.1-notb.jar` | Part A: Nature's Spirit without TerraBlender |
-| `dist/still_life_spirit-0.3.0.jar` | Part B, **current** (modid `still_life_spirit`) |
-| `dist/older/` | superseded: `0.1.0` (trees + 51 ground plants), `0.2.0` (trees only). Do not install alongside 0.3.0 |
+| `dist/still_life_spirit-0.4.0.jar` | Part B, **current** (modid `still_life_spirit`) |
+| `dist/older/` | superseded: `0.1.0`, `0.2.0`, `0.3.0`. Do not install alongside 0.4.0 |
 | `dist/natures_spirit-notb.patch` | the exact source change behind the Part A jar |
 | `still_life_spirit/` | Part B source, generator (`tools/`), reports, git history |
 | `reports/` | `tree_swaps.md`, `fallen_logs.md`, `vegetation_plan.md`, `test_checklist.md`, this file |
@@ -17,7 +17,11 @@ Personal-use only. Nature's Spirit is "All Rights Reserved" (its `mods.toml` say
 
 - **0.1.0:** replaced trees, joshua, NS tree decorators, plus 51 Nature's Spirit plant features.
 - **0.2.0:** trees only (all vegetation removed).
-- **0.3.0 (current):** your latest requests.
+- **0.4.0 (current):** "do everything to make it as good as it can be", with your constraints.
+  - **Removed:** beach grass. **Not added:** maple, the frosty leaf variants (frost mod), snow patches / ice fixers, and any Nature's Spirit tree *shape*: every tree, bush and shrub keeps Still Life's own shape and only takes Nature's Spirit blocks (the one exception is the joshua you asked for earlier).
+  - **New species on Still Life shapes, biome-scoped** (details and group files in `reports/tree_swaps.md`): wisteria in four colours on `pink_trumpet_tree` (pink 2 : white 1 : purple 1 : blue 1, one colour per tree); aspen shrubs (aspen leaves, some yellow) instead of birch bushes in the aspen biomes only; palo verde instead of acacia trees/shrubs in semi-arid deserts and desert wetlands only; saxaul on the dead desert trees. These do not swap the shared Still Life file (birch bushes appear in 110 biomes); instead only the listed per-biome group files are rewritten.
+  - **Ground and stone** (see below).
+- **0.3.0:** your previous requests.
   - **Maple and buried maple removed** from the swap (Still Life's own trees again).
   - **`bald_cypress` removed** from the swap (Still Life's own again); the NS cypress stays only on the Mediterranean `cypress`.
   - **Palm crowns fixed.** Cause: Still Life finishes palm crowns with a *separate* placed feature (`palm_crown`, plus `palm_crown_additional`) whose placement scans upward for the `oak_wood` markers that `palm_trunk` places. I had renamed the markers to `coconut_wood` in the tree files but not in those two placement files, so the finishing pass never found a palm (palms near chunk edges: no crown, or half a crown). Both files now look for the renamed marker. In a sky-platform test (80 runs of Still Life's palm group), runs where the crown pass succeeded went from 40 (original placement restored) to 63 with the fix.
@@ -29,11 +33,21 @@ Personal-use only. Nature's Spirit is "All Rights Reserved" (its `mods.toml` say
 
 Still Life's fallen logs copy the bark stand-in of the trees around them (pale oak log = douglas fir, stripped dark oak = fir, stripped pale oak = aspen, dark oak = larch, mangrove = mahogany, ...). Per biome, a fallen log whose bark block is used **only by replaced trees** in that biome is swapped for a fallen log made of that species' NS log; same `fallen_tree` config and placement, only the block changes (several species sharing a bark block: random pick). Where an unreplaced tree (spruce, oak, acacia, birch, beech, pine, balsa, and now maple) uses the same bark, Still Life's own fallen log stays. Result: **25 of 93** fallen-log placements swapped, in 18 biomes (coastal/old-growth/sparse/plain temperate rainforest, their highlands and wetlands, humid temperate beach, coniferous woodlands, aspen woodlands/taiga, cold taiga and clearings, larch woodlands, wooded highlands, Mediterranean wooded highlands, tropical and old-growth tropical rainforest). Mechanism: `neoforge:remove_features` (Still Life's feature) plus `neoforge:add_features` (ours). Biome by biome table: `reports/fallen_logs.md`. There are no fallen redwood, sugi, cedar or olive logs because Still Life's bark stand-ins for those are shared with unreplaced trees in the same biomes.
 
-## Plants (new, curated)
+## Ground and stone (0.4.0)
 
-`tools/vegetation.json` now has an `allow` list instead of everything:
-- **Wetland (8 features):** cattails, sedge grass, tall sedge grass, sedge grass in water, azolla, extra water lilies, lotus (lotus limited to the three wetland sets), and beach grass on warm beaches. Targets: the 22 marsh/fen/bog/mire/swamp/wetland/flooded biomes (+ 9 warm beaches for beach grass).
+Nature's Spirit's ground blocks (`sandy_soil`, `red_moss_block`) only ever came from its surface rules, which needed TerraBlender and its own biomes. Re-injecting surface rules means overriding Still Life's shared noise settings (fragile on every update), so this is done with **additive features only**:
+- **Sandy soil patches** and **red moss patches**: small `minecraft:disk` features of my own (radius 3-6 / 2-5, about one per 4 chunks) in arid sets (desert, shrub, arid highlands) and cold sets (tundra, snowy taiga), placed before the plants. The **succulents** (which need sandy soil) and the **red tundra plants** (which need red moss) are enabled on top of them.
+- **Surface 'cliffs'** (Nature's Spirit's stone/andesite/granite, kaolin/chert/travertine): these turned out to be painting features, not terrain reshaping: random stone-type patches on grass/dirt faces. Stone/andesite/granite on arid highlands and alpine meadows; kaolin/chert/travertine on arid shrubland and highlands. Placed in `raw_generation`, as Nature's Spirit does.
+- **Rocks and block features:** stone/andesite rocks and blocks on highlands and alpine meadows, travertine blocks in desert/shrub, mossy tuff `redwood_rock` in temperate rainforests.
+- **Left out on purpose:** the kaolin/terracotta/chert **layers** (they overwrite whole strata and would fight Still Life's painted deserts), chalk / pink sandstone / terracotta cliffs (their ground blocks don't exist in Still Life), NS ores, water deltas/ponds/springs, snow patches, ice fixers (frost mod).
+- This was only load-tested, not looked at: I can't judge visually how heavy the cliffs are in your world.
+
+## Plants (curated)
+
+`tools/vegetation.json` has an `allow` list instead of everything:
+- **Wetland (7 features):** cattails, sedge grass, tall sedge grass, sedge grass in water, azolla, extra water lilies, lotus (limited to the three wetland sets). Beach grass was removed in 0.4.0.
 - **Five single-biome plants:** bluebell/iris flowers in temperate rainforests, heather/allium flowers in boreal forest, bluet/gardenia flowers in tropical forests, anemone/iris/hibiscus in Mediterranean and arid shrubland, desert turnips in true deserts. All at Nature's Spirit's own density.
+- **Plus (0.4.0)** the succulents and the red tundra plants, which live on the new soil/moss patches.
 - **Nothing else:** no grass or fern patches, no other flowers. 7 biome modifiers. To trim: delete a line from `allow`; to add one, add it with the biome sets you want.
 
 ## Part A: Nature's Spirit without TerraBlender
@@ -54,7 +68,9 @@ Ground/surface rules, new trees or bushes, sapling growth, NS biomes, other addo
 
 ## Testing (honest status)
 
-On a NeoForge 21.1.255 dev server with exactly the jar set above (no TerraBlender):
+**0.4.0:** one fresh dev server boot with the full mod set: pack enabled, **0** problem lines in the log (all new features, modifiers, biome tags and rewritten group files load). No pregeneration or in-world checks, per your instruction; none of the new content (scoped trees, ground patches, cliffs, rocks) has been observed in generated terrain. The 0.3.0 notes below still apply to the parts carried over.
+
+On a NeoForge 21.1.255 dev server with exactly the jar set above (no TerraBlender), earlier versions:
 - **0.3.0 loads cleanly:** fresh world, the pack enabled, **0** problem lines in the log, including the `remove_features`/`add_features` modifiers and all generated features; 9,216 chunks generated with 0 problem lines. **But that area was almost entirely ocean for the test seed**, so it proves loading and no crashes, not what appears on land.
 - Palm second pass: see above (sky-platform test).
 - Earlier versions (same tree pack): about 3,300 tree placements with no crash; 67 far-chunk messages all from Still Life's own `huge_red_mushrooms` / `dry_grass_*` features.
