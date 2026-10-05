@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:sets/savanna",
+  "features": [
+    "natures_spirit:alluaudia_placed"
+  ],
+  "step": "vegetal_decoration"
+}

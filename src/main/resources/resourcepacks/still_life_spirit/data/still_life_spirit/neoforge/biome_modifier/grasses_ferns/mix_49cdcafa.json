@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:targets/mix_49cdcafa",
+  "features": [
+    "natures_spirit:patch_frigid_grass",
+    "natures_spirit:patch_tall_frigid_grass_2"
+  ],
+  "step": "vegetal_decoration"
+}

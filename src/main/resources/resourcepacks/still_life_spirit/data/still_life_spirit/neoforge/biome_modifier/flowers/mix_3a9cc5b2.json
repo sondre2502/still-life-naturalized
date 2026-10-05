@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:targets/mix_3a9cc5b2",
+  "features": [
+    "natures_spirit:flower_warm"
+  ],
+  "step": "vegetal_decoration"
+}

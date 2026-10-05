@@ -60,27 +60,46 @@ class FileCfg:
     leaves: list  # [(block, weight)]
     swap_decorator_leaves: bool
     note: str = ""
+    ns_trees: dict = field(default_factory=dict)         # leaf block (or "*") -> NS configured tree to take decorators from
+    ns_decorators: bool = False
+    exclude_decorators: list = field(default_factory=list)
+    replace_with: str | None = None                      # replace the whole file with a reference to this NS placed feature
 
 
 def load_cfgs(mapping: dict) -> dict[str, FileCfg]:
     defaults = mapping.get("defaults", {})
     out: dict[str, FileCfg] = {}
     for species, s in mapping["species"].items():
+        replace = s.get("replace_with", {})
         for f in s["files"]:
             if f in out:
                 raise ValueError(f"{f} is mapped twice")
             ov = s.get("file_overrides", {}).get(f, {})
-            leaves = ov.get("leaves", s["leaves"])
+            leaves = ov.get("leaves", s.get("leaves", []))
+            ns_trees = ov.get("ns_trees", s.get("ns_trees", {"*": s["ns_tree"]} if "ns_tree" in s else {}))
             out[f] = FileCfg(
                 file=f,
                 species=species,
-                log=ov.get("log", s["log"]),
-                wood=ov.get("wood", s["wood"]),
+                log=ov.get("log", s.get("log", "")),
+                wood=ov.get("wood", s.get("wood", "")),
                 leaves=[(l["block"], int(l.get("weight", 1))) for l in leaves],
                 swap_decorator_leaves=ov.get("swap_decorator_leaves", s.get("swap_decorator_leaves", defaults.get("swap_decorator_leaves", True))),
                 note=s.get("_note", ""),
+                ns_trees=ns_trees,
+                ns_decorators=ov.get("ns_decorators", s.get("ns_decorators", defaults.get("ns_decorators", False))),
+                exclude_decorators=list(defaults.get("exclude_decorators", [])),
+                replace_with=replace.get(f),
             )
     return out
+
+
+def ns_tree_decorators(ns: Jar, tree_id: str, exclude: list) -> list:
+    """Decorators of Nature's Spirit's own tree config (`natures_spirit:willow_tree`...), minus excluded types."""
+    ns_name, path = tree_id.split(":", 1)
+    j = ns.read_json(f"data/{ns_name}/worldgen/configured_feature/{path}.json")
+    if j.get("type") != "minecraft:tree":
+        raise ValueError(f"{tree_id} is not a minecraft:tree configured feature")
+    return [copy.deepcopy(d) for d in j["config"].get("decorators", []) if d.get("type") not in exclude]
 
 
 # ---------------------------------------------------------------- transform
@@ -106,6 +125,8 @@ class Result:
     stray_ids: list = field(default_factory=list)     # (id, where): vanilla wood/leaf ids left unchanged
     unchanged_states: dict = field(default_factory=dict)  # block name -> count
     errors: list = field(default_factory=list)
+    added_decorators: list = field(default_factory=list)  # (type, probability-or-None, ns tree id) injected from Nature's Spirit
+    skipped_decorators: list = field(default_factory=list)  # (type, reason)
 
 
 def collect_state_names(node, out=None):
@@ -125,7 +146,8 @@ def produced_ids(src: dict) -> set:
     return {n for n in collect_state_names(src) if role_of(n)}
 
 
-def transform(src: dict, cfg: FileCfg, leaf_block: str, report: BlockReport | None, produced: set) -> Result:
+def transform(src: dict, cfg: FileCfg, leaf_block: str, report: BlockReport | None, produced: set,
+              ns: Jar | None = None) -> Result:
     """`produced` = vanilla wood/leaf ids that the whole species places (union over its files). Files of one species can
     depend on each other's marker blocks (palm_crown matches the oak_wood markers palm_trunk places)."""
     res = Result(json={})
@@ -194,6 +216,30 @@ def transform(src: dict, cfg: FileCfg, leaf_block: str, report: BlockReport | No
         return node
 
     res.json = rec(src, [])
+
+    # --- Nature's Spirit's own tree decorators (willow vines, olive branches, ...) on top of Still Life's shape
+    if cfg.ns_decorators and ns is not None:
+        tree_id = cfg.ns_trees.get(leaf_block) or cfg.ns_trees.get("*")
+        if tree_id and tree_configs(res.json):
+            places_leaves = any(s.role == "leaves" and not s.kept for s in res.subs)
+            if not places_leaves:
+                res.skipped_decorators.append(("all", "this file places no leaves, and NS decorators assume a crown"))
+            else:
+                decs = ns_tree_decorators(ns, tree_id, cfg.exclude_decorators)
+                for n in collect_state_names(decs):
+                    validate_block(n)
+                for d in decs:
+                    added = False
+                    for tcfg in tree_configs(res.json):
+                        existing = tcfg.setdefault("decorators", [])
+                        if any(e.get("type") == d["type"] for e in existing):
+                            continue
+                        existing.append(copy.deepcopy(d))
+                        added = True
+                    if added:
+                        res.added_decorators.append((d["type"], d.get("probability"), tree_id))
+                    else:
+                        res.skipped_decorators.append((d["type"], "already present in the Still Life tree"))
     return res
 
 
@@ -215,19 +261,27 @@ class FilePlan:
     variants: list
     override: dict           # json written at data/still_life/.../trees/<file>.json
     has_leaves: bool
+    replaced: str | None = None   # NS placed feature the whole file was replaced with
 
     @property
     def multi(self) -> bool:
         return len(self.variants) > 1
 
 
-def plan_file(file: str, src: dict, cfg: FileCfg, report: BlockReport | None, produced: set) -> FilePlan:
-    first = transform(src, cfg, cfg.leaves[0][0], report, produced)
+def plan_file(file: str, src: dict, cfg: FileCfg, report: BlockReport | None, produced: set,
+              ns: Jar | None = None) -> FilePlan:
+    if cfg.replace_with:
+        ns_name, path = cfg.replace_with.split(":", 1)
+        if ns is not None and not ns.has(f"data/{ns_name}/worldgen/placed_feature/{path}.json"):
+            raise SystemExit(f"replace_with target {cfg.replace_with} is not a placed feature in the NS jar")
+        override = {"type": "minecraft:simple_random_selector", "config": {"features": [cfg.replace_with]}}
+        return FilePlan(file, cfg, src, [Variant(None, 1, Result(json=override), None)], override, False, replaced=cfg.replace_with)
+    first = transform(src, cfg, cfg.leaves[0][0], report, produced, ns)
     has_leaves = any(s.role == "leaves" and not s.kept for s in first.subs)
     if len(cfg.leaves) > 1 and has_leaves:
         variants = []
         for block, weight in cfg.leaves:
-            r = transform(src, cfg, block, report, produced)
+            r = transform(src, cfg, block, report, produced, ns)
             short = block.split(":", 1)[1]
             variants.append(Variant(block, weight, r, f"trees/{file}/{short}"))
         entries = []

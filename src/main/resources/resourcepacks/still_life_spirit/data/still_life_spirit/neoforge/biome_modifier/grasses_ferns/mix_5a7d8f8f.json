@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:targets/mix_5a7d8f8f",
+  "features": [
+    "natures_spirit:patch_lush_fern"
+  ],
+  "step": "vegetal_decoration"
+}

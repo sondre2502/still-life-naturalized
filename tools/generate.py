@@ -47,6 +47,7 @@ def build_tree_plans(args):
     mapping = json.loads(Path(args.mapping).read_text(encoding="utf-8"))
     cfgs = trees.load_cfgs(mapping)
     report = None if args.no_validate else BlockReport(args.blocks_report)
+    ns = Jar(args.ns)
     srcs = {}
     for f in cfgs:
         name = f"{SL_TREES}{f}.json"
@@ -55,8 +56,9 @@ def build_tree_plans(args):
         srcs[f] = sl.read_json(name)
     produced_by_species: dict[str, set] = {}
     for f, cfg in cfgs.items():
-        produced_by_species.setdefault(cfg.species, set()).update(trees.produced_ids(srcs[f]))
-    plans = [trees.plan_file(f, srcs[f], cfg, report, produced_by_species[cfg.species]) for f, cfg in cfgs.items()]
+        if not cfg.replace_with:
+            produced_by_species.setdefault(cfg.species, set()).update(trees.produced_ids(srcs[f]))
+    plans = [trees.plan_file(f, srcs[f], cfg, report, produced_by_species.get(cfg.species, set()), ns) for f, cfg in cfgs.items()]
     errors = [(p.file, e) for p in plans for v in p.variants for e in v.result.errors]
     if errors:
         for f, e in errors:

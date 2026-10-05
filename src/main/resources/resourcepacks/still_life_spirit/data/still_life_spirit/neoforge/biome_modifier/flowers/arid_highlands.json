@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:sets/arid_highlands",
+  "features": [
+    "natures_spirit:flower_steppe"
+  ],
+  "step": "vegetal_decoration"
+}

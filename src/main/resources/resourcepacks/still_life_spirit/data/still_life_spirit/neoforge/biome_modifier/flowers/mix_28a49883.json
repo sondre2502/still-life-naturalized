@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:targets/mix_28a49883",
+  "features": [
+    "natures_spirit:flower_floral_ridge_placed"
+  ],
+  "step": "vegetal_decoration"
+}

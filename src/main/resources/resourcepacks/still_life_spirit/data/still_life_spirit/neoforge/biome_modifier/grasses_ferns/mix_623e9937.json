@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:targets/mix_623e9937",
+  "features": [
+    "natures_spirit:patch_grass_wooded_drylands"
+  ],
+  "step": "vegetal_decoration"
+}

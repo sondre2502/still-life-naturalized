@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life_spirit:trees/maple/red_maple_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_spirit:trees/maple/orange_maple_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_spirit:trees/maple/yellow_maple_leaves",
+        "placement": []
+      }
+    ]
+  }
+}

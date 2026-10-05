@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:targets/mix_ef04c09c",
+  "features": [
+    "natures_spirit:patch_savanna_grass"
+  ],
+  "step": "vegetal_decoration"
+}

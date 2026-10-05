@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:targets/mix_79043c5a",
+  "features": [
+    "natures_spirit:patch_melic_grass",
+    "natures_spirit:patch_xeric_grass"
+  ],
+  "step": "vegetal_decoration"
+}
