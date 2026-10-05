@@ -1,6 +1,6 @@
-# Test checklist (version 0.4.0)
+# Test checklist (version 0.5.0)
 
-Everything here is for you to check in game. What's new since 0.3.0 is in sections 3, 6 and 7.
+Everything here is for you to check in game. What's new since 0.4.0 is sections 5 and 6; the rest is carried over.
 
 ## 0. Set up the instance
 
@@ -9,20 +9,20 @@ NeoForge **21.1.255**. Put these jars in `mods/` and **remove every older `still
 | jar | where from |
 |---|---|
 | `natures_spirit-2.2.5-1.21.1-notb.jar` | `dist/` (the TerraBlender-free build) |
-| `still_life_spirit-0.4.0.jar` | `dist/` |
+| `still_life_spirit-0.5.0.jar` | `dist/` |
 | `still-life-0.3-1.21.1[UNOFFICIAL BACKPORT].jar` | your jar |
 | `lithosphere-1.8.2.jar` | your jar |
 | `VanillaBackport-neoforge-1.21.1-1.1.7.10.jar` + `Platform-neoforge-1.21.1-1.3.3.jar` | your jars |
 | `moredensityfunctions-neoforge-1.21.1-2.3.0.jar` | your jar |
 
-**Before creating the world**, set every key under `[datapack]` in `config/natures_spirit-common.toml` to `false` (11 of them) and use a **new world**.
+**Before creating the world**, set every key under `[datapack]` in `config/natures_spirit-common.toml` to `false` (11 of them) and use a **new world** (the surface rule and biome modifiers only apply to newly generated chunks).
 
 ## 1. Launch and datapack
 
 - [ ] The game reaches the main menu and a new world loads.
 - [ ] `/datapack list enabled` shows `mod/still_life_spirit:resourcepacks/still_life_spirit (built-in)`.
 - [ ] `logs/latest.log` has no `Failed to parse`, `Unknown`, `Couldn't`, `feature order cycle` or crash report.
-- [ ] Known and **not ours**: `Detected setBlock in a far chunk ... still_life:pf_foliage/groups/huge_red_mushrooms` and `.../ground/dry_grass_*`.
+- [ ] Known and **not ours**: `Detected setBlock in a far chunk ... still_life:pf_foliage/groups/huge_red_mushrooms` and `.../ground/dry_grass_*`; `Found 0 weight` warnings; mixin "Error loading class" notices.
 
 ## 2. Trees: `/place feature still_life:cf_foliage/trees/<name>`
 
@@ -54,35 +54,39 @@ Stand on dirt or grass. Everything is **Nature's Spirit** wood and leaves in **S
 
 ## 3. New species on Still Life shapes (biome-scoped)
 
-These are not swapped globally (Still Life uses the same bush in 110 biomes); only specific biome groups.
+- [ ] **Aspen shrubs** (aspen leaves, some yellow) in aspen parkland, aspen prairie, aspen swamp, aspen taiga and aspen woods, where Still Life had birch bushes.
+- [ ] **Palo verde** instead of acacia trees and shrubs in semi-arid deserts (and wooded semi-arid desert) and desert wetlands. Savanna acacias stay acacia.
+- [ ] **Saxaul** wood on the dead trees in the desert biomes.
 
-- [ ] **Aspen shrubs** (aspen leaves, some yellow) in aspen parkland, aspen prairie, aspen swamp, aspen taiga and aspen woods, where Still Life had birch bushes. Other biomes keep their birch/oak bushes.
-- [ ] **Palo verde** instead of acacia trees and acacia shrubs in semi-arid deserts (and wooded semi-arid desert) and desert wetlands. Savanna acacias stay acacia.
-- [ ] **Saxaul** wood on the dead trees in the desert biomes (leafless gnarled trees). Dead trees in mires and marl prairie stay as they were.
-- [ ] Tell me if any of these looks wrong for the biome.
-
-## 4. Palms, fallen logs, forest floor (as in 0.3.0)
+## 4. Palms, fallen logs, forest floor
 
 - [ ] **Palms** in tropical beach, floodplain, monsoon forest, tropical wetlands, tropical rainforest, humid subtropical woodlands have complete crowns, also near chunk edges.
-- [ ] **Fallen logs** are Nature's Spirit logs in 18 biomes (fir in the temperate rainforests, coniferous woodlands and the humid temperate beach; aspen in aspen woodlands/taiga; larch in cold taiga, larch woodlands, wooded highlands; mahogany in the tropical rainforests). Full table: `reports/fallen_logs.md`. Biomes with unreplaced trees keep their vanilla fallen logs.
+- [ ] **Fallen logs** are Nature's Spirit logs in 18 biomes (full table: `reports/fallen_logs.md`). Biomes with unreplaced trees keep their vanilla fallen logs.
 - [ ] **Leaf litter and podzol / coarse dirt / rooted dirt patches** appear under the new trees.
 
-## 5. Plants (fresh chunks)
+## 5. Rock: the terracotta is gone (new, fresh chunks)
 
-- [ ] **Wetlands:** cattails, sedge grass, azolla, extra lily pads, lotus. **No beach grass** any more.
-- [ ] **Single-biome flowers:** temperate rainforests (bluebells, irises), boreal forest (heather, alliums), tropical forests (bluets, gardenias), Mediterranean/arid shrubland (anemones, hibiscus), desert turnips in true deserts.
-- [ ] **Nothing else new** on the ground: no grass or fern patches.
+Walk or fly along cliffs, mountain sides and bare slopes. Still Life's terracotta, which used to show up in every biome, is now Nature's Spirit stone; nothing is added on top of the terrain.
 
-## 6. Ground and stone (new, all in fresh chunks)
+- [ ] **No terracotta** on cliffs and slopes anywhere (a stray block of it somewhere would be worth a note with the biome).
+- [ ] **Temperate and most other biomes (default):** grey-tan **travertine**, striped **chert**, and pale banded **light-gray / white kaolin**.
+- [ ] **Deserts, shrublands, savannas, tropics (warm):** **kaolin** (terracotta-coloured) with **orange kaolin bands** at the same heights as before (y 75-80, 90-95, 102-109, 117-123, 128-133, 140-145), plus chert and travertine.
+- [ ] **Painted badlands** (painted_arid_desert, painted_basin, painted_peaks, painted_xeric_shrubland, snowy_painted_peaks): kaolin banded in orange, white and yellow.
+- [ ] **Mediterranean biomes:** travertine, chert, kaolin, no bands.
+- [ ] **Boreal, alpine, arctic (cold):** grey kaolin, travertine, pale banded kaolin; no warm orange.
+- [ ] Zones are big smooth regions (hundreds to thousands of blocks), not round splotches. Tell me if one rock dominates too much anywhere.
+- [ ] **Caves and ravines** cut through the new rock normally (no walls of rock stopping them at a chert/kaolin/travertine boundary).
+- [ ] **Boulders and cliff-side ground** continue the same rock (no terracotta boulders; a ground patch next to a chert cliff is chert, not stone).
+- [ ] **Chalk cliffs (rare):** white chalk faces under grass on steep slopes in temperate forests, prairies, wooded highlands and temperate beaches. May take some exploring: a province a few hundred blocks wide, only where it is steep. If you never see any, lower `chalk.min` in `tools/geology.json` (0.45 now); if too many, raise it (0.7 is much rarer).
+- [ ] Snow does not settle wrongly on the new rock; seagrass still grows on the seabed where the rock is exposed.
 
-- [ ] **Sandy soil patches** (small disks, radius 3 to 6, roughly one per 4 chunks) in deserts, arid shrubland and arid highlands, with **succulents** growing on them (they only grow on sandy soil).
-- [ ] **Red moss patches** in tundra and snowy taiga, with **red/green/purple bearberries and bitter sprouts** on them.
-- [ ] **Stone, andesite and granite surface cliffs, rocks and boulders** on arid highlands and alpine meadows.
-- [ ] **Kaolin, chert and travertine cliffs** on arid shrubland and arid highlands; **travertine blocks** in deserts and arid shrubland.
-- [ ] **Mossy tuff rocks** (`redwood_rock`) in temperate rainforests.
-- [ ] Nothing here changes the shape of the terrain; the 'cliffs' paint stone onto grass/dirt faces. Tell me if any looks too heavy, and where.
-- [ ] **Deliberately not added:** snow patches, ice fixers and anything frosty (you use a frost mod), the kaolin/terracotta layers, chalk/pink sandstone/terracotta cliffs, ores, water deltas/ponds/springs.
+## 6. Plants
+
+- [ ] **Wetlands** (marsh, swamp, fen, bog, mangrove, bayou ...): cattails, sedge grass, azolla, lilies, lotus, now about 20-30% sparser than 0.4.0. Tell me if still too dense or now too thin.
+- [ ] **Rivers** (any `*_river` biome): sedge in the river bed and along the banks, cattails on the banks, tall sedge; in temperate, warm temperate, Mediterranean, steppe, savanna and tropical-rainforest rivers also a little azolla, water lilies and bank flowers (lily of the valley, bleeding heart, anemone, hibiscus). Desert, boreal, tundra and arctic rivers: sedge and cattails only.
+- [ ] **Single-biome plants:** temperate rainforests (bluebells, irises), boreal forest (heather, alliums), tropical forests (bluets, gardenias), Mediterranean/arid shrubland (anemones, hibiscus), desert turnips in true deserts.
+- [ ] **Gone on purpose:** no beach grass, no succulents, no red tundra plants, no sandy-soil or red-moss patches, no NS cliffs/rocks, nothing frosty.
 
 ## 7. Report back
 
-Anything from section 1, any tree/palm/fallen log/plant/ground feature that looks wrong, and where.
+Anything from section 1, any rock zone / chalk / river plant / tree / palm / fallen log that looks wrong, and in which biome.

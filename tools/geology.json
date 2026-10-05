@@ -1,0 +1,108 @@
+{
+  "_readme": [
+    "Geology (0.5.0): replaces the terracotta that Still Life paints on its sedimentary rock strata and light-gray pluton rock with Nature's Spirit stone,",
+    "instead of adding any new patches. Everything here edits Still Life's own rules in place; nothing is added on top of the terrain.",
+    "",
+    "Where Still Life uses terracotta (all found by the generator, see reports/geology.md):",
+    "  - the surface rule (minecraft:worldgen/noise_settings/overworld): the sedimentary strata (orange bands at six heights over plain terracotta),",
+    "    light-gray terracotta in the light plutons, brown terracotta in buried_woods;",
+    "  - the cliff/boulder/slope features that continue or reuse that rock (stone_cliff, boulder, steep_slope_*, cave_puddles) and every block list that",
+    "    treats terracotta as 'rock' (snow, seagrass, calcite, magma, cocoon ...): these get the same replacement blocks added next to terracotta;",
+    "  - the carver tag (carvers must be able to cut through the new blocks).",
+    "",
+    "palettes: ordered zones over the sedimentary noise (still_life:sedimentary) below Still Life's own 0.1 threshold, i.e. exactly the region that was terracotta.",
+    "  'to' is the upper bound of a zone (the first zone starts at -10, the last must end at 0.1). A zone is either a plain block or 'bands':",
+    "  Still Life's six height bands (kept at their original heights) in the given colour(s) over a base block.",
+    "classes: which palette a biome gets. First matching class wins (regular expressions on the Still Life biome name); everything else uses 'default'.",
+    "chalk: rare white-chalk cliffs. Needs a Still Life biome from 'biomes', a steep column, and the noise above 'min' (raise it to make chalk rarer)."
+  ],
+  "enabled": true,
+  "sedimentary_noise": "still_life:sedimentary",
+  "light_gray_pluton": "natures_spirit:light_gray_kaolin",
+  "buried_woods": "natures_spirit:brown_kaolin",
+  "palettes": {
+    "default": {
+      "description": "Temperate and tropical-free rock: limestone-grey travertine with chert accents and pale banded kaolin",
+      "zones": [
+        {"to": -0.55, "block": "natures_spirit:chert"},
+        {"to": -0.15, "block": "natures_spirit:travertine"},
+        {"to": 0.1, "bands": {"base": "natures_spirit:light_gray_kaolin", "colors": ["natures_spirit:white_kaolin"]}}
+      ]
+    },
+    "warm": {
+      "description": "Deserts, shrublands, savannas, tropics: terracotta-coloured kaolin with Still Life's orange bands, chert and travertine accents",
+      "zones": [
+        {"to": -0.6, "block": "natures_spirit:chert"},
+        {"to": -0.05, "bands": {"base": "natures_spirit:kaolin", "colors": ["natures_spirit:orange_kaolin"]}},
+        {"to": 0.1, "block": "natures_spirit:travertine"}
+      ]
+    },
+    "painted": {
+      "description": "Still Life's painted badlands: kaolin banded in several colours, a little chert",
+      "zones": [
+        {"to": -0.6, "block": "natures_spirit:chert"},
+        {"to": 0.1, "bands": {"base": "natures_spirit:kaolin", "colors": [
+          "natures_spirit:orange_kaolin", "natures_spirit:white_kaolin", "natures_spirit:orange_kaolin",
+          "natures_spirit:yellow_kaolin", "natures_spirit:orange_kaolin", "natures_spirit:white_kaolin"]}}
+      ]
+    },
+    "mediterranean": {
+      "description": "Mediterranean limestone: travertine, chert and terra-rossa kaolin, no bands",
+      "zones": [
+        {"to": -0.55, "block": "natures_spirit:chert"},
+        {"to": -0.1, "block": "natures_spirit:travertine"},
+        {"to": 0.1, "block": "natures_spirit:kaolin"}
+      ]
+    },
+    "cold": {
+      "description": "Boreal, alpine, arctic: grey kaolin, travertine and pale banded kaolin (no warm colours)",
+      "zones": [
+        {"to": -0.6, "block": "natures_spirit:gray_kaolin"},
+        {"to": -0.1, "block": "natures_spirit:travertine"},
+        {"to": 0.1, "bands": {"base": "natures_spirit:light_gray_kaolin", "colors": ["natures_spirit:white_kaolin"]}}
+      ]
+    }
+  },
+  "classes": [
+    {"palette": "painted", "patterns": ["^painted_", "^snowy_painted_"]},
+    {"palette": "mediterranean", "patterns": ["^mediterranean_", "^barren_mediterranean_", "^wooded_mediterranean_"]},
+    {"palette": "warm", "patterns": [
+      "^arid_", "^blooming_desert$", "^cacti_", "^cold_desert$", "^cold_semi_desert$", "^desert_", "^dry_tropical_", "^dry_warm_",
+      "^flooded_savanna$", "^flooded_tropical_", "^grassland_savanna$", "^humid_savanna$", "^mangrove_", "^monsoon_", "^old_growth_tropical_",
+      "^pinelands$", "^salt_lake$", "^savanna_", "^semiarid_", "^shrub_steppe$", "^subtropical_beach$", "^tropical_", "^warm_shrubland$",
+      "^wooded_savanna$", "^wooded_semiarid_", "^xeric_", "^yucca_"]},
+    {"palette": "cold", "patterns": [
+      "^arctic_", "^alpine_", "^aspen_taiga$", "^barren_arctic_", "^barren_peaks$", "^barren_tundra$", "^blooming_montane_", "^bog$", "^boreal_",
+      "^cold_barren_", "^cold_deep_ocean$", "^cold_shallow_ocean$", "^cold_taiga", "^cold_tundra_", "^evergreen_taiga$", "^fen$", "^frozen_",
+      "^glacial_", "^larch_woodlands$", "^lush_tundra$", "^montane_meadows$", "^muskeg$", "^snowy_", "^spruce_fir_forest$", "^taiga_",
+      "^tundra_", "^wooded_boreal_", "^wooded_tundra$"]}
+  ],
+  "chalk": {
+    "block": "natures_spirit:white_chalk",
+    "noise": "still_life:river_sediments",
+    "min": 0.45,
+    "intrusion_max": 0.3,
+    "steep_only": true,
+    "biomes": [
+      "temperate_forest", "temperate_mixed_forest", "mixed_wood_forest", "mixed_wood_plains", "mixed_forest_steppe", "birch_forest",
+      "old_growth_temperate_forest", "prairie", "lush_prairie", "wooded_prairie", "prairie_highlands", "prairie_lowlands", "wooded_highlands",
+      "warm_temperate_woodlands", "warm_temperate_clearings", "mediterranean_steppe", "wooded_mediterranean_steppe",
+      "temperate_beach", "dry_temperate_beach", "humid_temperate_beach", "warm_temperate_beach"
+    ]
+  },
+  "terracotta_map": {
+    "_note": "Replacement for terracotta that a feature PLACES (boulders, slope patches, puddle beds). Block lists that merely test for terracotta get every block below added instead.",
+    "minecraft:terracotta": "natures_spirit:kaolin",
+    "minecraft:orange_terracotta": "natures_spirit:orange_kaolin",
+    "minecraft:yellow_terracotta": "natures_spirit:yellow_kaolin",
+    "minecraft:white_terracotta": "natures_spirit:white_kaolin",
+    "minecraft:brown_terracotta": "natures_spirit:brown_kaolin",
+    "minecraft:light_gray_terracotta": "natures_spirit:light_gray_kaolin",
+    "minecraft:gray_terracotta": "natures_spirit:gray_kaolin",
+    "minecraft:red_terracotta": "natures_spirit:red_kaolin",
+    "minecraft:cyan_terracotta": "natures_spirit:travertine",
+    "minecraft:blue_terracotta": "natures_spirit:gray_kaolin",
+    "minecraft:green_terracotta": "natures_spirit:travertine",
+    "minecraft:black_terracotta": "natures_spirit:gray_kaolin"
+  }
+}

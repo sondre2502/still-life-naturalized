@@ -1,17 +1,5 @@
 {
-  "_readme": [
-    "B2 vegetation rules for tools/generate.py. Edit this file and re-run; never hand-edit generated files.",
-    "classification.rules: ordered, first regex match on the NS placed-feature path wins. Trees/bushes are detected structurally first.",
-    "category_allowed_sets: optional per-category whitelist of sets; analog sets outside it are dropped (wetland plants only go to wetlands, tropical forest ponds and beaches, not every forest whose NS analog happens to have a pond).",
-    "biome_sets: explicit lists of Still Life biomes (checked against the jar; the generator reports unknown names and uncovered biomes).",
-    "ns_biome_analogs: which Still Life sets each NS biome corresponds to (by climate, wetness and vegetation type, using the biome names, tags and",
-    "  climate values; Still Life's temperature/downfall fields are mostly placeholders, e.g. deserts and muskeg are all 2.0/0.0, so names and tags decide).",
-    "A feature's proposed targets = union of the analog sets of every NS biome that uses it (NS biome JSON feature lists).",
-    "skip: features that would silently place nothing in Still Life (NS-only ground block required). Listed in the report, not generated.",
-    "include_ambiguous: ambiguous features the user has approved; empty until approved.",
-    "enabled: false (0.2.0 'trees only') => `generate.py vegetation` removes the generated vegetation files and writes none; the report is still produced."
-  ],
-
+  "_readme": ["B2 vegetation rules for tools/generate.py. Edit this file and re-run; never hand-edit generated files.", "classification.rules: ordered, first regex match on the NS placed-feature path wins. Trees/bushes are detected structurally first.", "category_allowed_sets: optional per-category whitelist of sets; analog sets outside it are dropped (wetland plants only go to wetlands, tropical forest ponds and beaches, not every forest whose NS analog happens to have a pond).", "biome_sets: explicit lists of Still Life biomes (checked against the jar; the generator reports unknown names and uncovered biomes).", "ns_biome_analogs: which Still Life sets each NS biome corresponds to (by climate, wetness and vegetation type, using the biome names, tags and", "  climate values; Still Life's temperature/downfall fields are mostly placeholders, e.g. deserts and muskeg are all 2.0/0.0, so names and tags decide).", "A feature's proposed targets = union of the analog sets of every NS biome that uses it (NS biome JSON feature lists).", "skip: features that would silently place nothing in Still Life (NS-only ground block required). Listed in the report, not generated.", "include_ambiguous: ambiguous features the user has approved; empty until approved.", "enabled: false (0.2.0 'trees only') => `generate.py vegetation` removes the generated vegetation files and writes none; the report is still produced.", "0.5.0: 'rivers' adds light wetland/foliage cover on Still Life's rivers (own copies of NS features at the given keep); 'patches' is empty (the disk patches were removed)."],
   "biome_sets": {
     "wetland_temperate": {
       "description": "Temperate marshes, swamps, flooded grassland",
@@ -80,9 +68,16 @@
     "beach_warm": {
       "description": "Warm and temperate beaches (not cold/arctic beaches)",
       "biomes": ["tropical_beach", "subtropical_beach", "warm_temperate_beach", "humid_temperate_beach", "temperate_beach", "dry_temperate_beach", "savanna_beach", "mediterranean_beach", "arid_beach"]
+    },
+    "river_all": {
+      "description": "All Still Life rivers",
+      "biomes": ["temperate_river", "warm_temperate_river", "mediterranean_river", "steppe_river", "savanna_river", "tropical_rainforest_river", "desert_river", "boreal_river", "tundra_river", "arctic_river"]
+    },
+    "river_mild": {
+      "description": "Rivers in mild/warm climates (not desert, boreal, tundra or arctic)",
+      "biomes": ["temperate_river", "warm_temperate_river", "mediterranean_river", "steppe_river", "savanna_river", "tropical_rainforest_river"]
     }
   },
-
   "ns_biome_analogs": {
     "marsh": ["wetland_temperate", "wetland_cold", "wetland_warm"],
     "bamboo_wetlands": ["wetland_warm", "wetland_temperate"],
@@ -136,91 +131,160 @@
     "alpine_highlands": ["alpine_meadow", "grassland_temperate"],
     "prairie": ["grassland_temperate"]
   },
-
   "classification": {
     "rules": [
-      {"match": "^ores/", "category": "ground_stone", "reason": "ore"},
-      {"match": "_cliff$|_rock$|_rock_placed$", "category": "ground_stone", "reason": "cliff / rock formation"},
-      {"match": "kaolin|chert|travertine|terracotta|^sand_layer|_layers?[0-9]*$|_block_feature$|^grass_on_sandy_soil", "category": "ground_stone", "reason": "ground / stone / surface layer"},
-      {"match": "^(cattails_placed|lotus_plant_placed|patch_azolla|patch_beach_grass|patch_waterlily_noise|patch_sedge_grass|patch_sedge_grass_water|patch_tall_sedge_grass)$", "category": "wetland", "reason": "wetland plant"},
-      {"match": "^patch_cactus", "category": "ambiguous", "reason": "cactus patch: a desert plant, but not in the list of plants you named"},
-      {"match": "^patch_dead_bush", "category": "ambiguous", "reason": "dead bush patch (also unused by every NS biome)"},
-      {"match": "^patch_tundra_red_vegetation$", "category": "cold_vegetation", "reason": "tundra vegetation (bearberries, bitter sprouts)"},
-      {"match": "^(succulent_patch|succulent_patch_2|alluaudia_placed|alluaudia_noise|alluaudia_checked|patch_silverbush|rooted_desert_turnip_placed)$", "category": "succulents_desert", "reason": "succulent / desert plant"},
-      {"match": "_fixer$|^snow_patch$|^spring_|_water(_placed)?$|_ponds$|_delta", "category": "terrain", "reason": "water, ponds, springs, deltas, fixers, snow patch"},
-      {"match": "pumpkin", "category": "other", "reason": "pumpkins"},
-      {"match": "bamboo", "category": "other", "reason": "bamboo"},
-      {"match": "^trees_|_bush|_tree|joshua", "category": "trees_bushes", "reason": "trees / bushes (joshua tree uses a custom feature)"},
-      {"match": "^patch_", "category": "grasses_ferns", "reason": "grass / fern patch"},
-      {"match": "^flower_", "category": "flowers", "reason": "flower patch"}
+      {
+        "match": "^ores/",
+        "category": "ground_stone",
+        "reason": "ore"
+      },
+      {
+        "match": "_cliff$|_rock$|_rock_placed$",
+        "category": "ground_stone",
+        "reason": "cliff / rock formation"
+      },
+      {
+        "match": "kaolin|chert|travertine|terracotta|^sand_layer|_layers?[0-9]*$|_block_feature$|^grass_on_sandy_soil",
+        "category": "ground_stone",
+        "reason": "ground / stone / surface layer"
+      },
+      {
+        "match": "^(cattails_placed|lotus_plant_placed|patch_azolla|patch_beach_grass|patch_waterlily_noise|patch_sedge_grass|patch_sedge_grass_water|patch_tall_sedge_grass)$",
+        "category": "wetland",
+        "reason": "wetland plant"
+      },
+      {
+        "match": "^patch_cactus",
+        "category": "ambiguous",
+        "reason": "cactus patch: a desert plant, but not in the list of plants you named"
+      },
+      {
+        "match": "^patch_dead_bush",
+        "category": "ambiguous",
+        "reason": "dead bush patch (also unused by every NS biome)"
+      },
+      {
+        "match": "^patch_tundra_red_vegetation$",
+        "category": "cold_vegetation",
+        "reason": "tundra vegetation (bearberries, bitter sprouts)"
+      },
+      {
+        "match": "^(succulent_patch|succulent_patch_2|alluaudia_placed|alluaudia_noise|alluaudia_checked|patch_silverbush|rooted_desert_turnip_placed)$",
+        "category": "succulents_desert",
+        "reason": "succulent / desert plant"
+      },
+      {
+        "match": "_fixer$|^snow_patch$|^spring_|_water(_placed)?$|_ponds$|_delta",
+        "category": "terrain",
+        "reason": "water, ponds, springs, deltas, fixers, snow patch"
+      },
+      {
+        "match": "pumpkin",
+        "category": "other",
+        "reason": "pumpkins"
+      },
+      {
+        "match": "bamboo",
+        "category": "other",
+        "reason": "bamboo"
+      },
+      {
+        "match": "^trees_|_bush|_tree|joshua",
+        "category": "trees_bushes",
+        "reason": "trees / bushes (joshua tree uses a custom feature)"
+      },
+      {
+        "match": "^patch_",
+        "category": "grasses_ferns",
+        "reason": "grass / fern patch"
+      },
+      {
+        "match": "^flower_",
+        "category": "flowers",
+        "reason": "flower patch"
+      }
     ],
-    "fallback": {"category": "ambiguous", "reason": "does not match any rule"}
+    "fallback": {
+      "category": "ambiguous",
+      "reason": "does not match any rule"
+    }
   },
-
   "category_allowed_sets": {
     "wetland": ["wetland_temperate", "wetland_cold", "wetland_warm", "beach_warm", "tropical_forest"]
   },
-
   "enabled": true,
-
   "allow": {
-    "_note": "0.4.0 curated set. Wetland plants, five low-density single-biome plants, the succulents and tundra plants that live on this mod's own ground patches, and a conservative selection of Nature's Spirit stone/rock/cliff surface features. No grass or fern patches, no beach grass, no snow/ice features (a frost mod is in use). null = the feature's default analog sets; a list overrides them.",
-    "natures_spirit:cattails_placed": null,
-    "natures_spirit:patch_sedge_grass": null,
-    "natures_spirit:patch_tall_sedge_grass": null,
-    "natures_spirit:patch_sedge_grass_water": null,
-    "natures_spirit:patch_azolla": null,
-    "natures_spirit:patch_waterlily_noise": null,
+    "_note": "0.5.0 curated set: the wetland plants (thinned to about 70-80% of Nature's Spirit's marsh density), five low-density single-biome flower/plant features, and (see 'rivers') light wetland/foliage cover on rivers. Nothing is added to the ground or stone (that is done by geology.json, which replaces Still Life's terracotta in place). A feature maps to null (its default analog sets), a list of sets, or {\"sets\": [...]|null, \"keep\": 0.7} where keep is the share of chunks that run it. No grass or fern patches, no beach grass, no snow/ice features (a frost mod is in use).",
+    "natures_spirit:cattails_placed": {
+      "keep": 0.7
+    },
+    "natures_spirit:patch_sedge_grass": {
+      "keep": 0.7
+    },
+    "natures_spirit:patch_tall_sedge_grass": {
+      "keep": 0.8
+    },
+    "natures_spirit:patch_sedge_grass_water": {
+      "keep": 0.7
+    },
+    "natures_spirit:patch_azolla": {
+      "keep": 0.75
+    },
+    "natures_spirit:patch_waterlily_noise": {
+      "keep": 0.75
+    },
     "natures_spirit:lotus_plant_placed": ["wetland_temperate", "wetland_cold", "wetland_warm"],
-
     "natures_spirit:flower_redwood_placed": ["temperate_rainforest"],
     "natures_spirit:flower_fir_placed": ["boreal_forest"],
     "natures_spirit:flower_tropical_woods": ["tropical_forest"],
     "natures_spirit:flower_xeric": ["mediterranean", "shrub_arid"],
-    "natures_spirit:rooted_desert_turnip_placed": ["desert_core"],
-
-    "natures_spirit:succulent_patch": ["desert_core", "shrub_arid", "arid_highlands"],
-    "natures_spirit:succulent_patch_2": ["desert_core", "shrub_arid", "arid_highlands"],
-    "natures_spirit:patch_tundra_red_vegetation": ["tundra", "snowy_forest"],
-
-    "natures_spirit:stone_cliff": ["arid_highlands", "alpine_meadow"],
-    "natures_spirit:andesite_cliff": ["arid_highlands", "alpine_meadow"],
-    "natures_spirit:granite_cliff": ["arid_highlands", "alpine_meadow"],
-    "natures_spirit:kaolin_cliff": ["shrub_arid", "arid_highlands"],
-    "natures_spirit:chert_cliff": ["shrub_arid", "arid_highlands"],
-    "natures_spirit:travertine_cliff": ["shrub_arid", "arid_highlands"],
-    "natures_spirit:stone_rock": ["arid_highlands", "alpine_meadow"],
-    "natures_spirit:andesite_rock": ["arid_highlands", "alpine_meadow"],
-    "natures_spirit:stone_block_feature": ["arid_highlands", "alpine_meadow"],
-    "natures_spirit:andesite_block_feature": ["arid_highlands", "alpine_meadow"],
-    "natures_spirit:travertine_block_feature": ["desert_core", "shrub_arid"],
-    "natures_spirit:redwood_rock_placed": ["temperate_rainforest"]
+    "natures_spirit:rooted_desert_turnip_placed": ["desert_core"]
   },
-
-  "patches": [
+  "patches": [],
+  "include_ambiguous": [],
+  "skip": {},
+  "rivers": [
     {
-      "id": "sandy_soil_patch",
-      "_note": "Nature's Spirit's sandy soil only ever came from its (removed) surface rules. Small disks of it on arid ground; the succulents above live on these.",
-      "block": "natures_spirit:sandy_soil",
-      "replace": ["minecraft:sand", "minecraft:red_sand", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:grass_block"],
-      "radius": [3, 6],
-      "rarity": 4,
-      "step": 4,
-      "sets": ["desert_core", "shrub_arid", "arid_highlands"]
+      "feature": "natures_spirit:patch_sedge_grass_water",
+      "sets": ["river_all"],
+      "keep": 3,
+      "why": "sedge growing in the river bed"
     },
     {
-      "id": "red_moss_patch",
-      "_note": "Nature's Spirit's red moss only ever came from its (removed) surface rules. Small disks of it on cold ground; the red tundra plants above live on these.",
-      "block": "natures_spirit:red_moss_block",
-      "replace": ["minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:podzol", "minecraft:moss_block"],
-      "radius": [2, 5],
-      "rarity": 4,
-      "step": 4,
-      "sets": ["tundra", "snowy_forest"]
+      "feature": "natures_spirit:cattails_placed",
+      "sets": ["river_all"],
+      "keep": 3,
+      "why": "cattails on the banks"
+    },
+    {
+      "feature": "natures_spirit:patch_sedge_grass",
+      "sets": ["river_all"],
+      "keep": 2,
+      "why": "sedge on the banks"
+    },
+    {
+      "feature": "natures_spirit:patch_tall_sedge_grass",
+      "sets": ["river_all"],
+      "keep": 2,
+      "why": "tall sedge on the banks"
+    },
+    {
+      "feature": "natures_spirit:patch_azolla",
+      "sets": ["river_mild"],
+      "keep": 0.2,
+      "why": "azolla on slow water"
+    },
+    {
+      "feature": "natures_spirit:patch_waterlily_noise",
+      "sets": ["river_mild"],
+      "keep": 0.35,
+      "why": "water lilies"
+    },
+    {
+      "feature": "natures_spirit:flower_river_placed",
+      "sets": ["river_mild"],
+      "keep": 4,
+      "why": "Nature's Spirit's own river-bank flowers (lily of the valley, bleeding heart, anemone, hibiscus)"
     }
-  ],
-
-  "include_ambiguous": [],
-
-  "skip": {}
+  ]
 }

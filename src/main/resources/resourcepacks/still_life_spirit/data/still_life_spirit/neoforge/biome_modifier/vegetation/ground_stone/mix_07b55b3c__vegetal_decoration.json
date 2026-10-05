@@ -1,8 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#still_life_spirit:targets/mix_07b55b3c",
-  "features": [
-    "natures_spirit:travertine_block_feature"
-  ],
-  "step": "vegetal_decoration"
-}

@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (PACK_NAMESPACE, SL_TREES, BlockReport, Jar, dump_json, write_text)  # noqa: E402
 import companions  # noqa: E402
 import fallen  # noqa: E402
+import geology  # noqa: E402
 import reports  # noqa: E402
 import scoped  # noqa: E402
 import trees  # noqa: E402
@@ -33,8 +34,9 @@ PACK = ROOT / "src/main/resources/resourcepacks/still_life_spirit"
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["report-trees", "trees", "report-vegetation", "vegetation"])
+    p.add_argument("command", choices=["report-trees", "trees", "report-vegetation", "vegetation", "report-geology", "geology", "all"])
     p.add_argument("--vegetation-config", default=str(ROOT / "tools/vegetation.json"))
+    p.add_argument("--geology-config", default=str(ROOT / "tools/geology.json"))
     p.add_argument("--still-life", default=str(ROOT / "libs/still_life.jar"))
     p.add_argument("--ns", default=str(ROOT / "libs/natures_spirit.jar"))
     p.add_argument("--mapping", default=str(ROOT / "tools/mapping.json"))
@@ -127,8 +129,11 @@ def build_veg(args):
     unknown = veg.assign_targets(features, cfg, sets, set(data.biomes))
     veg.analyse_risks(data, features)
     patch_cf, patch_pf, patch_feats = veg.plan_patches(cfg) if cfg.get("enabled", True) else ({}, {}, [])
-    for pf in patch_feats:
+    thinned, river_feats = veg.plan_thinned(data, features, cfg) if cfg.get("enabled", True) else ({}, [])
+    for pf in patch_feats + river_feats:
         features[pf.id] = pf
+    # our own placed features (ground patches, thinned and river copies) all live in this mod's namespace
+    patch_pf = OrderedDict(list(patch_pf.items()) + list(thinned.items()))
     groups = veg.plan_modifiers(features)
     sl_biomes = [f"still_life:{n[len('data/still_life/worldgen/biome/'):-5]}" for n in sl.names(prefix="data/still_life/worldgen/biome/", suffix=".json")]
     return cfg, data, features, sets, missing, unknown, groups, sl_biomes, patch_cf, patch_pf
@@ -137,7 +142,8 @@ def build_veg(args):
 def write_veg_pack(groups, sets, patch_cf, patch_pf, pack: Path):
     ns = PACK_NAMESPACE
     for top in (pack / f"data/{ns}/neoforge/biome_modifier/vegetation", pack / f"data/{ns}/tags",
-                pack / f"data/{ns}/worldgen/configured_feature/ground", pack / f"data/{ns}/worldgen/placed_feature/ground"):
+                pack / f"data/{ns}/worldgen/configured_feature/ground", pack / f"data/{ns}/worldgen/placed_feature/ground",
+                pack / f"data/{ns}/worldgen/placed_feature/thinned", pack / f"data/{ns}/worldgen/placed_feature/river"):
         if top.exists():
             shutil.rmtree(top)
     used_sets = sorted({s for (_, ss, _) in groups for s in ss})
@@ -162,38 +168,87 @@ def write_veg_pack(groups, sets, patch_cf, patch_pf, pack: Path):
     return n
 
 
+def build_geology(args):
+    cfg = json.loads(Path(args.geology_config).read_text(encoding="utf-8"))
+    if not cfg.get("enabled", True):
+        return cfg, None
+    report = None if args.no_validate else BlockReport(args.blocks_report)
+    return cfg, geology.plan_geology(Jar(args.still_life), cfg, report)
+
+
+def write_geology_pack(plan, pack: Path):
+    """data/minecraft/ (surface rule, carver tags) belongs to this stage. Its Still Life feature overrides sit next to the tree files; the
+    tree stage wipes data/still_life first, so every run of `trees` runs this stage right after it."""
+    if (pack / "data/minecraft").exists():
+        shutil.rmtree(pack / "data/minecraft")
+    if plan is None:
+        return 0
+    n = 0
+    write_text(pack / geology.NOISE_SETTINGS, dump_json(plan.noise_settings))
+    n += 1
+    for rel, j in plan.features.items():
+        write_text(pack / f"{geology.SL_CF}{rel}.json", dump_json(j))
+        n += 1
+    for rel, j in plan.tags.items():
+        write_text(pack / f"data/{rel}", dump_json(j))
+        n += 1
+    return n
+
+
+def stage_geology(args, reports_dir: Path, write: bool):
+    cfg, plan = build_geology(args)
+    md = reports.geology_report(plan, cfg, Path(args.still_life).name) if plan else "# Geology\n\nDisabled (`\"enabled\": false` in tools/geology.json).\n"
+    write_text(reports_dir / "geology.md", md)
+    print(f"wrote {reports_dir / 'geology.md'}")
+    if args.mirror_reports:
+        write_text(Path(args.mirror_reports) / "geology.md", md)
+    if write:
+        print(f"wrote {write_geology_pack(plan, Path(args.pack_dir))} geology files into {args.pack_dir}")
+
+
+def stage_vegetation(args, reports_dir: Path, write: bool):
+    cfg, data, features, sets, missing, unknown, groups, sl_biomes, patch_cf, patch_pf = build_veg(args)
+    md = reports.vegetation_report(features, cfg, sets, missing, unknown, sl_biomes, groups, data, Path(args.still_life).name, Path(args.ns).name)
+    write_text(reports_dir / "vegetation_plan.md", md)
+    print(f"wrote {reports_dir / 'vegetation_plan.md'}")
+    if args.mirror_reports:
+        write_text(Path(args.mirror_reports) / "vegetation_plan.md", md)
+    if write:
+        if cfg.get("enabled", True):
+            n = write_veg_pack(groups, sets, patch_cf, patch_pf, Path(args.pack_dir))
+            print(f"wrote {n} vegetation files into {args.pack_dir}")
+        else:
+            write_veg_pack(OrderedDict(), sets, {}, {}, Path(args.pack_dir))  # wipes the generated vegetation files, writes none
+            print("vegetation disabled in tools/vegetation.json (\"enabled\": false): removed generated vegetation files, wrote none")
+
+
+def stage_trees(args, reports_dir: Path, write: bool):
+    plans, refs, inline, other, validated, sl, comps, fallen_plan, scoped_plan = build_tree_plans(args)
+    md = reports.tree_report(plans, refs, inline, other, validated, {p.file for p in plans},
+                             Path(args.still_life).name, Path(args.ns).name, comps, scoped_plan)
+    write_text(reports_dir / "tree_swaps.md", md)
+    fmd = reports.fallen_report(fallen_plan, Path(args.still_life).name)
+    write_text(reports_dir / "fallen_logs.md", fmd)
+    print(f"wrote {reports_dir / 'tree_swaps.md'} and fallen_logs.md")
+    if args.mirror_reports:
+        write_text(Path(args.mirror_reports) / "tree_swaps.md", md)
+        write_text(Path(args.mirror_reports) / "fallen_logs.md", fmd)
+    if write:
+        n = write_tree_pack(plans, comps, fallen_plan, scoped_plan, Path(args.pack_dir))
+        print(f"wrote {n} files into {args.pack_dir}")
+        stage_geology(args, reports_dir, True)      # data/still_life was just wiped; restore the geology overrides that live in it
+
+
 def main():
     args = parse_args()
     reports_dir = Path(args.reports_dir)
-    if args.command in ("report-vegetation", "vegetation"):
-        cfg, data, features, sets, missing, unknown, groups, sl_biomes, patch_cf, patch_pf = build_veg(args)
-        md = reports.vegetation_report(features, cfg, sets, missing, unknown, sl_biomes, groups, data,
-                                       Path(args.still_life).name, Path(args.ns).name)
-        write_text(reports_dir / "vegetation_plan.md", md)
-        print(f"wrote {reports_dir / 'vegetation_plan.md'}")
-        if args.mirror_reports:
-            write_text(Path(args.mirror_reports) / "vegetation_plan.md", md)
-        if args.command == "vegetation":
-            if cfg.get("enabled", True):
-                n = write_veg_pack(groups, sets, patch_cf, patch_pf, Path(args.pack_dir))
-                print(f"wrote {n} vegetation/ground files into {args.pack_dir}")
-            else:
-                write_veg_pack(OrderedDict(), sets, {}, {}, Path(args.pack_dir))  # wipes the generated vegetation files, writes none
-                print("vegetation disabled in tools/vegetation.json (\"enabled\": false): removed generated vegetation files, wrote none")
-    if args.command in ("report-trees", "trees"):
-        plans, refs, inline, other, validated, sl, comps, fallen_plan, scoped_plan = build_tree_plans(args)
-        md = reports.tree_report(plans, refs, inline, other, validated, {p.file for p in plans},
-                                 Path(args.still_life).name, Path(args.ns).name, comps, scoped_plan)
-        write_text(reports_dir / "tree_swaps.md", md)
-        fmd = reports.fallen_report(fallen_plan, Path(args.still_life).name)
-        write_text(reports_dir / "fallen_logs.md", fmd)
-        print(f"wrote {reports_dir / 'tree_swaps.md'} and fallen_logs.md")
-        if args.mirror_reports:
-            write_text(Path(args.mirror_reports) / "tree_swaps.md", md)
-            write_text(Path(args.mirror_reports) / "fallen_logs.md", fmd)
-        if args.command == "trees":
-            n = write_tree_pack(plans, comps, fallen_plan, scoped_plan, Path(args.pack_dir))
-            print(f"wrote {n} files into {args.pack_dir}")
+    cmd = args.command
+    if cmd in ("report-vegetation", "vegetation", "all"):
+        stage_vegetation(args, reports_dir, cmd in ("vegetation", "all"))
+    if cmd in ("report-trees", "trees", "all"):
+        stage_trees(args, reports_dir, cmd in ("trees", "all"))
+    if cmd in ("report-geology", "geology"):
+        stage_geology(args, reports_dir, cmd == "geology")
 
 
 if __name__ == "__main__":

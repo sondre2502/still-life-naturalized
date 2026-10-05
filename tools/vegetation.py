@@ -111,6 +111,9 @@ class Feature:
     skip_reason: str = ""
     enabled: bool = False
     step: int = 9                                      # decoration step: the one NS itself uses (most common over its biomes)
+    keep: float = 1.0                                  # share of chunks that get the feature (1.0 = Nature's Spirit's own density)
+    emit_id: str = ""                                  # placed feature the modifier references (own thinned copy, else the NS id)
+    source_id: str = ""                                # for river entries: the NS placed feature they are a copy of
 
 
 def classify(data: NsData, cfg: dict) -> dict[str, Feature]:
@@ -216,8 +219,12 @@ def assign_targets(features: dict[str, Feature], cfg: dict, sets: dict[str, list
                 f.skip_reason = f.skip_reason or ALLOW_SKIP
             else:
                 included = True
-                if allow[f.id]:
-                    f.sets = list(allow[f.id])
+                entry = allow[f.id]
+                if isinstance(entry, dict):          # {"sets": [...] | null, "keep": 0.7}
+                    f.keep = float(entry.get("keep", 1.0))
+                    entry = entry.get("sets")
+                if entry:
+                    f.sets = list(entry)
         f.enabled = bool(included and f.sets and not f.skip_reason)
     return unknown
 
@@ -310,13 +317,64 @@ def plan_modifiers(features: dict[str, Feature]) -> "OrderedDict[tuple, list]":
         f = features[pid]
         if not f.enabled:
             continue
-        groups.setdefault((f.category, tuple(sorted(f.sets)), f.step), []).append(pid)
+        groups.setdefault((f.category, tuple(sorted(f.sets)), f.step), []).append(f.emit_id or pid)
     return groups
 
 
 def modifier_json(category: str, sets_: tuple, feature_ids: list, step: int = 9) -> dict:
     biomes = f"#{PACK_NAMESPACE}:sets/{sets_[0]}" if len(sets_) == 1 else f"#{PACK_NAMESPACE}:targets/{target_name(list(sets_))}"
     return OrderedDict(type="neoforge:add_features", biomes=biomes, features=list(feature_ids), step=STEP_NAMES[step])
+
+
+# ---------------------------------------------------------------- thinned copies and river plants
+
+def thin_modifier(keep: float) -> dict:
+    """First placement modifier of a copy: a count of 1 with probability `keep`, else 0 (keep < 1), or `keep` runs per chunk (keep >= 1).
+    Everything after it is Nature's Spirit's own placement, so a feature that ran 10 patches per chunk now runs them in `keep` of the chunks
+    (same patch size, fewer patches overall); for river entries Nature's Spirit's `biome` modifier then keeps only the origins inside rivers."""
+    if keep >= 1.0:                                  # more than one run per chunk: keep=3 -> 3 runs, keep=2.5 -> 2 or 3 (half each)
+        lo, frac = int(keep), round((keep - int(keep)) * 100)
+        if frac == 0:
+            return OrderedDict(type="minecraft:count", count=lo)
+        dist = [{"data": lo + 1, "weight": frac}, {"data": lo, "weight": 100 - frac}]
+    else:
+        w1 = max(1, min(99, round(keep * 100)))
+        dist = [{"data": 1, "weight": w1}, {"data": 0, "weight": 100 - w1}]
+    return OrderedDict(type="minecraft:count", count=OrderedDict(type="minecraft:weighted_list", distribution=dist))
+
+
+def _thinned_copy(src_placed: dict, keep: float) -> dict:
+    import copy
+    out = copy.deepcopy(src_placed)
+    out["placement"] = [thin_modifier(keep)] + list(out.get("placement", []))
+    return out
+
+
+def plan_thinned(data: NsData, features: dict[str, Feature], cfg: dict) -> tuple[dict, list]:
+    """Own placed-feature copies for (a) allow-list features with keep < 1 and (b) the river entries of the config.
+    Returns ({path under placed_feature/: json}, [river pseudo-features]); the modifier planner then references the copies."""
+    placed: "OrderedDict[str, dict]" = OrderedDict()
+    for pid in sorted(features):
+        f = features[pid]
+        if f.enabled and f.keep < 1.0 and pid in data.placed:
+            rel = f"thinned/{pid.split(':', 1)[1]}"
+            placed[rel] = _thinned_copy(data.placed[pid], f.keep)
+            f.emit_id = f"{PACK_NAMESPACE}:{rel}"
+    rivers = []
+    for r in cfg.get("rivers", []):
+        src = r["feature"]
+        if src not in data.placed:
+            raise SystemExit(f"vegetation.json: river feature {src} is not a Nature's Spirit placed feature")
+        name = src.split(":", 1)[1]
+        rel = f"river/{name}"
+        placed[rel] = _thinned_copy(data.placed[src], r["keep"])
+        base = features.get(src)
+        f = Feature(f"{PACK_NAMESPACE}:{rel}", base.category if base else "wetland", "river entry: " + r.get("why", "copy of a Nature's Spirit feature at reduced density"),
+                    sources=[], configured_id=base.configured_id if base else "", configured_type=base.configured_type if base else "",
+                    placement=base.placement if base else "", sets=list(r["sets"]), enabled=True, keep=float(r["keep"]), source_id=src)
+        f.emit_id = f.id
+        rivers.append(f)
+    return placed, rivers
 
 
 # ---------------------------------------------------------------- our own ground patches (sandy soil, red moss)

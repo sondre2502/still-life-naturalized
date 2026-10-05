@@ -265,7 +265,7 @@ CATEGORY_TITLES = {
     "flowers": "Flowers",
     "succulents_desert": "Succulents and other desert plants",
     "cold_vegetation": "Cold vegetation (red moss, tundra vegetation)",
-    "ground_stone": "Ground and stone (Nature's Spirit rocks, boulders, surface 'cliffs', plus this mod's own sandy-soil and red-moss patches)",
+    "ground_stone": "Ground and stone (none selected since 0.5.0: done by replacing Still Life's terracotta, see geology.md)",
     "mushrooms": "Mushrooms (polypore, shiitake)",
 }
 CATEGORY_RATIONALE = {
@@ -285,6 +285,10 @@ def _fmt_sources(f) -> str:
     if len(items) > 7:
         return ", ".join(items[:6]) + f", +{len(items) - 6} more (**{len(items)} biomes**)"
     return ", ".join(items) if items else "none"
+
+
+def _keep_text(keep: float) -> str:
+    return f"thinned: run in {round(keep * 100)}% of chunks" if keep < 1 else f"{keep:g} runs per chunk (origins outside rivers are dropped by NS's biome check)"
 
 
 def _density_hint(f) -> str:
@@ -313,7 +317,7 @@ def vegetation_report(features: dict, cfg: dict, sets: dict, missing: list, unkn
           f"**Vegetation is DISABLED (`\"enabled\": false`): version 0.2.0 ships trees only and none of this is written to the pack.** "
           f"The plan below is kept for reference and for turning vegetation back on later.")
     a("")
-    a(f"- NS placed features: **{len(features)}** (including 21 ores). Classified include: **{len(inc)}**; ambiguous: **{len(amb)}**; excluded: **{len(exc)}**.")
+    a(f"- NS placed features: **{len([f for f in features.values() if not f.id.startswith('still_life_spirit:')])}** (including 21 ores). Classified include: **{len(inc)}**; ambiguous: **{len(amb)}**; excluded: **{len(exc)}**.")
     a(f"- Of the include candidates, **{len(used)}** are used by at least one NS biome and so have a source of analogy; **{len(skipped)}** of those I recommend skipping (they would place nothing), leaving **{len(enabled)}** to generate.")
     a("- Modifiers: `neoforge:add_features`, step `vegetal_decoration`, referencing the NS placed features **by id**. NS's feature files are neither copied nor changed, so density stays as NS ships it.")
     a("- Method: each NS biome that uses a feature is matched to Still Life biome sets by climate, wetness and vegetation type; a feature's proposed targets are the union over its source biomes (appendix B). "
@@ -362,6 +366,9 @@ def vegetation_report(features: dict, cfg: dict, sets: dict, missing: list, unkn
         a("|---|---|---|---|---|---|")
         for f in fs:
             tgt = " + ".join(f.sets) + f" ({nbiomes(f)} biomes)"
+            if f.source_id:
+                a(f"| `{f.id.split(':',1)[1]}` | {cat} | river entry: copy of `{f.source_id.split(':',1)[1]}` | {tgt} | {f.reason} | NS placement, {_keep_text(f.keep)} |")
+                continue
             if len(f.sources) <= 3:
                 why = "; ".join(f"{b} -> " + "+".join(cfg['ns_biome_analogs'].get(b, ['?'])) for b, _ in dict.fromkeys(f.sources)) 
             else:
@@ -370,6 +377,8 @@ def vegetation_report(features: dict, cfg: dict, sets: dict, missing: list, unkn
             d = _density_hint(f)
             if d:
                 risks.append(d)
+            if f.keep < 1.0:
+                risks.append(f"**{_keep_text(f.keep)}**")
             if cat == "grasses_ferns" and (len(set(b for b, _ in f.sources)) >= 6):
                 risks.append("**broad: likely overgrown on top of Still Life's grass**")
             a(f"| `{f.id.split(':',1)[1]}` | {cat} | {_fmt_sources(f)} | {tgt} | {why} | {'; '.join(risks)} |")
@@ -416,9 +425,9 @@ def vegetation_report(features: dict, cfg: dict, sets: dict, missing: list, unkn
     ng = [f for f in features.values() if f.category == "ground_stone" and not f.enabled and f.id.startswith("natures_spirit:")]
     a(f"### Ground and stone not selected - {len(ng)}")
     a("")
-    a("Left out on purpose: the NS ores (Still Life has its own), the kaolin/terracotta/chert **layers** (they overwrite whole strata and would fight Still Life's own "
-      "painted-desert layering), `grass_on_sandy_soil` (replaced by this mod's own soil patches), chalk, pink-sandstone and terracotta cliffs (their ground blocks "
-      "don't exist in Still Life), granite rock (unused by NS), `kaolin_rock`, sand layers. " + ", ".join(f"`{f.id.split(':',1)[1]}`" for f in ng) + ".")
+    a("Since 0.5.0 **nothing is added to the ground or stone**: these Nature's Spirit features paint extra patches on top of the terrain, which looked wrong next to Still Life's own "
+      "geology. The stone side is done by *replacing* Still Life's terracotta strata instead (see `geology.md`); sandy soil, red moss and the plants that need them "
+      "(succulents, tundra red vegetation) are not placed because their soil patches are gone. " + ", ".join(f"`{f.id.split(':',1)[1]}`" for f in ng) + ".")
     a("")
 
     # ---------------------------------------------------------- unused
@@ -451,8 +460,8 @@ def vegetation_report(features: dict, cfg: dict, sets: dict, missing: list, unkn
     # ---------------------------------------------------------- planned modifiers
     a("## Planned biome modifiers")
     a("")
-    a(f"{len(groups)} modifiers (one per category, target biome set and decoration step), each `neoforge:add_features`. Plants use `vegetal_decoration`; "
-      f"ground features use the step Nature's Spirit itself uses (surface 'cliffs' `raw_generation`, this mod's soil/moss patches `surface_structures`, so the plants that need them come after).")
+    a(f"{len(groups)} modifiers (one per category, target biome set and decoration step), each `neoforge:add_features`, all in `vegetal_decoration`. "
+      f"Features listed as `thinned/...` or `river/...` are this mod's own copies of a Nature's Spirit placed feature with a chance-of-running modifier in front; everything after it is NS's own placement.")
     a("")
     a("Multi-set targets are named `mix_<hash>` (readable names would exceed Windows path limits); each line lists its sets and features.")
     a("")
@@ -533,5 +542,95 @@ def fallen_report(plan, sl_name: str) -> str:
     a("|---|---|---|")
     for d in sorted(kept, key=lambda d: (d.biome, d.fallen)):
         a(f"| {d.biome.split(':',1)[1]} | `{d.placed_id.split('/')[-1]}` | {d.reason} |")
+    a("")
+    return "\n".join(L) + "\n"
+
+
+# ====================================================================== geology
+
+def _ncdf(x: float, sd: float = 0.573) -> float:
+    import math
+    return 0.5 * (1 + math.erf(x / (sd * math.sqrt(2))))
+
+
+def geology_report(plan, cfg: dict, sl_name: str) -> str:
+    """Markdown for the geology stage. Zone shares use the measured spread of Still Life's `sedimentary` noise (sd 0.573, see tools/dev/noise_stats.py)."""
+    L: list[str] = []
+    a = L.append
+    nice = lambda b: b.split(":", 1)[1]
+    share = lambda lo, hi: (_ncdf(min(hi, 0.1)) - _ncdf(max(lo, -10))) / _ncdf(0.1)
+    a("# Geology (0.5.0): terracotta replaced in place")
+    a("")
+    a(f"Generated by `tools/generate.py` from `{sl_name}` and `tools/geology.json`. Nothing is added on top of the terrain: Still Life's own rock rules are rewritten "
+      "so the terracotta they paint becomes Nature's Spirit stone, in the same places and at the same heights.")
+    a("")
+    a("## What Still Life does with terracotta")
+    a("")
+    a("Still Life colours the rock under the surface (down to 20 blocks) by three overlapping noise 'regimes' (`intrusion`, `pluton`, `pyroclastic`, `sedimentary`; "
+      "regions are 1000+ blocks across): igneous (granite, diorite, smooth basalt), mixed (light-gray terracotta, tuff, andesite, basalt) and sedimentary "
+      "(stone, or plain terracotta with six orange-terracotta bands at fixed heights). Measured on the noise itself, about 36% of the rock is sedimentary regime and "
+      "56% of that is terracotta, so roughly **one fifth of all exposed rock** was terracotta, in every biome; Still Life's cliff, boulder and slope features then copy or test for it.")
+    a("")
+    a("| where | what changed |")
+    a("|---|---|")
+    a(f"| `noise_settings/overworld.json` (surface rule) | sedimentary terracotta region -> per-biome palettes below; light-gray pluton terracotta -> `{nice(cfg['light_gray_pluton'])}`; "
+      f"buried woods floor -> `{nice(cfg['buried_woods'])}`; rare chalk cliffs added (below). The six bands stay at y {', '.join(f'{lo}-{hi}' for lo, hi in plan.bands)} |")
+    a(f"| {len(plan.features)} configured features | see 'Features changed' |")
+    a("| carver tags | `overworld_carver_replaceables` and `overworld_carver_entrance_replaceables` get the new blocks so caves and ravines cut through them like terracotta |")
+    a("")
+    a("## Palettes")
+    a("")
+    a("Each biome class gets one palette. A palette splits the old terracotta region by the `sedimentary` noise into large smooth zones (shares below are of the old terracotta area, "
+      "estimated from the noise; they are shares of *area*, the exact look depends on terrain). 'banded' means Still Life's six height bands in the given colour over a base block.")
+    a("")
+    a("| palette | biomes | zones (share of old terracotta area) |")
+    a("|---|---|---|")
+    for pal, p in plan.palettes.items():
+        n = len(plan.class_biomes.get(pal, []))
+        lo, parts = -10.0, []
+        for z in p["zones"]:
+            pct = round(100 * share(lo, z["to"]))
+            if "block" in z:
+                parts.append(f"{pct}% `{nice(z['block'])}`")
+            else:
+                cols = z["bands"]["colors"]
+                cl = nice(cols[0]) if len(set(cols)) == 1 else "/".join(dict.fromkeys(nice(c).replace('natures_spirit:', '') for c in cols))
+                parts.append(f"{pct}% banded `{cl}` over `{nice(z['bands']['base'])}`")
+            lo = z["to"]
+        a(f"| **{pal}** - {p['description']} | {n} | " + "; ".join(parts) + " |")
+    a("")
+    a("## Which biome gets which palette")
+    a("")
+    for pal, ids in plan.class_biomes.items():
+        a(f"- **{pal}** ({len(ids)}): " + ", ".join(nice(b) for b in ids))
+    a("")
+    a(f"Cave biomes listed in Still Life's own exclusion ({len(plan.excluded_biomes)}) keep their own rules. `scorched_caves` still uses vanilla's built-in badlands bands (code, not data), which cannot be re-coloured here.")
+    a("")
+    ch = plan.chalk
+    a("## Chalk cliffs (rare)")
+    a("")
+    a(f"`{nice(ch['block'])}` replaces the rock on **steep columns** (a cliff or steep slope: neighbouring surface heights differ by 4 or more) where the `river_sediments` noise is above "
+      f"{ch['min']} (about {round(100 * (1 - _ncdf(ch['min'], 0.587)))}% of the map, in provinces a few hundred blocks wide) and the rock regime is not igneous, "
+      f"in these {len(plan.chalk_biomes)} temperate biomes only: " + ", ".join(nice(b) for b in plan.chalk_biomes) + ". "
+      "Grass and dirt still cover the top of the slope, so you see white faces under green: the chalk-cliff look. Raise `chalk.min` in `tools/geology.json` to make them rarer, lower it for more.")
+    a("")
+    a("## Features changed (Still Life configured features that mention terracotta)")
+    a("")
+    a("Blocks a feature *places* are mapped (terracotta -> kaolin, orange -> orange kaolin, light gray -> light-gray kaolin, cyan/green -> travertine, ...); block lists that only *test* "
+      "for terracotta get the new blocks appended (terracotta is kept in the list); the cliff painter `stone_cliff` additionally learns to continue each new rock the way it continued terracotta.")
+    a("")
+    a("| feature | lists extended | blocks mapped | cliff rules added |")
+    a("|---|---|---|---|")
+    for rel, st in plan.stats.items():
+        a(f"| `{rel}` | {st['lists']} | {st['names']} | {st['rules']} |")
+    a("")
+    a("Blocks the replacement can place: " + ", ".join(f"`{nice(b)}`" for b in plan.extras) + ".")
+    a("")
+    a("## Not changed")
+    a("")
+    if plan.unchanged_mentions:
+        a("Still Life data that names terracotta but was left alone: " + ", ".join(f"`{n.removeprefix('data/')}`" for n in plan.unchanged_mentions) + " (the legacy `overworld_old` preset).")
+    a("")
+    a("**After a Still Life update:** the surface rule is copied from the Still Life jar at generation time; re-run `python tools/generate.py all` (the generator stops with a message if the rule no longer has the expected shape).")
     a("")
     return "\n".join(L) + "\n"
