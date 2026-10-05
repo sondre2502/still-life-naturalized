@@ -161,7 +161,24 @@
     "wetland": ["wetland_temperate", "wetland_cold", "wetland_warm", "beach_warm", "tropical_forest"]
   },
 
-  "enabled": false,
+  "enabled": true,
+
+  "allow": {
+    "_note": "0.3.0 curated set: wetland plants only, plus five low-density flowers/plants each limited to ONE biome family. Everything else (all grass and fern patches, other flowers, succulents, cacti) stays off. null = the feature's default analog sets.",
+    "natures_spirit:cattails_placed": null,
+    "natures_spirit:patch_sedge_grass": null,
+    "natures_spirit:patch_tall_sedge_grass": null,
+    "natures_spirit:patch_sedge_grass_water": null,
+    "natures_spirit:patch_azolla": null,
+    "natures_spirit:patch_waterlily_noise": null,
+    "natures_spirit:lotus_plant_placed": ["wetland_temperate", "wetland_cold", "wetland_warm"],
+    "natures_spirit:patch_beach_grass": null,
+    "natures_spirit:flower_redwood_placed": ["temperate_rainforest"],
+    "natures_spirit:flower_fir_placed": ["boreal_forest"],
+    "natures_spirit:flower_tropical_woods": ["tropical_forest"],
+    "natures_spirit:flower_xeric": ["mediterranean", "shrub_arid"],
+    "natures_spirit:rooted_desert_turnip_placed": ["desert_core"]
+  },
 
   "include_ambiguous": [],
 

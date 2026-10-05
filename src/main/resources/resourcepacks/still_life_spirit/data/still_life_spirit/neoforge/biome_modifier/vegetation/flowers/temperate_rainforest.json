@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:sets/temperate_rainforest",
+  "features": [
+    "natures_spirit:flower_redwood_placed"
+  ],
+  "step": "vegetal_decoration"
+}

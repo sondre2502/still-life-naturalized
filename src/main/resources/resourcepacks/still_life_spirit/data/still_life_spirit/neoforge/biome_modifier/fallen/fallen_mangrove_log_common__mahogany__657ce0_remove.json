@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:old_growth_tropical_rainforest",
+    "still_life:tropical_rainforest"
+  ],
+  "features": [
+    "still_life:pf_foliage/trees/fallen/fallen_mangrove_log_common"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

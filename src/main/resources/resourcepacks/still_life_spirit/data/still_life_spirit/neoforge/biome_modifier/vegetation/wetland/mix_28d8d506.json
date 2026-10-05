@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_spirit:targets/mix_28d8d506",
+  "features": [
+    "natures_spirit:cattails_placed",
+    "natures_spirit:lotus_plant_placed",
+    "natures_spirit:patch_azolla",
+    "natures_spirit:patch_sedge_grass",
+    "natures_spirit:patch_sedge_grass_water",
+    "natures_spirit:patch_tall_sedge_grass",
+    "natures_spirit:patch_waterlily_noise"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:aspen_taiga",
+    "still_life:aspen_woodlands"
+  ],
+  "features": [
+    "still_life_spirit:fallen/fallen_stripped_pale_oak_log/aspen"
+  ],
+  "step": "vegetal_decoration"
+}

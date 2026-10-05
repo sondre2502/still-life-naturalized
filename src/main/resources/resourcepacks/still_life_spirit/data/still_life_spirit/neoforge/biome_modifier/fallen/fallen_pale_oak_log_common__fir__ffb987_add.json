@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:coastal_temperate_rainforest",
+    "still_life:humid_temperate_beach",
+    "still_life:old_growth_coastal_temperate_rainforest",
+    "still_life:temperate_rainforest",
+    "still_life:temperate_rainforest_wetlands"
+  ],
+  "features": [
+    "still_life_spirit:fallen/fallen_pale_oak_log_common/fir"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -20,6 +20,34 @@
     "ns_decorators": true,
     "exclude_decorators": ["minecraft:beehive", "minecraft:alter_ground"]
   },
+  "companions": {
+    "_readme": [
+      "Still Life files OUTSIDE trees/ that react to the vanilla trunk/leaf blocks of the trees we replaced; without these the swapped trees lose behaviour.",
+      "marker_rename: a species places marker blocks that a separate Still Life feature later searches for by id (palm_trunk places oak_wood markers,",
+      "  the separate palm_crown placed features scan for them). The ids in those files' matching_blocks follow the species' renamed blocks.",
+      "tree_vicinity: forest-floor features that fire when logs/leaves are overhead (leaf litter, podzol / coarse dirt / rooted dirt patches). Every",
+      "  matching_blocks list containing vanilla logs, wood or leaves gets the NS logs, wood or leaves of all replaced species appended (originals kept)."
+    ],
+    "marker_rename": [
+      {"species": "coconut", "files": ["placed_feature/pf_foliage/trees/palm_crown", "placed_feature/pf_foliage/trees/palm_crown_additional"]}
+    ],
+    "tree_vicinity": [
+      "placed_feature/pf_foliage/ground/leaf_litter_normal",
+      "placed_feature/pf_foliage/ground/leaf_litter_rare",
+      "configured_feature/cf_terrain/forest/podzol_patches",
+      "configured_feature/cf_terrain/forest/coarse_dirt_patches",
+      "configured_feature/cf_terrain/forest/rooted_dirt_patches"
+    ]
+  },
+  "fallen": {
+    "_readme": [
+      "Still Life's fallen logs mirror the bark stand-in of the trees around them (fallen_pale_oak_log = douglas fir, fallen_stripped_dark_oak_log = fir, ...).",
+      "Per biome: a fallen log whose bark block is used ONLY by replaced trees in that biome is swapped for the NS log of that species (several species => random pick).",
+      "If any unreplaced tree in the biome shares that bark block, Still Life's fallen log is left alone. Implemented with neoforge:remove_features + add_features."
+    ],
+    "enabled": true,
+    "exclude_species": ["joshua"]
+  },
   "species": {
     "aspen": {
       "files": ["aspen", "aspen_large", "aspen_dead"],
@@ -49,7 +77,8 @@
       "ns_tree": "natures_spirit:redwood_tree"
     },
     "cypress": {
-      "files": ["cypress", "bald_cypress"],
+      "_note": "Mediterranean cypress only. bald_cypress (a Louisiana bayou tree) deliberately stays Still Life's own, and so do maple and buried_maple (colours not wanted).",
+      "files": ["cypress"],
       "log": "natures_spirit:cypress_log",
       "wood": "natures_spirit:cypress_wood",
       "leaves": [{"block": "natures_spirit:cypress_leaves", "weight": 1}],
@@ -61,21 +90,6 @@
       "wood": "natures_spirit:larch_wood",
       "leaves": [{"block": "natures_spirit:larch_leaves", "weight": 1}],
       "ns_tree": "natures_spirit:larch_tree"
-    },
-    "maple": {
-      "files": ["maple", "buried_maple"],
-      "log": "natures_spirit:maple_log",
-      "wood": "natures_spirit:maple_wood",
-      "leaves": [
-        {"block": "natures_spirit:red_maple_leaves", "weight": 1},
-        {"block": "natures_spirit:orange_maple_leaves", "weight": 1},
-        {"block": "natures_spirit:yellow_maple_leaves", "weight": 1}
-      ],
-      "ns_trees": {
-        "natures_spirit:red_maple_leaves": "natures_spirit:red_maple_tree",
-        "natures_spirit:orange_maple_leaves": "natures_spirit:orange_maple_tree",
-        "natures_spirit:yellow_maple_leaves": "natures_spirit:yellow_maple_tree"
-      }
     },
     "mahogany": {
       "files": ["mahogany", "mahogany_large"],

@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:cold_taiga",
+    "still_life:cold_taiga_clearings",
+    "still_life:larch_woodlands",
+    "still_life:wooded_highlands"
+  ],
+  "features": [
+    "still_life:pf_foliage/trees/fallen/fallen_dark_oak_log"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

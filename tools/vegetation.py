@@ -201,6 +201,13 @@ def assign_targets(features: dict[str, Feature], cfg: dict, sets: dict[str, list
         included = f.category in INCLUDE_CATEGORIES or (f.category == "ambiguous" and f.id in include_amb)
         if f.id in skip:
             f.skip_reason = skip[f.id]
+        allow = cfg.get("allow")
+        if allow is not None:
+            # curated mode: only listed features, optionally with their own (narrower) target sets
+            if f.id not in allow:
+                f.skip_reason = f.skip_reason or "not on the allow list"
+            elif allow[f.id]:
+                f.sets = list(allow[f.id])
         f.enabled = bool(included and f.sets and not f.skip_reason)
     return unknown
 

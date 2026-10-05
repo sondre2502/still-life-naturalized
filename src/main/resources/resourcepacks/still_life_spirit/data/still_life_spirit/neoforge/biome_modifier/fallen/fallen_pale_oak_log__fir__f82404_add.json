@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:aspen_woodlands",
+    "still_life:sparse_temperate_rainforest",
+    "still_life:temperate_rainforest_highlands"
+  ],
+  "features": [
+    "still_life_spirit:fallen/fallen_pale_oak_log/fir"
+  ],
+  "step": "vegetal_decoration"
+}
