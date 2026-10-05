@@ -14,7 +14,7 @@
     "  'to' is the upper bound of a zone (the first zone starts at -10, the last must end at 0.1). A zone is either a plain block or 'bands':",
     "  Still Life's six height bands (kept at their original heights) in the given colour(s) over a base block.",
     "classes: which palette a biome gets. First matching class wins (regular expressions on the Still Life biome name); everything else uses 'default'.",
-    "chalk: rare white-chalk cliffs. Needs a Still Life biome from 'biomes', a steep column, and the noise above 'min' (raise it to make chalk rarer)."
+    "chalk: white-chalk cliffs, BEACH CLIFFS ONLY: needs one of the beach biomes in 'biomes', a column whose surface is at least 'min_surface_y' high (beach ground is normally y 62-68, so 72+ is a headland or cliff; raise it for fewer, taller cliffs), a non-igneous rock regime, and the noise above 'min' (raise it to make chalk rarer). 'steep_only' adds vanilla's steep test, which almost never fires in Still Life's smooth terrain."
   ],
   "enabled": true,
   "sedimentary_noise": "still_life:sedimentary",
@@ -80,14 +80,12 @@
   "chalk": {
     "block": "natures_spirit:white_chalk",
     "noise": "still_life:river_sediments",
-    "min": 0.45,
+    "min": 0.0,
     "intrusion_max": 0.3,
-    "steep_only": true,
+    "steep_only": false,
+    "min_surface_y": 72,
     "biomes": [
-      "temperate_forest", "temperate_mixed_forest", "mixed_wood_forest", "mixed_wood_plains", "mixed_forest_steppe", "birch_forest",
-      "old_growth_temperate_forest", "prairie", "lush_prairie", "wooded_prairie", "prairie_highlands", "prairie_lowlands", "wooded_highlands",
-      "warm_temperate_woodlands", "warm_temperate_clearings", "mediterranean_steppe", "wooded_mediterranean_steppe",
-      "temperate_beach", "dry_temperate_beach", "humid_temperate_beach", "warm_temperate_beach"
+      "temperate_beach", "dry_temperate_beach", "humid_temperate_beach", "warm_temperate_beach", "mediterranean_beach"
     ]
   },
   "terracotta_map": {

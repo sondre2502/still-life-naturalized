@@ -1,5 +1,5 @@
 {
-  "_readme": ["B2 vegetation rules for tools/generate.py. Edit this file and re-run; never hand-edit generated files.", "classification.rules: ordered, first regex match on the NS placed-feature path wins. Trees/bushes are detected structurally first.", "category_allowed_sets: optional per-category whitelist of sets; analog sets outside it are dropped (wetland plants only go to wetlands, tropical forest ponds and beaches, not every forest whose NS analog happens to have a pond).", "biome_sets: explicit lists of Still Life biomes (checked against the jar; the generator reports unknown names and uncovered biomes).", "ns_biome_analogs: which Still Life sets each NS biome corresponds to (by climate, wetness and vegetation type, using the biome names, tags and", "  climate values; Still Life's temperature/downfall fields are mostly placeholders, e.g. deserts and muskeg are all 2.0/0.0, so names and tags decide).", "A feature's proposed targets = union of the analog sets of every NS biome that uses it (NS biome JSON feature lists).", "skip: features that would silently place nothing in Still Life (NS-only ground block required). Listed in the report, not generated.", "include_ambiguous: ambiguous features the user has approved; empty until approved.", "enabled: false (0.2.0 'trees only') => `generate.py vegetation` removes the generated vegetation files and writes none; the report is still produced.", "0.5.0: 'rivers' adds light wetland/foliage cover on Still Life's rivers (own copies of NS features at the given keep); 'patches' is empty (the disk patches were removed)."],
+  "_readme": ["B2 vegetation rules for tools/generate.py. Edit this file and re-run; never hand-edit generated files.", "classification.rules: ordered, first regex match on the NS placed-feature path wins. Trees/bushes are detected structurally first.", "category_allowed_sets: optional per-category whitelist of sets; analog sets outside it are dropped (wetland plants only go to wetlands, tropical forest ponds and beaches, not every forest whose NS analog happens to have a pond).", "biome_sets: explicit lists of Still Life biomes (checked against the jar; the generator reports unknown names and uncovered biomes).", "ns_biome_analogs: which Still Life sets each NS biome corresponds to (by climate, wetness and vegetation type, using the biome names, tags and", "  climate values; Still Life's temperature/downfall fields are mostly placeholders, e.g. deserts and muskeg are all 2.0/0.0, so names and tags decide).", "A feature's proposed targets = union of the analog sets of every NS biome that uses it (NS biome JSON feature lists).", "skip: features that would silently place nothing in Still Life (NS-only ground block required). Listed in the report, not generated.", "include_ambiguous: ambiguous features the user has approved; empty until approved.", "enabled: false (0.2.0 'trees only') => `generate.py vegetation` removes the generated vegetation files and writes none; the report is still produced.", "0.5.0: 'rivers' adds light wetland/foliage cover on Still Life's rivers: own copies of NS features. keep = runs per chunk (>=1) or share of chunks (<1); tries = factor on the patch's attempts, spread = patch radius, so fewer, smaller and more scattered patches. 'patches' is empty (the disk patches were removed)."],
   "biome_sets": {
     "wetland_temperate": {
       "description": "Temperate marshes, swamps, flooded grassland",
@@ -247,44 +247,56 @@
     {
       "feature": "natures_spirit:patch_sedge_grass_water",
       "sets": ["river_all"],
-      "keep": 3,
-      "why": "sedge growing in the river bed"
+      "keep": 1,
+      "tries": 0.35,
+      "spread": 9,
+      "why": "a few sedge tufts in the river bed"
     },
     {
       "feature": "natures_spirit:cattails_placed",
       "sets": ["river_all"],
-      "keep": 3,
-      "why": "cattails on the banks"
+      "keep": 1.5,
+      "tries": 0.3,
+      "spread": 9,
+      "why": "scattered cattails on the banks"
     },
     {
       "feature": "natures_spirit:patch_sedge_grass",
       "sets": ["river_all"],
-      "keep": 2,
-      "why": "sedge on the banks"
+      "keep": 1,
+      "tries": 0.35,
+      "spread": 9,
+      "why": "scattered sedge on the banks"
     },
     {
       "feature": "natures_spirit:patch_tall_sedge_grass",
       "sets": ["river_all"],
-      "keep": 2,
-      "why": "tall sedge on the banks"
+      "keep": 1,
+      "tries": 0.3,
+      "spread": 9,
+      "why": "a little tall sedge on the banks"
     },
     {
       "feature": "natures_spirit:patch_azolla",
       "sets": ["river_mild"],
-      "keep": 0.2,
-      "why": "azolla on slow water"
+      "keep": 0.05,
+      "tries": 0.35,
+      "spread": 7,
+      "why": "azolla on slow water, rare"
     },
     {
       "feature": "natures_spirit:patch_waterlily_noise",
       "sets": ["river_mild"],
-      "keep": 0.35,
-      "why": "water lilies"
+      "keep": 0.2,
+      "why": "water lilies, rare"
     },
     {
       "feature": "natures_spirit:flower_river_placed",
       "sets": ["river_mild"],
-      "keep": 4,
-      "why": "Nature's Spirit's own river-bank flowers (lily of the valley, bleeding heart, anemone, hibiscus)"
+      "keep": 2,
+      "tries": 0.3,
+      "spread": 8,
+      "why": "Nature's Spirit's own river-bank flowers (lily of the valley, bleeding heart, anemone, hibiscus), scattered"
     }
   ]
 }

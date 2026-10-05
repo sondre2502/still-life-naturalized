@@ -5,7 +5,7 @@
 
 Evaluates the generated geology sequence (the `stone_depth 20` branch of the rewritten overworld.json) for sampled inputs: every biome, random
 noise values drawn like Still Life's noises (sd ~0.6), random heights, steep or not. Asserts that it always returns a block, never terracotta, only
-uses blocks of the palette of the biome's class, only produces chalk where allowed, and prints the block distribution per palette so it can be
+uses blocks of the palette of the biome's class, only produces chalk where allowed (beach biome, surface high enough, noise, regime), and prints the block distribution per palette so it can be
 compared with the shares in reports/geology.md.
 """
 import json
@@ -29,7 +29,9 @@ def cond(c, ctx):
     if t == "noise_threshold":
         return c["min_threshold"] <= ctx["n"][c["noise"].split(":")[1]] < c["max_threshold"]
     if t == "y_above":
-        return ctx["y"] >= c["anchor"]["absolute"]
+        # vanilla: (blockY + stoneDepthAbove if add_stone_depth else blockY) >= anchor + surface_depth * multiplier (surface depth taken as 4 here)
+        base = ctx["surface"] if c.get("add_stone_depth") else ctx["y"]
+        return base >= c["anchor"]["absolute"] + 4 * c.get("surface_depth_multiplier", 0)
     if t == "not":
         return not cond(c["invert"], ctx)
     if t == "steep":
@@ -69,7 +71,8 @@ def main():
     problems = 0
     for biome, pal in cls_of.items():
         for _ in range(3000):
-            ctx = {"biome": biome, "y": rng.randint(50, 160), "steep": rng.random() < 0.25,
+            y = rng.randint(50, 160)
+            ctx = {"biome": biome, "y": y, "surface": y + rng.randint(0, 12), "steep": rng.random() < 0.25,
                    "n": {k: rng.gauss(0, 0.59) for k in ("intrusion", "pluton", "pyroclastic", "sedimentary", "river_sediments")}}
             r = run(geo, ctx)
             if r is None:
@@ -83,7 +86,9 @@ def main():
             sed_terracotta = n["intrusion"] < -0.2 and n["sedimentary"] < 0.1
             if r == cfg["chalk"]["block"]:
                 chalk_seen[biome] += 1
-                if not (f"{biome}" in plan.chalk_biomes and ctx["steep"] and n["river_sediments"] >= cfg["chalk"]["min"] and n["intrusion"] < cfg["chalk"]["intrusion_max"]):
+                ch = cfg["chalk"]
+                if not (biome in plan.chalk_biomes and (not ch.get("steep_only") or ctx["steep"]) and ctx["surface"] >= ch.get("min_surface_y", -999)
+                        and n["river_sediments"] >= ch["min"] and n["intrusion"] < ch["intrusion_max"]):
                     problems += 1
                     print("CHALK WHERE NOT ALLOWED", biome, ctx)
             elif sed_terracotta:

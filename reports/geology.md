@@ -34,9 +34,9 @@ Each biome class gets one palette. A palette splits the old terracotta region by
 
 Cave biomes listed in Still Life's own exclusion (12) keep their own rules. `scorched_caves` still uses vanilla's built-in badlands bands (code, not data), which cannot be re-coloured here.
 
-## Chalk cliffs (rare)
+## Chalk cliffs (beach cliffs only)
 
-`white_chalk` replaces the rock on **steep columns** (a cliff or steep slope: neighbouring surface heights differ by 4 or more) where the `river_sediments` noise is above 0.45 (about 22% of the map, in provinces a few hundred blocks wide) and the rock regime is not igneous, in these 21 temperate biomes only: temperate_forest, temperate_mixed_forest, mixed_wood_forest, mixed_wood_plains, mixed_forest_steppe, birch_forest, old_growth_temperate_forest, prairie, lush_prairie, wooded_prairie, prairie_highlands, prairie_lowlands, wooded_highlands, warm_temperate_woodlands, warm_temperate_clearings, mediterranean_steppe, wooded_mediterranean_steppe, temperate_beach, dry_temperate_beach, humid_temperate_beach, warm_temperate_beach. Grass and dirt still cover the top of the slope, so you see white faces under green: the chalk-cliff look. Raise `chalk.min` in `tools/geology.json` to make them rarer, lower it for more.
+`white_chalk` replaces the rock in **a column whose surface is at least y 72 (beach ground is normally y 62-68, so this is a headland or cliff)**, in these 5 **beach biomes only**: temperate_beach, dry_temperate_beach, humid_temperate_beach, warm_temperate_beach, mediterranean_beach, where the rock regime is not igneous and the `river_sediments` noise is above 0.0 (about 50% of the map, in provinces a few hundred blocks wide). Inland slopes never get chalk. The sand/grass cap stays on top and the white rock shows in the exposed face, from the waterline up. Measured on a generated coast: about 3% of temperate-beach columns reach y 72, so chalk cliffs are rare because high beach ground is rare. `min_surface_y` (raise for fewer, taller cliffs) and `min` (raise for rarer provinces) in `tools/geology.json` tune it. (Vanilla's `steep` test was tried first and dropped: in Still Life's terrain it practically never fires, and it only flags cliffs facing one direction.)
 
 ## Features changed (Still Life configured features that mention terracotta)
 

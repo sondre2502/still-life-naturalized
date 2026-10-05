@@ -1,6 +1,6 @@
-# Test checklist (version 0.5.0)
+# Test checklist (version 0.5.1)
 
-Everything here is for you to check in game. What's new since 0.4.0 is sections 5 and 6; the rest is carried over.
+Everything here is for you to check in game. What's new since 0.5.0: the chalk bullet in section 5 and the river bullet in section 6; sections 5 and 6 as a whole are new since 0.4.0.
 
 ## 0. Set up the instance
 
@@ -9,7 +9,7 @@ NeoForge **21.1.255**. Put these jars in `mods/` and **remove every older `still
 | jar | where from |
 |---|---|
 | `natures_spirit-2.2.5-1.21.1-notb.jar` | `dist/` (the TerraBlender-free build) |
-| `still_life_spirit-0.5.0.jar` | `dist/` |
+| `still_life_spirit-0.5.1.jar` | `dist/` |
 | `still-life-0.3-1.21.1[UNOFFICIAL BACKPORT].jar` | your jar |
 | `lithosphere-1.8.2.jar` | your jar |
 | `VanillaBackport-neoforge-1.21.1-1.1.7.10.jar` + `Platform-neoforge-1.21.1-1.3.3.jar` | your jars |
@@ -77,13 +77,13 @@ Walk or fly along cliffs, mountain sides and bare slopes. Still Life's terracott
 - [ ] Zones are big smooth regions (hundreds to thousands of blocks), not round splotches. Tell me if one rock dominates too much anywhere.
 - [ ] **Caves and ravines** cut through the new rock normally (no walls of rock stopping them at a chert/kaolin/travertine boundary).
 - [ ] **Boulders and cliff-side ground** continue the same rock (no terracotta boulders; a ground patch next to a chert cliff is chert, not stone).
-- [ ] **Chalk cliffs (rare):** white chalk faces under grass on steep slopes in temperate forests, prairies, wooded highlands and temperate beaches. May take some exploring: a province a few hundred blocks wide, only where it is steep. If you never see any, lower `chalk.min` in `tools/geology.json` (0.45 now); if too many, raise it (0.7 is much rarer).
+- [ ] **Chalk cliffs, beach only and rare:** white chalk in the exposed rock of raised ground (y 72 and up) in the five beach biomes (temperate, dry temperate, humid temperate, warm temperate, Mediterranean): headlands and cliffs next to a beach, from the waterline up, with sand or grass on top. **No chalk inland, on forest or prairie slopes.** Most beaches are flat (ground y 62-68) and get none; the dev test coast had it in about 1 chunk in 90. If you never see any, lower `chalk.min_surface_y` in `tools/geology.json` (72 now, try 68); if it is too common, raise it.
 - [ ] Snow does not settle wrongly on the new rock; seagrass still grows on the seabed where the rock is exposed.
 
 ## 6. Plants
 
 - [ ] **Wetlands** (marsh, swamp, fen, bog, mangrove, bayou ...): cattails, sedge grass, azolla, lilies, lotus, now about 20-30% sparser than 0.4.0. Tell me if still too dense or now too thin.
-- [ ] **Rivers** (any `*_river` biome): sedge in the river bed and along the banks, cattails on the banks, tall sedge; in temperate, warm temperate, Mediterranean, steppe, savanna and tropical-rainforest rivers also a little azolla, water lilies and bank flowers (lily of the valley, bleeding heart, anemone, hibiscus). Desert, boreal, tundra and arctic rivers: sedge and cattails only.
+- [ ] **Rivers** (any `*_river` biome): now **sparse**: a few scattered sedge tufts in the river bed and on the banks, an occasional cattail group, very little tall sedge; in temperate, warm temperate, Mediterranean, steppe, savanna and tropical-rainforest rivers also an odd azolla patch, some lily pads and a few bank flowers (lily of the valley, bleeding heart, anemone, hibiscus). Desert, boreal, tundra and arctic rivers: sedge and cattails only. Should read as "a bit of life", not as banks full of plants; tell me if it is still too much or now too little, and which plant.
 - [ ] **Single-biome plants:** temperate rainforests (bluebells, irises), boreal forest (heather, alliums), tropical forests (bluets, gardenias), Mediterranean/arid shrubland (anemones, hibiscus), desert turnips in true deserts.
 - [ ] **Gone on purpose:** no beach grass, no succulents, no red tundra plants, no sandy-soil or red-moss patches, no NS cliffs/rocks, nothing frosty.
 

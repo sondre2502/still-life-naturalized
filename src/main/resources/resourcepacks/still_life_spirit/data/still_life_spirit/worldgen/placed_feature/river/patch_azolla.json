@@ -1,5 +1,5 @@
 {
-  "feature": "natures_spirit:patch_azolla",
+  "feature": "still_life_spirit:river/patch_azolla",
   "placement": [
     {
       "type": "minecraft:count",
@@ -8,11 +8,11 @@
         "distribution": [
           {
             "data": 1,
-            "weight": 20
+            "weight": 5
           },
           {
             "data": 0,
-            "weight": 80
+            "weight": 95
           }
         ]
       }

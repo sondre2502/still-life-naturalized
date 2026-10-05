@@ -129,11 +129,12 @@ def build_veg(args):
     unknown = veg.assign_targets(features, cfg, sets, set(data.biomes))
     veg.analyse_risks(data, features)
     patch_cf, patch_pf, patch_feats = veg.plan_patches(cfg) if cfg.get("enabled", True) else ({}, {}, [])
-    thinned, river_feats = veg.plan_thinned(data, features, cfg) if cfg.get("enabled", True) else ({}, [])
+    thinned, river_feats, river_cf = veg.plan_thinned(data, features, cfg) if cfg.get("enabled", True) else ({}, [], {})
     for pf in patch_feats + river_feats:
         features[pf.id] = pf
-    # our own placed features (ground patches, thinned and river copies) all live in this mod's namespace
+    # our own features (ground patches, thinned and river copies) all live in this mod's namespace
     patch_pf = OrderedDict(list(patch_pf.items()) + list(thinned.items()))
+    patch_cf = OrderedDict(list(patch_cf.items()) + list(river_cf.items()))
     groups = veg.plan_modifiers(features)
     sl_biomes = [f"still_life:{n[len('data/still_life/worldgen/biome/'):-5]}" for n in sl.names(prefix="data/still_life/worldgen/biome/", suffix=".json")]
     return cfg, data, features, sets, missing, unknown, groups, sl_biomes, patch_cf, patch_pf
@@ -143,7 +144,8 @@ def write_veg_pack(groups, sets, patch_cf, patch_pf, pack: Path):
     ns = PACK_NAMESPACE
     for top in (pack / f"data/{ns}/neoforge/biome_modifier/vegetation", pack / f"data/{ns}/tags",
                 pack / f"data/{ns}/worldgen/configured_feature/ground", pack / f"data/{ns}/worldgen/placed_feature/ground",
-                pack / f"data/{ns}/worldgen/placed_feature/thinned", pack / f"data/{ns}/worldgen/placed_feature/river"):
+                pack / f"data/{ns}/worldgen/placed_feature/thinned", pack / f"data/{ns}/worldgen/placed_feature/river",
+                pack / f"data/{ns}/worldgen/configured_feature/river"):
         if top.exists():
             shutil.rmtree(top)
     used_sets = sorted({s for (_, ss, _) in groups for s in ss})

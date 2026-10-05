@@ -350,10 +350,26 @@ def _thinned_copy(src_placed: dict, keep: float) -> dict:
     return out
 
 
-def plan_thinned(data: NsData, features: dict[str, Feature], cfg: dict) -> tuple[dict, list]:
-    """Own placed-feature copies for (a) allow-list features with keep < 1 and (b) the river entries of the config.
-    Returns ({path under placed_feature/: json}, [river pseudo-features]); the modifier planner then references the copies."""
+def _sparse_configured(name: str, cj: dict, tries: float, spread) -> dict:
+    """Copy of a random_patch / flower configured feature with fewer attempts per patch (`tries` is a factor) and, optionally, a wider spread:
+    the same plants, but scattered singles and small groups instead of a dense clump."""
+    import copy
+    out = copy.deepcopy(cj)
+    c = out.get("config", {})
+    if "tries" not in c or "xz_spread" not in c:
+        raise SystemExit(f"vegetation.json: {name} is not a patch-style feature (no tries / xz_spread), cannot make it sparser")
+    c["tries"] = max(1, round(c["tries"] * tries))
+    if spread:
+        c["xz_spread"] = int(spread)
+    return out
+
+
+def plan_thinned(data: NsData, features: dict[str, Feature], cfg: dict) -> tuple[dict, list, dict]:
+    """Own placed-feature copies for (a) allow-list features with keep < 1 and (b) the river entries of the config (optionally with a sparser
+    configured-feature copy: `tries` factor, `spread`). Returns ({path under placed_feature/: json}, [river pseudo-features],
+    {path under configured_feature/: json}); the modifier planner then references the copies."""
     placed: "OrderedDict[str, dict]" = OrderedDict()
+    configured: "OrderedDict[str, dict]" = OrderedDict()
     for pid in sorted(features):
         f = features[pid]
         if f.enabled and f.keep < 1.0 and pid in data.placed:
@@ -368,13 +384,21 @@ def plan_thinned(data: NsData, features: dict[str, Feature], cfg: dict) -> tuple
         name = src.split(":", 1)[1]
         rel = f"river/{name}"
         placed[rel] = _thinned_copy(data.placed[src], r["keep"])
+        why = "river entry: " + r.get("why", "copy of a Nature's Spirit feature at reduced density")
+        if "tries" in r or "spread" in r:
+            cid, cj = data.resolve_configured(src)
+            if cj is None or cid == "(inline)":
+                raise SystemExit(f"vegetation.json: {src} has no separate configured feature to make sparser")
+            configured[rel] = _sparse_configured(cid, cj, float(r.get("tries", 1.0)), r.get("spread"))
+            placed[rel]["feature"] = f"{PACK_NAMESPACE}:{rel}"
+            why += f"; patches of {round(float(r.get('tries', 1.0)) * 100)}% the attempts, spread {r.get('spread', 'as NS')}"
         base = features.get(src)
-        f = Feature(f"{PACK_NAMESPACE}:{rel}", base.category if base else "wetland", "river entry: " + r.get("why", "copy of a Nature's Spirit feature at reduced density"),
+        f = Feature(f"{PACK_NAMESPACE}:{rel}", base.category if base else "wetland", why,
                     sources=[], configured_id=base.configured_id if base else "", configured_type=base.configured_type if base else "",
                     placement=base.placement if base else "", sets=list(r["sets"]), enabled=True, keep=float(r["keep"]), source_id=src)
         f.emit_id = f.id
         rivers.append(f)
-    return placed, rivers
+    return placed, rivers, configured
 
 
 # ---------------------------------------------------------------- our own ground patches (sandy soil, red moss)

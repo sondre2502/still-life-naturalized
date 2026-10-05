@@ -205,8 +205,14 @@ def transform_noise_settings(ns_json: dict, cfg: dict, sl_biomes: list[str], pla
         raise SystemExit("Still Life surface rule changed: geology sequence (stone_depth 20) not found")
     inner = _block(ch["block"])
     inner = _cond(_noise(ch["noise"], float(ch["min"]), 10.0), inner)
-    if ch.get("steep_only", True):
+    if ch.get("steep_only", False):
+        # note: vanilla's `steep` (a 4-block height step within 2 blocks, in one direction only) almost never happens in Still Life's smooth terrain,
+        # so it is off by default; `min_surface_y` is the cliff test that works
         inner = _cond(OrderedDict(type="minecraft:steep"), inner)
+    if ch.get("min_surface_y") is not None:
+        # the column's surface (block y + stone depth above) is at least this high: raised ground in a beach biome = a headland / cliff
+        inner = _cond(OrderedDict(type="minecraft:y_above", add_stone_depth=True, anchor=OrderedDict(absolute=int(ch["min_surface_y"])),
+                                  surface_depth_multiplier=0), inner)
     inner = _cond(_noise("still_life:intrusion", -10.0, float(ch["intrusion_max"])), inner)
     geo[0]["then_run"]["sequence"].insert(0, _cond(_biome(chalk_ids), inner))
     plan.chalk_biomes = chalk_ids

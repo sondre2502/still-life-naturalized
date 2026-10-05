@@ -1,9 +1,9 @@
 {
-  "feature": "natures_spirit:patch_sedge_grass_water",
+  "feature": "still_life_spirit:river/patch_sedge_grass_water",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 3
+      "count": 1
     },
     {
       "type": "minecraft:count",

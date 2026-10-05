@@ -607,12 +607,15 @@ def geology_report(plan, cfg: dict, sl_name: str) -> str:
     a(f"Cave biomes listed in Still Life's own exclusion ({len(plan.excluded_biomes)}) keep their own rules. `scorched_caves` still uses vanilla's built-in badlands bands (code, not data), which cannot be re-coloured here.")
     a("")
     ch = plan.chalk
-    a("## Chalk cliffs (rare)")
+    a("## Chalk cliffs (beach cliffs only)")
     a("")
-    a(f"`{nice(ch['block'])}` replaces the rock on **steep columns** (a cliff or steep slope: neighbouring surface heights differ by 4 or more) where the `river_sediments` noise is above "
-      f"{ch['min']} (about {round(100 * (1 - _ncdf(ch['min'], 0.587)))}% of the map, in provinces a few hundred blocks wide) and the rock regime is not igneous, "
-      f"in these {len(plan.chalk_biomes)} temperate biomes only: " + ", ".join(nice(b) for b in plan.chalk_biomes) + ". "
-      "Grass and dirt still cover the top of the slope, so you see white faces under green: the chalk-cliff look. Raise `chalk.min` in `tools/geology.json` to make them rarer, lower it for more.")
+    cond = f"a column whose surface is at least y {ch['min_surface_y']} (beach ground is normally y 62-68, so this is a headland or cliff)" if ch.get("min_surface_y") is not None else "any column"
+    a(f"`{nice(ch['block'])}` replaces the rock in **{cond}**, in these {len(plan.chalk_biomes)} **beach biomes only**: " + ", ".join(nice(b) for b in plan.chalk_biomes) + ", "
+      f"where the rock regime is not igneous and the `river_sediments` noise is above {ch['min']} (about {round(100 * (1 - _ncdf(ch['min'], 0.587)))}% of the map, in provinces a few hundred blocks wide). "
+      "Inland slopes never get chalk. The sand/grass cap stays on top and the white rock shows in the exposed face, from the waterline up. "
+      "Measured on a generated coast: about 3% of temperate-beach columns reach y 72, so chalk cliffs are rare because high beach ground is rare. "
+      "`min_surface_y` (raise for fewer, taller cliffs) and `min` (raise for rarer provinces) in `tools/geology.json` tune it. "
+      "(Vanilla's `steep` test was tried first and dropped: in Still Life's terrain it practically never fires, and it only flags cliffs facing one direction.)")
     a("")
     a("## Features changed (Still Life configured features that mention terracotta)")
     a("")

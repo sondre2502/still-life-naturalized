@@ -3940,27 +3940,11 @@
                       "if_true": {
                         "type": "minecraft:biome",
                         "biome_is": [
-                          "still_life:temperate_forest",
-                          "still_life:temperate_mixed_forest",
-                          "still_life:mixed_wood_forest",
-                          "still_life:mixed_wood_plains",
-                          "still_life:mixed_forest_steppe",
-                          "still_life:birch_forest",
-                          "still_life:old_growth_temperate_forest",
-                          "still_life:prairie",
-                          "still_life:lush_prairie",
-                          "still_life:wooded_prairie",
-                          "still_life:prairie_highlands",
-                          "still_life:prairie_lowlands",
-                          "still_life:wooded_highlands",
-                          "still_life:warm_temperate_woodlands",
-                          "still_life:warm_temperate_clearings",
-                          "still_life:mediterranean_steppe",
-                          "still_life:wooded_mediterranean_steppe",
                           "still_life:temperate_beach",
                           "still_life:dry_temperate_beach",
                           "still_life:humid_temperate_beach",
-                          "still_life:warm_temperate_beach"
+                          "still_life:warm_temperate_beach",
+                          "still_life:mediterranean_beach"
                         ]
                       },
                       "then_run": {
@@ -3974,14 +3958,19 @@
                         "then_run": {
                           "type": "minecraft:condition",
                           "if_true": {
-                            "type": "minecraft:steep"
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": true,
+                            "anchor": {
+                              "absolute": 72
+                            },
+                            "surface_depth_multiplier": 0
                           },
                           "then_run": {
                             "type": "minecraft:condition",
                             "if_true": {
                               "type": "minecraft:noise_threshold",
                               "max_threshold": 10.0,
-                              "min_threshold": 0.45,
+                              "min_threshold": 0.0,
                               "noise": "still_life:river_sediments"
                             },
                             "then_run": {
