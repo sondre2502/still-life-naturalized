@@ -1,0 +1,299 @@
+"""B2: classify every Nature's Spirit placed feature, propose Still Life target biomes by analogy, emit biome modifiers.
+
+NS placed features are referenced by id only; NS's feature files are never copied or altered, so NS's own density
+(count / rarity / noise placement) is kept as shipped.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from collections import OrderedDict, defaultdict
+from dataclasses import dataclass, field
+
+from common import PACK_NAMESPACE, Jar
+
+NS_DATA = "data/natures_spirit/"
+INCLUDE_CATEGORIES = ["wetland", "grasses_ferns", "flowers", "succulents_desert", "cold_vegetation", "mushrooms"]
+EXCLUDE_CATEGORIES = ["trees_bushes", "ground_stone", "terrain", "other"]
+STEP_NAMES = ["raw_generation", "lakes", "local_modifications", "underground_structures", "surface_structures",
+              "strongholds", "underground_ores", "underground_decoration", "fluid_springs", "vegetal_decoration", "top_layer_modification"]
+
+
+# ---------------------------------------------------------------- data loading
+
+class NsData:
+    def __init__(self, ns: Jar):
+        self.placed: dict[str, dict] = {}
+        self.configured: dict[str, dict] = {}
+        self.biomes: dict[str, dict] = {}
+        self.block_tags: dict[str, list] = {}
+        self._ns = ns
+        for name in ns.names(prefix=NS_DATA + "worldgen/placed_feature/", suffix=".json"):
+            rel = name[len(NS_DATA + "worldgen/placed_feature/"):-5]
+            self.placed[f"natures_spirit:{rel}"] = ns.read_json(name)
+        for name in ns.names(prefix=NS_DATA + "worldgen/configured_feature/", suffix=".json"):
+            rel = name[len(NS_DATA + "worldgen/configured_feature/"):-5]
+            self.configured[f"natures_spirit:{rel}"] = ns.read_json(name)
+        # NS also overrides a few minecraft: configured features (flower_warm, ...) in its always-on data
+        for name in ns.names(prefix="data/minecraft/worldgen/configured_feature/", suffix=".json"):
+            rel = name[len("data/minecraft/worldgen/configured_feature/"):-5]
+            self.configured[f"minecraft:{rel}"] = ns.read_json(name)
+        for name in ns.names(prefix=NS_DATA + "worldgen/biome/", suffix=".json"):
+            self.biomes[name[len(NS_DATA + "worldgen/biome/"):-5]] = ns.read_json(name)
+        for name in ns.names(prefix=NS_DATA + "tags/block/", suffix=".json"):
+            self.block_tags["natures_spirit:" + name[len(NS_DATA + "tags/block/"):-5]] = ns.read_json(name).get("values", [])
+        # c: biome tags per NS biome, as a short label list (evidence for the analog table)
+        tags: dict[str, list] = defaultdict(list)
+        base = "data/c/tags/worldgen/biome/"
+        for name in ns.names(prefix=base, suffix=".json"):
+            tag = name[len(base):-5].replace("/overworld", "")
+            for v in ns.read_json(name).get("values", []):
+                v = v["id"] if isinstance(v, dict) else v
+                if v.startswith("natures_spirit:"):
+                    tags[v.split(":", 1)[1]].append(tag.removeprefix("is_"))
+        self.biome_tags = {b: ", ".join(sorted(set(t))) for b, t in tags.items()}
+
+    # ---- tree detection (structural)
+    def is_tree(self, placed_id: str) -> bool:
+        return self._has_tree(self.placed[placed_id], {placed_id})
+
+    def _has_tree(self, node, seen: set) -> bool:
+        if isinstance(node, dict):
+            if node.get("type") == "minecraft:tree":
+                return True
+            for k, v in node.items():
+                if k in ("feature", "default") and isinstance(v, str):
+                    if self._ref_has_tree(v, seen):
+                        return True
+                elif k == "features" and isinstance(v, list):
+                    for e in v:
+                        if isinstance(e, str):
+                            if self._ref_has_tree(e, seen):
+                                return True
+                        elif self._has_tree(e, seen):
+                            return True
+                elif self._has_tree(v, seen):
+                    return True
+        elif isinstance(node, list):
+            return any(self._has_tree(v, seen) for v in node)
+        return False
+
+    def _ref_has_tree(self, ref: str, seen: set) -> bool:
+        if ref in seen:
+            return False
+        seen.add(ref)
+        for table in (self.configured, self.placed):
+            if ref in table and self._has_tree(table[ref], seen):
+                return True
+        return False
+
+    def resolve_configured(self, placed_id: str):
+        f = self.placed[placed_id]["feature"]
+        if isinstance(f, str):
+            return f, self.configured.get(f)
+        return "(inline)", f
+
+
+# ---------------------------------------------------------------- classification
+
+@dataclass
+class Feature:
+    id: str
+    category: str
+    reason: str
+    sources: list = field(default_factory=list)       # [(ns_biome, step)]
+    configured_id: str = ""
+    configured_type: str = ""
+    placement: str = ""
+    sets: list = field(default_factory=list)          # analog sets (ordered, unique)
+    unmapped_sources: list = field(default_factory=list)
+    risks: list = field(default_factory=list)
+    skip_reason: str = ""
+    enabled: bool = False
+
+
+def classify(data: NsData, cfg: dict) -> dict[str, Feature]:
+    rules = [(re.compile(r["match"]), r["category"], r["reason"]) for r in cfg["classification"]["rules"]]
+    fb = cfg["classification"]["fallback"]
+    out: dict[str, Feature] = {}
+    for pid in sorted(data.placed):
+        path = pid.split(":", 1)[1]
+        if data.is_tree(pid):
+            cat, reason = "trees_bushes", "tree / bush spawn (configured feature contains a tree)"
+        else:
+            cat, reason = fb["category"], fb["reason"]
+            for rx, c, r in rules:
+                if rx.search(path):
+                    cat, reason = c, r
+                    break
+            else:
+                if path.endswith("_checked"):
+                    cat, reason = "trees_bushes", "checked tree variant"
+        cid, cj = data.resolve_configured(pid)
+        f = Feature(pid, cat, reason, configured_id=cid, configured_type=(cj or {}).get("type", "(vanilla configured feature)"))
+        f.placement = placement_summary(data.placed[pid].get("placement", []))
+        out[pid] = f
+    # sources: every NS biome feature list
+    for bname, bj in data.biomes.items():
+        for step, feats in enumerate(bj.get("features", [])):
+            for ft in feats:
+                if isinstance(ft, str) and ft in out:
+                    out[ft].sources.append((bname, step))
+    return out
+
+
+def placement_summary(pl: list) -> str:
+    parts = []
+    for m in pl:
+        t = m["type"].split(":")[-1]
+        if t == "count":
+            c = m["count"]
+            parts.append(f"count {c if isinstance(c, int) else 'uniform(%s-%s)' % (c.get('min_inclusive'), c.get('max_inclusive'))}")
+        elif t == "rarity_filter":
+            if m["chance"] != 1:
+                parts.append(f"1/{m['chance']}")
+        elif t in ("noise_based_count", "noise_threshold_count"):
+            parts.append("noise-driven")
+        elif t in ("block_predicate_filter",):
+            parts.append("predicate")
+        elif t == "height_range":
+            parts.append("height_range")
+        elif t == "environment_scan":
+            parts.append("env_scan")
+    return ", ".join(parts)
+
+
+# ---------------------------------------------------------------- targets & risks
+
+def expand_sets(cfg: dict, sl: Jar) -> tuple[dict[str, list[str]], list[str]]:
+    exist = {n[len("data/still_life/worldgen/biome/"):-5] for n in sl.names(prefix="data/still_life/worldgen/biome/", suffix=".json")}
+    sets: dict[str, list[str]] = {}
+    missing = []
+    for name, s in cfg["biome_sets"].items():
+        ids = []
+        for b in s["biomes"]:
+            if b not in exist:
+                missing.append(f"{name}: {b}")
+                continue
+            ids.append(f"still_life:{b}")
+        sets[name] = ids
+    return sets, missing
+
+
+def assign_targets(features: dict[str, Feature], cfg: dict, sets: dict[str, list[str]], ns_biomes: set[str]) -> list[str]:
+    analogs = cfg["ns_biome_analogs"]
+    unknown = sorted(ns_biomes - set(analogs))
+    skip = cfg.get("skip", {})
+    include_amb = set(cfg.get("include_ambiguous", []))
+    allowed = cfg.get("category_allowed_sets", {})
+    for f in features.values():
+        seen: "OrderedDict[str, None]" = OrderedDict()
+        for b, _ in f.sources:
+            if b in analogs:
+                for s in analogs[b]:
+                    if f.category in allowed and s not in allowed[f.category]:
+                        continue
+                    seen[s] = None
+            else:
+                if b not in f.unmapped_sources:
+                    f.unmapped_sources.append(b)
+        f.sets = list(seen)
+        included = f.category in INCLUDE_CATEGORIES or (f.category == "ambiguous" and f.id in include_amb)
+        if f.id in skip:
+            f.skip_reason = skip[f.id]
+        f.enabled = bool(included and f.sets and not f.skip_reason)
+    return unknown
+
+
+def analyse_risks(data: NsData, features: dict[str, Feature]) -> None:
+    """Static risk hints: NS-only ground blocks, required grass/mud, density. (Custom Java features were checked by hand.)"""
+    for f in features.values():
+        if f.category not in INCLUDE_CATEGORIES and f.category != "ambiguous":
+            continue
+        pj = data.placed[f.id]
+        _, cj = data.resolve_configured(f.id)
+        placed_names: set = set()
+        _collect_names(cj, placed_names)
+        preds: set = set()
+        _collect_predicate_ids(pj.get("placement", []), preds)
+        _collect_predicate_ids(cj, preds)
+        needed = sorted(p for p in preds if p not in placed_names)
+        ns_only = []
+        for p in needed:
+            if p.startswith("natures_spirit:"):
+                ns_only.append(p)
+            elif p.startswith("#natures_spirit:"):
+                members = data.block_tags.get(p[1:], [])
+                if not any(m.startswith("minecraft:") or m.startswith("#minecraft:") for m in members):
+                    ns_only.append(p)
+        if ns_only:
+            f.risks.append("NO-OP RISK: needs NS-only block " + ", ".join(f"`{x}`" for x in ns_only) + " (Still Life never generates it, so this would silently place nothing)")
+        for p in needed:
+            if p == "minecraft:grass_block":
+                f.risks.append("only places on `grass_block`")
+            elif p == "minecraft:mud":
+                f.risks.append("places on `mud` (only where Still Life has mud, e.g. mangrove-type wetlands)")
+            elif p == "minecraft:water":
+                f.risks.append("needs water at the placement position")
+        if f.id.endswith("lotus_plant_placed"):
+            f.risks.append("needs water surface (custom feature)")
+        if f.configured_id.startswith("minecraft:") and f.configured_type.startswith("(vanilla"):
+            f.risks.append("uses the vanilla configured feature `%s` with NS placement" % f.configured_id)
+        if not f.sources:
+            f.risks.append("not used by any NS biome (no source of analogy)")
+
+
+def _collect_names(node, out):
+    if isinstance(node, dict):
+        if isinstance(node.get("Name"), str):
+            out.add(node["Name"])
+        for v in node.values():
+            _collect_names(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _collect_names(v, out)
+
+
+def _collect_predicate_ids(node, out):
+    if isinstance(node, dict):
+        t = node.get("type", "")
+        if t.endswith("matching_blocks"):
+            b = node.get("blocks", [])
+            out.update([b] if isinstance(b, str) else b)
+        elif t.endswith("matching_block_tag"):
+            out.add("#" + node.get("tag", ""))
+        for v in node.values():
+            _collect_predicate_ids(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _collect_predicate_ids(v, out)
+    out.discard("minecraft:air")
+    out.discard("minecraft:cave_air")
+    out.discard("minecraft:void_air")
+
+
+# ---------------------------------------------------------------- modifiers
+
+def target_name(sets_: list[str]) -> str:
+    """Single set -> the set's own name. Several sets -> `mix_<hash>` (readable names would exceed Windows path limits).
+    The report's 'Planned biome modifiers' section lists what each mix contains."""
+    s = sorted(sets_)
+    if len(s) == 1:
+        return s[0]
+    return "mix_" + hashlib.sha1("+".join(s).encode()).hexdigest()[:8]
+
+
+def plan_modifiers(features: dict[str, Feature]) -> "OrderedDict[tuple, list]":
+    """(category, sorted sets tuple) -> [placed feature ids]; one modifier each."""
+    groups: "OrderedDict[tuple, list]" = OrderedDict()
+    for pid in sorted(features):
+        f = features[pid]
+        if not f.enabled:
+            continue
+        groups.setdefault((f.category, tuple(sorted(f.sets))), []).append(pid)
+    return groups
+
+
+def modifier_json(category: str, sets_: tuple, feature_ids: list) -> dict:
+    biomes = f"#{PACK_NAMESPACE}:sets/{sets_[0]}" if len(sets_) == 1 else f"#{PACK_NAMESPACE}:targets/{target_name(list(sets_))}"
+    return OrderedDict(type="neoforge:add_features", biomes=biomes, features=list(feature_ids), step="vegetal_decoration")

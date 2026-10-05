@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (PACK_NAMESPACE, SL_TREES, BlockReport, Jar, dump_json, write_text)  # noqa: E402
 import reports  # noqa: E402
 import trees  # noqa: E402
+import vegetation as veg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PACK = ROOT / "src/main/resources/resourcepacks/still_life_spirit"
@@ -28,7 +29,8 @@ PACK = ROOT / "src/main/resources/resourcepacks/still_life_spirit"
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["report-trees", "trees"])
+    p.add_argument("command", choices=["report-trees", "trees", "report-vegetation", "vegetation"])
+    p.add_argument("--vegetation-config", default=str(ROOT / "tools/vegetation.json"))
     p.add_argument("--still-life", default=str(ROOT / "libs/still_life.jar"))
     p.add_argument("--ns", default=str(ROOT / "libs/natures_spirit.jar"))
     p.add_argument("--mapping", default=str(ROOT / "tools/mapping.json"))
@@ -82,9 +84,54 @@ def write_tree_pack(plans, pack: Path):
     return n
 
 
+def build_veg(args):
+    sl, ns = Jar(args.still_life), Jar(args.ns)
+    cfg = json.loads(Path(args.vegetation_config).read_text(encoding="utf-8"))
+    data = veg.NsData(ns)
+    features = veg.classify(data, cfg)
+    sets, missing = veg.expand_sets(cfg, sl)
+    unknown = veg.assign_targets(features, cfg, sets, set(data.biomes))
+    veg.analyse_risks(data, features)
+    groups = veg.plan_modifiers(features)
+    sl_biomes = [f"still_life:{n[len('data/still_life/worldgen/biome/'):-5]}" for n in sl.names(prefix="data/still_life/worldgen/biome/", suffix=".json")]
+    return cfg, data, features, sets, missing, unknown, groups, sl_biomes
+
+
+def write_veg_pack(groups, sets, pack: Path):
+    ns = PACK_NAMESPACE
+    for d in (pack / f"data/{ns}/neoforge/biome_modifier", pack / f"data/{ns}/tags/worldgen/biome"):
+        if d.exists():
+            shutil.rmtree(d)
+    used_sets = sorted({s for (_, ss) in groups for s in ss})
+    n = 0
+    for s in used_sets:
+        write_text(pack / f"data/{ns}/tags/worldgen/biome/sets/{s}.json", dump_json({"values": sets[s]}))
+        n += 1
+    for (cat, ss), fids in groups.items():
+        if len(ss) > 1:
+            write_text(pack / f"data/{ns}/tags/worldgen/biome/targets/{veg.target_name(list(ss))}.json",
+                       dump_json({"values": [f"#{ns}:sets/{s}" for s in ss]}))
+            n += 1
+        write_text(pack / f"data/{ns}/neoforge/biome_modifier/{cat}/{veg.target_name(list(ss))}.json",
+                   dump_json(veg.modifier_json(cat, ss, fids)))
+        n += 1
+    return n
+
+
 def main():
     args = parse_args()
     reports_dir = Path(args.reports_dir)
+    if args.command in ("report-vegetation", "vegetation"):
+        cfg, data, features, sets, missing, unknown, groups, sl_biomes = build_veg(args)
+        md = reports.vegetation_report(features, cfg, sets, missing, unknown, sl_biomes, groups, data,
+                                       Path(args.still_life).name, Path(args.ns).name)
+        write_text(reports_dir / "vegetation_plan.md", md)
+        print(f"wrote {reports_dir / 'vegetation_plan.md'}")
+        if args.mirror_reports:
+            write_text(Path(args.mirror_reports) / "vegetation_plan.md", md)
+        if args.command == "vegetation":
+            n = write_veg_pack(groups, sets, Path(args.pack_dir))
+            print(f"wrote {n} vegetation files into {args.pack_dir}")
     if args.command in ("report-trees", "trees"):
         plans, refs, inline, other, validated, sl = build_tree_plans(args)
         md = reports.tree_report(plans, refs, inline, other, validated, {p.file for p in plans},

@@ -1,0 +1,170 @@
+{
+  "_readme": [
+    "B2 vegetation rules for tools/generate.py. Edit this file and re-run; never hand-edit generated files.",
+    "classification.rules: ordered, first regex match on the NS placed-feature path wins. Trees/bushes are detected structurally first.",
+    "category_allowed_sets: optional per-category whitelist of sets; analog sets outside it are dropped (wetland plants only go to wetlands, tropical forest ponds and beaches, not every forest whose NS analog happens to have a pond).",
+    "biome_sets: explicit lists of Still Life biomes (checked against the jar; the generator reports unknown names and uncovered biomes).",
+    "ns_biome_analogs: which Still Life sets each NS biome corresponds to (by climate, wetness and vegetation type, using the biome names, tags and",
+    "  climate values; Still Life's temperature/downfall fields are mostly placeholders, e.g. deserts and muskeg are all 2.0/0.0, so names and tags decide).",
+    "A feature's proposed targets = union of the analog sets of every NS biome that uses it (NS biome JSON feature lists).",
+    "skip: features that would silently place nothing in Still Life (NS-only ground block required). Listed in the report, not generated.",
+    "include_ambiguous: ambiguous features the user has approved; empty until approved."
+  ],
+
+  "biome_sets": {
+    "wetland_temperate": {
+      "description": "Temperate marshes, swamps, flooded grassland",
+      "biomes": ["temperate_marsh", "temperate_swamp", "aspen_swamp", "temperate_rainforest_wetlands", "mire", "flooded_grasslands", "flooded_prairie", "floodplain"]
+    },
+    "wetland_cold": {
+      "description": "Boreal/arctic fens, bogs, muskeg",
+      "biomes": ["fen", "bog", "arctic_wetlands", "muskeg", "frozen_muskeg", "snowy_muskeg"]
+    },
+    "wetland_warm": {
+      "description": "Tropical and Mediterranean wetlands, mangrove, bayou",
+      "biomes": ["mangrove_marsh", "tropical_wetlands", "bayou", "flooded_tropical_deciduous_rainforest", "flooded_savanna", "mediterranean_marsh", "mediterranean_swamp", "desert_wetlands"]
+    },
+    "tropical_forest": {
+      "description": "Rainforest, monsoon and broadleaf tropical forest",
+      "biomes": ["tropical_rainforest", "old_growth_tropical_rainforest", "tropical_deciduous_rainforest", "old_growth_tropical_deciduous_rainforest", "tropical_broadleaf_forest", "monsoon_forest", "tropical_highlands"]
+    },
+    "savanna": {
+      "description": "Savanna, thorn forest, dry tropical forest, marl prairie",
+      "biomes": ["grassland_savanna", "wooded_savanna", "savanna_highlands", "humid_savanna", "tropical_dry_forest", "dry_tropical_highlands", "cacti_savanna", "tropical_thorn_clearings", "tropical_thorn_forest", "marl_prairie"]
+    },
+    "desert_core": {
+      "description": "True deserts and painted badlands-style desert",
+      "biomes": ["arid_desert", "semiarid_desert", "wooded_semiarid_desert", "blooming_desert", "painted_arid_desert", "painted_basin", "cold_desert", "salt_lake"]
+    },
+    "shrub_arid": {
+      "description": "Xeric shrubland, scrubland, dry steppe",
+      "biomes": ["xeric_shrubland", "painted_xeric_shrubland", "yucca_scrubland", "tropical_scrubland", "cold_semi_desert", "dry_cold_steppe", "semiarid_prairie"]
+    },
+    "mediterranean": {
+      "description": "Mediterranean shrubland, steppe and forest (warm, dry summers)",
+      "biomes": ["mediterranean_steppe", "wooded_mediterranean_steppe", "mediterranean_shrubland", "mediterranean_forest", "shrub_steppe", "dry_warm_shrubland", "warm_shrubland"]
+    },
+    "arid_highlands": {
+      "description": "Dry plateaus and highlands",
+      "biomes": ["barren_mediterranean_highlands", "cold_barren_highlands", "arid_highlands", "mediterranean_highlands", "mediterranean_wooded_highlands", "savanna_highlands", "dry_tropical_highlands"]
+    },
+    "temperate_forest": {
+      "description": "Deciduous, mixed and subtropical woodland",
+      "biomes": ["temperate_forest", "temperate_mixed_forest", "mixed_wood_forest", "old_growth_temperate_forest", "birch_forest", "aspen_woodlands", "aspen_parkland", "warm_temperate_woodlands", "humid_subtropical_woodlands", "pinelands", "wooded_highlands", "wooded_prairie"]
+    },
+    "temperate_rainforest": {
+      "description": "Coastal and inland temperate rainforest",
+      "biomes": ["temperate_rainforest", "temperate_rainforest_highlands", "coastal_temperate_rainforest", "old_growth_coastal_temperate_rainforest", "sparse_temperate_rainforest"]
+    },
+    "boreal_forest": {
+      "description": "Taiga and coniferous forest",
+      "biomes": ["evergreen_taiga", "cold_taiga", "cold_taiga_clearings", "spruce_fir_forest", "coniferous_woodlands", "pine_woods", "larch_woodlands", "aspen_taiga", "scorched_taiga", "taiga_shield", "taiga_highlands", "boreal_fields", "wooded_boreal_fields"]
+    },
+    "snowy_forest": {
+      "description": "Snowy and frozen taiga",
+      "biomes": ["snowy_taiga", "snowy_taiga_clearings", "frozen_taiga", "frozen_taiga_clearings"]
+    },
+    "grassland_temperate": {
+      "description": "Prairies, steppe and open plains",
+      "biomes": ["prairie", "lush_prairie", "prairie_highlands", "prairie_lowlands", "aspen_prairie", "mixed_wood_plains", "mixed_forest_steppe", "cold_steppe", "warm_temperate_clearings", "alpine_plains"]
+    },
+    "tundra": {
+      "description": "Tundra and alpine tundra",
+      "biomes": ["barren_tundra", "lush_tundra", "snowy_tundra", "wooded_tundra", "frozen_tundra", "alpine_tundra", "boreal_alpine_tundra", "snowy_boreal_alpine_tundra"]
+    },
+    "alpine_meadow": {
+      "description": "Montane meadows and alpine heath",
+      "biomes": ["montane_meadows", "blooming_montane_meadows", "alpine_heathlands"]
+    },
+    "beach_warm": {
+      "description": "Warm and temperate beaches (not cold/arctic beaches)",
+      "biomes": ["tropical_beach", "subtropical_beach", "warm_temperate_beach", "humid_temperate_beach", "temperate_beach", "dry_temperate_beach", "savanna_beach", "mediterranean_beach", "arid_beach"]
+    }
+  },
+
+  "ns_biome_analogs": {
+    "marsh": ["wetland_temperate", "wetland_cold", "wetland_warm"],
+    "bamboo_wetlands": ["wetland_warm", "wetland_temperate"],
+    "tropical_basin": ["wetland_warm"],
+    "wisteria_forest": ["wetland_temperate", "temperate_rainforest"],
+    "tropical_woods": ["tropical_forest"],
+    "sparse_tropical_woods": ["tropical_forest", "savanna"],
+    "tropical_shores": ["beach_warm"],
+    "white_cliffs": ["grassland_temperate"],
+    "aspen_forest": ["temperate_forest", "boreal_forest"],
+    "golden_wilds": ["grassland_temperate", "temperate_forest"],
+    "maple_woodlands": ["temperate_forest"],
+    "marigold_meadows": ["grassland_temperate", "alpine_meadow"],
+    "coniferous_covert": ["boreal_forest"],
+    "fir_forest": ["boreal_forest"],
+    "snowy_fir_forest": ["snowy_forest"],
+    "snowy_redwood_forest": ["snowy_forest"],
+    "boreal_taiga": ["snowy_forest", "tundra"],
+    "tundra": ["tundra"],
+    "redwood_forest": ["temperate_rainforest"],
+    "sugi_forest": ["temperate_forest", "temperate_rainforest"],
+    "blooming_sugi_forest": ["temperate_forest", "temperate_rainforest"],
+    "windswept_sugi_forest": ["temperate_forest", "temperate_rainforest"],
+    "floral_ridges": ["alpine_meadow", "temperate_forest"],
+    "heather_fields": ["alpine_meadow", "grassland_temperate"],
+    "lavender_fields": ["mediterranean"],
+    "carnation_fields": ["mediterranean"],
+    "cypress_fields": ["mediterranean"],
+    "cedar_thicket": ["mediterranean", "shrub_arid"],
+    "xeric_plains": ["mediterranean", "shrub_arid"],
+    "shrubland": ["mediterranean", "shrub_arid"],
+    "flowering_shrubland": ["mediterranean", "shrub_arid"],
+    "chaparral": ["mediterranean", "shrub_arid"],
+    "oak_savanna": ["savanna"],
+    "arid_savanna": ["savanna"],
+    "drylands": ["desert_core", "shrub_arid"],
+    "wooded_drylands": ["shrub_arid", "savanna"],
+    "blooming_dunes": ["desert_core"],
+    "lively_dunes": ["desert_core"],
+    "scorched_dunes": ["desert_core"],
+    "stratified_desert": ["desert_core"],
+    "red_peaks": ["arid_highlands"],
+    "shrubby_highlands": ["arid_highlands"],
+    "woody_highlands": ["arid_highlands"],
+    "arid_highlands": ["arid_highlands"],
+    "blooming_highlands": ["arid_highlands"],
+    "dusty_slopes": ["arid_highlands"],
+    "sleeted_slopes": ["arid_highlands"],
+    "snowcapped_red_peaks": [],
+    "alpine_clearings": ["alpine_meadow", "grassland_temperate"],
+    "alpine_highlands": ["alpine_meadow", "grassland_temperate"],
+    "prairie": ["grassland_temperate"]
+  },
+
+  "classification": {
+    "rules": [
+      {"match": "^ores/", "category": "ground_stone", "reason": "ore"},
+      {"match": "_cliff$|_rock$|_rock_placed$", "category": "ground_stone", "reason": "cliff / rock formation"},
+      {"match": "kaolin|chert|travertine|terracotta|^sand_layer|_layers?[0-9]*$|_block_feature$|^grass_on_sandy_soil", "category": "ground_stone", "reason": "ground / stone / surface layer"},
+      {"match": "^(cattails_placed|lotus_plant_placed|patch_azolla|patch_beach_grass|patch_waterlily_noise|patch_sedge_grass|patch_sedge_grass_water|patch_tall_sedge_grass)$", "category": "wetland", "reason": "wetland plant"},
+      {"match": "^patch_cactus", "category": "ambiguous", "reason": "cactus patch: a desert plant, but not in the list of plants you named"},
+      {"match": "^patch_dead_bush", "category": "ambiguous", "reason": "dead bush patch (also unused by every NS biome)"},
+      {"match": "^patch_tundra_red_vegetation$", "category": "cold_vegetation", "reason": "tundra vegetation (bearberries, bitter sprouts)"},
+      {"match": "^(succulent_patch|succulent_patch_2|alluaudia_placed|alluaudia_noise|alluaudia_checked|patch_silverbush|rooted_desert_turnip_placed)$", "category": "succulents_desert", "reason": "succulent / desert plant"},
+      {"match": "_fixer$|^snow_patch$|^spring_|_water(_placed)?$|_ponds$|_delta", "category": "terrain", "reason": "water, ponds, springs, deltas, fixers, snow patch"},
+      {"match": "pumpkin", "category": "other", "reason": "pumpkins"},
+      {"match": "bamboo", "category": "other", "reason": "bamboo"},
+      {"match": "^trees_|_bush|_tree|joshua", "category": "trees_bushes", "reason": "trees / bushes (joshua tree uses a custom feature)"},
+      {"match": "^patch_", "category": "grasses_ferns", "reason": "grass / fern patch"},
+      {"match": "^flower_", "category": "flowers", "reason": "flower patch"}
+    ],
+    "fallback": {"category": "ambiguous", "reason": "does not match any rule"}
+  },
+
+  "category_allowed_sets": {
+    "wetland": ["wetland_temperate", "wetland_cold", "wetland_warm", "beach_warm", "tropical_forest"]
+  },
+
+  "include_ambiguous": [],
+
+  "skip": {
+    "natures_spirit:succulent_patch": "places only on natures_spirit:sandy_soil, which Still Life never generates (ground rules are out of scope) - would silently place nothing",
+    "natures_spirit:succulent_patch_2": "places only on natures_spirit:sandy_soil, which Still Life never generates (ground rules are out of scope) - would silently place nothing",
+    "natures_spirit:patch_tundra_red_vegetation": "places only on natures_spirit:red_moss_block, which Still Life never generates (ground rules are out of scope) - would silently place nothing"
+  }
+}
