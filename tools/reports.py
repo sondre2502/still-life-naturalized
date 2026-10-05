@@ -51,9 +51,11 @@ def tree_report(plans: list[FilePlan], refs: dict, inline: list, other_inline: d
           f"Flip `swap_decorator_leaves` in `mapping.json` to change it.")
     if any(v.result.id_swaps for p in plans for v in p.variants[:1]):
         n += 1
-        a(f"{n}. **Marker blocks in block predicates.** A few files match their *own* trunk/marker block by id (cedar's crowding check on `oak_log`, "
-          f"palm's `oak_wood` markers). Those ids are renamed together with the placed block so the logic still works - see "
-          f"'Block-id strings' below. Ids the file never places (palm's `oak_leaves`/`acacia_leaves` match, `muddy_roots_in`) stay vanilla.")
+        a(f"{n}. **Marker blocks in block predicates.** A few files match a trunk/marker block by id: cedar's crowding check on its own `oak_log`, "
+          f"and palm, where `palm_trunk` places `oak_wood` markers that `palm_crown` and `palm_trunk` turn into leaves. Those ids are renamed "
+          f"together with the placed block (across all files of a species) so the logic still works - see 'Block-id strings' below. "
+          f"Ids the species never places stay vanilla: palm's `oak_leaves`/`acacia_leaves` guard (it will keep matching vanilla leaves only, "
+          f"not NS leaves of other swapped trees) and `muddy_roots_in` (selects existing world blocks; both root providers end up as the same NS block anyway).")
     if n == 0:
         a("None.")
     a("")
@@ -66,7 +68,7 @@ def tree_report(plans: list[FilePlan], refs: dict, inline: list, other_inline: d
     for p in plans:
         r = p.variants[0].result
         swapped = sum(1 for s in r.subs if not s.kept)
-        leaves = ", ".join(f"{b.split(':',1)[1]}x{w}" for b, w in p.cfg.leaves) if p.has_leaves else "(none placed)"
+        leaves = ", ".join(f"{b.split(':',1)[1]} x{w}" for b, w in p.cfg.leaves) if p.has_leaves else "(none placed)"
         copies = f"{len(p.variants)}" if p.multi else "-"
         a(f"| `{p.file}` | {p.cfg.species} | `{p.src['type']}` | `{p.cfg.log.split(':',1)[1]}` | `{p.cfg.wood.split(':',1)[1]}` | {leaves} | {swapped} | {copies} |")
     a("")
@@ -83,7 +85,7 @@ def tree_report(plans: list[FilePlan], refs: dict, inline: list, other_inline: d
         r = p.variants[0].result
         a(f"### `{p.file}.json` - {p.cfg.species}")
         a("")
-        extra = f" - {p.cfg.note}" if p.cfg.note else ""
+        extra = f" - {p.cfg.note.rstrip('.')}" if p.cfg.note else ""
         a(f"Wrapper `{p.src['type']}`{extra}. Overrides `data/still_life/worldgen/configured_feature/cf_foliage/trees/{p.file}.json`.")
         if p.multi:
             parts = ", ".join(f"`{v.leaf_block.split(':',1)[1]}` x{v.weight}" for v in p.variants)

@@ -24,7 +24,9 @@ from common import (PACK_NAMESPACE, SL_CONFIGURED, SL_PLACED, SL_TREES, BlockRep
 LOG_RE = re.compile(r"^minecraft:(?:stripped_)?[a-z_]+_log$")
 WOOD_RE = re.compile(r"^minecraft:(?:stripped_)?[a-z_]+_wood$")
 LEAVES_RE = re.compile(r"^minecraft:[a-z_]+_leaves$")
-ID_LIST_KEYS = ("blocks", "muddy_roots_in")
+# Only `blocks` (matching_blocks predicates) is renamed. `muddy_roots_in` is deliberately NOT: it selects which
+# *existing* world blocks get muddy roots, and both root providers map to the same NS block anyway.
+ID_LIST_KEYS = ("blocks",)
 
 
 def role_of(block_id: str):
@@ -119,9 +121,14 @@ def collect_state_names(node, out=None):
     return out
 
 
-def transform(src: dict, cfg: FileCfg, leaf_block: str, report: BlockReport | None) -> Result:
+def produced_ids(src: dict) -> set:
+    return {n for n in collect_state_names(src) if role_of(n)}
+
+
+def transform(src: dict, cfg: FileCfg, leaf_block: str, report: BlockReport | None, produced: set) -> Result:
+    """`produced` = vanilla wood/leaf ids that the whole species places (union over its files). Files of one species can
+    depend on each other's marker blocks (palm_crown matches the oak_wood markers palm_trunk places)."""
     res = Result(json={})
-    produced = {n for n in collect_state_names(src) if role_of(n)}
     target = {"log": cfg.log, "wood": cfg.wood, "leaves": leaf_block}
 
     def validate_block(block_id):
@@ -214,13 +221,13 @@ class FilePlan:
         return len(self.variants) > 1
 
 
-def plan_file(file: str, src: dict, cfg: FileCfg, report: BlockReport | None) -> FilePlan:
-    first = transform(src, cfg, cfg.leaves[0][0], report)
+def plan_file(file: str, src: dict, cfg: FileCfg, report: BlockReport | None, produced: set) -> FilePlan:
+    first = transform(src, cfg, cfg.leaves[0][0], report, produced)
     has_leaves = any(s.role == "leaves" and not s.kept for s in first.subs)
     if len(cfg.leaves) > 1 and has_leaves:
         variants = []
         for block, weight in cfg.leaves:
-            r = transform(src, cfg, block, report)
+            r = transform(src, cfg, block, report, produced)
             short = block.split(":", 1)[1]
             variants.append(Variant(block, weight, r, f"trees/{file}/{short}"))
         entries = []

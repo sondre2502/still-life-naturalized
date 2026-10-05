@@ -34,6 +34,7 @@ def parse_args():
     p.add_argument("--mapping", default=str(ROOT / "tools/mapping.json"))
     p.add_argument("--blocks-report", default=str(ROOT / "build/block_report/reports/blocks.json"))
     p.add_argument("--no-validate", action="store_true", help="skip validation against the registry report (not recommended)")
+    p.add_argument("--pack-dir", default=str(PACK), help="where the generated data pack files go (default: the mod's built-in pack)")
     p.add_argument("--reports-dir", default=str(ROOT / "reports"))
     p.add_argument("--mirror-reports", default=None, help="also copy reports to this directory")
     return p.parse_args()
@@ -44,12 +45,16 @@ def build_tree_plans(args):
     mapping = json.loads(Path(args.mapping).read_text(encoding="utf-8"))
     cfgs = trees.load_cfgs(mapping)
     report = None if args.no_validate else BlockReport(args.blocks_report)
-    plans = []
-    for f, cfg in cfgs.items():
+    srcs = {}
+    for f in cfgs:
         name = f"{SL_TREES}{f}.json"
         if not sl.has(name):
             raise SystemExit(f"mapped tree file missing from Still Life jar: {name}")
-        plans.append(trees.plan_file(f, sl.read_json(name), cfg, report))
+        srcs[f] = sl.read_json(name)
+    produced_by_species: dict[str, set] = {}
+    for f, cfg in cfgs.items():
+        produced_by_species.setdefault(cfg.species, set()).update(trees.produced_ids(srcs[f]))
+    plans = [trees.plan_file(f, srcs[f], cfg, report, produced_by_species[cfg.species]) for f, cfg in cfgs.items()]
     errors = [(p.file, e) for p in plans for v in p.variants for e in v.result.errors]
     if errors:
         for f, e in errors:
@@ -59,20 +64,20 @@ def build_tree_plans(args):
     return plans, refs, inline, other, report is not None, sl
 
 
-def write_tree_pack(plans):
+def write_tree_pack(plans, pack: Path):
     # wipe only what this stage generates
-    for d in (PACK / "data/still_life/worldgen/configured_feature/cf_foliage/trees",
-              PACK / f"data/{PACK_NAMESPACE}/worldgen/configured_feature/trees"):
+    for d in (pack / "data/still_life/worldgen/configured_feature/cf_foliage/trees",
+              pack / f"data/{PACK_NAMESPACE}/worldgen/configured_feature/trees"):
         if d.exists():
             shutil.rmtree(d)
     n = 0
     for p in plans:
-        out = PACK / f"data/still_life/worldgen/configured_feature/cf_foliage/trees/{p.file}.json"
+        out = pack / f"data/still_life/worldgen/configured_feature/cf_foliage/trees/{p.file}.json"
         write_text(out, dump_json(p.override))
         n += 1
         if p.multi:
             for v in p.variants:
-                write_text(PACK / f"data/{PACK_NAMESPACE}/worldgen/configured_feature/{v.rel_path}.json", dump_json(v.result.json))
+                write_text(pack / f"data/{PACK_NAMESPACE}/worldgen/configured_feature/{v.rel_path}.json", dump_json(v.result.json))
                 n += 1
     return n
 
@@ -89,8 +94,8 @@ def main():
         if args.mirror_reports:
             write_text(Path(args.mirror_reports) / "tree_swaps.md", md)
         if args.command == "trees":
-            n = write_tree_pack(plans)
-            print(f"wrote {n} tree files into {PACK}")
+            n = write_tree_pack(plans, Path(args.pack_dir))
+            print(f"wrote {n} tree files into {args.pack_dir}")
 
 
 if __name__ == "__main__":
