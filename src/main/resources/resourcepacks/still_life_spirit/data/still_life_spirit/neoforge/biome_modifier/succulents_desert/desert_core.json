@@ -1,8 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#still_life_spirit:sets/desert_core",
-  "features": [
-    "natures_spirit:alluaudia_noise"
-  ],
-  "step": "vegetal_decoration"
-}

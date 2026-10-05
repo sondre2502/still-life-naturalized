@@ -1,9 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#still_life_spirit:targets/mix_bcde2889",
-  "features": [
-    "natures_spirit:patch_grass_scorched_dunes",
-    "natures_spirit:patch_scorched_grass_placed"
-  ],
-  "step": "vegetal_decoration"
-}

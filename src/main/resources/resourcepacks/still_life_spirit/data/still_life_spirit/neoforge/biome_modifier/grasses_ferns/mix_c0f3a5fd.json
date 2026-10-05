@@ -1,8 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#still_life_spirit:targets/mix_c0f3a5fd",
-  "features": [
-    "natures_spirit:patch_tall_grass_2"
-  ],
-  "step": "vegetal_decoration"
-}

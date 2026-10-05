@@ -1,8 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#still_life_spirit:targets/mix_4c3a3f65",
-  "features": [
-    "natures_spirit:patch_flaxen_fern"
-  ],
-  "step": "vegetal_decoration"
-}

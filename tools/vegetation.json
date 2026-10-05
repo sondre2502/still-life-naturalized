@@ -8,7 +8,8 @@
     "  climate values; Still Life's temperature/downfall fields are mostly placeholders, e.g. deserts and muskeg are all 2.0/0.0, so names and tags decide).",
     "A feature's proposed targets = union of the analog sets of every NS biome that uses it (NS biome JSON feature lists).",
     "skip: features that would silently place nothing in Still Life (NS-only ground block required). Listed in the report, not generated.",
-    "include_ambiguous: ambiguous features the user has approved; empty until approved."
+    "include_ambiguous: ambiguous features the user has approved; empty until approved.",
+    "enabled: false (0.2.0 'trees only') => `generate.py vegetation` removes the generated vegetation files and writes none; the report is still produced."
   ],
 
   "biome_sets": {
@@ -159,6 +160,8 @@
   "category_allowed_sets": {
     "wetland": ["wetland_temperate", "wetland_cold", "wetland_warm", "beach_warm", "tropical_forest"]
   },
+
+  "enabled": false,
 
   "include_ambiguous": [],
 

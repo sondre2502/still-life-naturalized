@@ -1,9 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#still_life_spirit:sets/desert_core",
-  "features": [
-    "natures_spirit:flower_blooming_dunes_placed",
-    "natures_spirit:flower_stratified_desert_placed"
-  ],
-  "step": "vegetal_decoration"
-}

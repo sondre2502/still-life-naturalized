@@ -1,8 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#still_life_spirit:targets/mix_76d43046",
-  "features": [
-    "natures_spirit:flower_sugi_placed"
-  ],
-  "step": "vegetal_decoration"
-}

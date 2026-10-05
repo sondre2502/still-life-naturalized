@@ -14,6 +14,7 @@ import argparse
 import json
 import shutil
 import sys
+from collections import OrderedDict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -101,9 +102,9 @@ def build_veg(args):
 
 def write_veg_pack(groups, sets, pack: Path):
     ns = PACK_NAMESPACE
-    for d in (pack / f"data/{ns}/neoforge/biome_modifier", pack / f"data/{ns}/tags/worldgen/biome"):
-        if d.exists():
-            shutil.rmtree(d)
+    for top in (pack / f"data/{ns}/neoforge", pack / f"data/{ns}/tags"):
+        if top.exists():
+            shutil.rmtree(top)
     used_sets = sorted({s for (_, ss) in groups for s in ss})
     n = 0
     for s in used_sets:
@@ -132,8 +133,12 @@ def main():
         if args.mirror_reports:
             write_text(Path(args.mirror_reports) / "vegetation_plan.md", md)
         if args.command == "vegetation":
-            n = write_veg_pack(groups, sets, Path(args.pack_dir))
-            print(f"wrote {n} vegetation files into {args.pack_dir}")
+            if cfg.get("enabled", True):
+                n = write_veg_pack(groups, sets, Path(args.pack_dir))
+                print(f"wrote {n} vegetation files into {args.pack_dir}")
+            else:
+                write_veg_pack(OrderedDict(), sets, Path(args.pack_dir))  # wipes the generated vegetation files, writes none
+                print("vegetation disabled in tools/vegetation.json (\"enabled\": false): removed generated vegetation files, wrote none")
     if args.command in ("report-trees", "trees"):
         plans, refs, inline, other, validated, sl = build_tree_plans(args)
         md = reports.tree_report(plans, refs, inline, other, validated, {p.file for p in plans},
