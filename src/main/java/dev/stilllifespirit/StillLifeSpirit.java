@@ -1,0 +1,37 @@
+package dev.stilllifespirit;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+
+/**
+ * Registers one always-enabled built-in data pack at the top of the pack stack. Still Life and Lithosphere
+ * ship as mods, so their data lives in the mod resources pack; a TOP built-in pack is what lets the generated
+ * tree overrides win over Still Life's own files. Mirrors Nature's Spirit's addPackFinders.
+ */
+@Mod(StillLifeSpirit.MOD_ID)
+public class StillLifeSpirit {
+    public static final String MOD_ID = "still_life_spirit";
+
+    public StillLifeSpirit(IEventBus modEventBus) {
+        modEventBus.addListener(this::addPackFinders);
+    }
+
+    private void addPackFinders(AddPackFindersEvent event) {
+        if (event.getPackType() != PackType.SERVER_DATA) {
+            return;
+        }
+        event.addPackFinders(
+                ResourceLocation.fromNamespaceAndPath(MOD_ID, "resourcepacks/still_life_spirit"),
+                PackType.SERVER_DATA,
+                Component.literal("Still Life: Spirit"),
+                PackSource.BUILT_IN,
+                true,
+                Pack.Position.TOP);
+    }
+}

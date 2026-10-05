@@ -1,0 +1,119 @@
+{
+  "_readme": [
+    "Tree re-skin rules for tools/generate.py. Edit this file, then re-run the generator; never hand-edit generated pack files.",
+    "files:  Still Life tree files (relative to data/still_life/worldgen/configured_feature/cf_foliage/trees/, without .json).",
+    "log:    NS block that replaces any vanilla *_log or stripped_*_log (bark colour is NS's, so stripped variants collapse onto it).",
+    "wood:   NS block that replaces any vanilla *_wood or stripped_*_wood.",
+    "leaves: NS leaf blocks with integer weights. More than one entry => the tree config is duplicated once per leaf block and a",
+    "        simple_random_selector (weight = number of repeated entries) picks one copy per tree, so colour varies per tree, not per block.",
+    "swap_decorator_leaves: also replace leaves used by tree decorators (e.g. attached_to_leaves hanging blocks). Default true.",
+    "file_overrides: per-file replacement of any of log / wood / leaves / swap_decorator_leaves.",
+    "Properties are kept only where the NS block really has that property and value (validated against the registry report)."
+  ],
+  "defaults": {
+    "swap_decorator_leaves": true
+  },
+  "species": {
+    "aspen": {
+      "files": ["aspen", "aspen_large", "aspen_dead"],
+      "log": "natures_spirit:aspen_log",
+      "wood": "natures_spirit:aspen_wood",
+      "leaves": [
+        {"block": "natures_spirit:aspen_leaves", "weight": 3},
+        {"block": "natures_spirit:yellow_aspen_leaves", "weight": 1}
+      ]
+    },
+    "fir": {
+      "files": ["fir", "fir_large", "douglas_fir", "douglas_fir_large", "douglas_fir_dead"],
+      "log": "natures_spirit:fir_log",
+      "wood": "natures_spirit:fir_wood",
+      "leaves": [{"block": "natures_spirit:fir_leaves", "weight": 1}]
+    },
+    "redwood": {
+      "files": ["coast_redwood", "coast_redwood_small"],
+      "log": "natures_spirit:redwood_log",
+      "wood": "natures_spirit:redwood_wood",
+      "leaves": [{"block": "natures_spirit:redwood_leaves", "weight": 1}]
+    },
+    "cypress": {
+      "files": ["cypress", "bald_cypress"],
+      "log": "natures_spirit:cypress_log",
+      "wood": "natures_spirit:cypress_wood",
+      "leaves": [{"block": "natures_spirit:cypress_leaves", "weight": 1}]
+    },
+    "larch": {
+      "files": ["larch"],
+      "log": "natures_spirit:larch_log",
+      "wood": "natures_spirit:larch_wood",
+      "leaves": [{"block": "natures_spirit:larch_leaves", "weight": 1}]
+    },
+    "maple": {
+      "files": ["maple", "buried_maple"],
+      "log": "natures_spirit:maple_log",
+      "wood": "natures_spirit:maple_wood",
+      "leaves": [
+        {"block": "natures_spirit:red_maple_leaves", "weight": 1},
+        {"block": "natures_spirit:orange_maple_leaves", "weight": 1},
+        {"block": "natures_spirit:yellow_maple_leaves", "weight": 1}
+      ]
+    },
+    "mahogany": {
+      "files": ["mahogany", "mahogany_large"],
+      "log": "natures_spirit:mahogany_log",
+      "wood": "natures_spirit:mahogany_wood",
+      "leaves": [{"block": "natures_spirit:mahogany_leaves", "weight": 1}]
+    },
+    "olive": {
+      "files": ["olive", "olive_large"],
+      "log": "natures_spirit:olive_log",
+      "wood": "natures_spirit:olive_wood",
+      "leaves": [{"block": "natures_spirit:olive_leaves", "weight": 1}]
+    },
+    "willow": {
+      "files": ["willow", "willow_dead"],
+      "log": "natures_spirit:willow_log",
+      "wood": "natures_spirit:willow_wood",
+      "leaves": [{"block": "natures_spirit:willow_leaves", "weight": 1}]
+    },
+    "cedar": {
+      "files": ["cedar"],
+      "log": "natures_spirit:cedar_log",
+      "wood": "natures_spirit:cedar_wood",
+      "leaves": [{"block": "natures_spirit:cedar_leaves", "weight": 1}]
+    },
+    "joshua": {
+      "_note": "PENDING USER DECISION. natures_spirit:joshua_log is a PipeBlock (north/east/south/west/up/down/waterlogged/sheared, no axis) and there is no joshua_wood. Proposal: joshua_bundle (pillar, axis) stands in for both log and wood; leaves swapped to joshua_leaves.",
+      "files": ["joshua_tree"],
+      "log": "natures_spirit:joshua_bundle",
+      "wood": "natures_spirit:joshua_bundle",
+      "leaves": [{"block": "natures_spirit:joshua_leaves", "weight": 1}]
+    },
+    "coconut": {
+      "files": ["palm_trunk", "palm_crown"],
+      "log": "natures_spirit:coconut_log",
+      "wood": "natures_spirit:coconut_wood",
+      "leaves": [{"block": "natures_spirit:coconut_leaves", "weight": 1}]
+    },
+    "sugi": {
+      "_note": "rough match for juniper",
+      "files": ["juniper"],
+      "log": "natures_spirit:sugi_log",
+      "wood": "natures_spirit:sugi_wood",
+      "leaves": [{"block": "natures_spirit:sugi_leaves", "weight": 1}]
+    },
+    "ghaf": {
+      "_note": "rough match for mopane",
+      "files": ["mopane"],
+      "log": "natures_spirit:ghaf_log",
+      "wood": "natures_spirit:ghaf_wood",
+      "leaves": [{"block": "natures_spirit:ghaf_leaves", "weight": 1}]
+    },
+    "wisteria": {
+      "_note": "rough match for pink_trumpet_tree",
+      "files": ["pink_trumpet_tree"],
+      "log": "natures_spirit:wisteria_log",
+      "wood": "natures_spirit:wisteria_wood",
+      "leaves": [{"block": "natures_spirit:pink_wisteria_leaves", "weight": 1}]
+    }
+  }
+}
