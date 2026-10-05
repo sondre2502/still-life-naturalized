@@ -26,6 +26,7 @@ neoForge {
             server()
             gameDirectory = project.file('run/server')
             programArguments.addAll '--nogui'
+            jvmArguments.add '-Xmx8G'
         }
         client {
             client()
