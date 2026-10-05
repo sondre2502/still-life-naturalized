@@ -7,6 +7,7 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 /**
@@ -20,6 +21,7 @@ public class StillLifeSpirit {
 
     public StillLifeSpirit(IEventBus modEventBus) {
         modEventBus.addListener(this::addPackFinders);
+        modEventBus.addListener(this::gatherData); // only fires in `gradlew runData`
     }
 
     private void addPackFinders(AddPackFindersEvent event) {
@@ -33,5 +35,9 @@ public class StillLifeSpirit {
                 PackSource.BUILT_IN,
                 true,
                 Pack.Position.TOP);
+    }
+
+    private void gatherData(GatherDataEvent event) {
+        event.getGenerator().addProvider(true, new BlockReportProvider(event.getGenerator().getPackOutput()));
     }
 }

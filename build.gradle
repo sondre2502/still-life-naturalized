@@ -44,7 +44,7 @@ neoForge {
 // Test-instance mods live in libs/ (git-ignored, never redistributed). We do not compile against them;
 // they only need to be present at runtime so the dev server/client loads the full mod set.
 dependencies {
-    localRuntime fileTree(dir: 'libs', include: '*.jar')
+    runtimeOnly fileTree(dir: 'libs', include: '*.jar')
 }
 
 tasks.named('processResources', ProcessResources).configure {
