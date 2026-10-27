@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:old_growth_temperate_forest",
+    "still_life:warm_temperate_woodlands"
+  ],
+  "features": [
+    "still_life_naturalized:swaps/red_shrub/bushes_common"
+  ],
+  "step": "vegetal_decoration"
+}

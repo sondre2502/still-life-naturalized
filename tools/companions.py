@@ -115,6 +115,10 @@ def plan_companions(mapping: dict, cfgs: dict[str, FileCfg], produced_by_species
             ns_by_role["leaves"].append(b)
         ns_by_role["log"].append(cfg.log)
         ns_by_role["wood"].append(cfg.wood)
+    for s in mapping.get("scoped", []):          # biome-scoped species (palo verde, saxaul, cottonwood) are overhead trees too
+        ns_by_role["leaves"] += [l["block"] for l in s["leaves"]]
+        ns_by_role["log"].append(s["log"])
+        ns_by_role["wood"].append(s["wood"])
     ns_by_role = {k: list(dict.fromkeys(v)) for k, v in ns_by_role.items()}
     for p in comp.get("tree_vicinity", []):
         src = sl.read_json(f"data/still_life/worldgen/{p}.json")

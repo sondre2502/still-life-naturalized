@@ -1,0 +1,83 @@
+{
+  "target": [
+    "natures_spirit:block/lavender_top"
+  ],
+  "slices": [
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_top_spring"
+        }
+      ],
+      "season": "spring"
+    },
+    {
+      "textures": [
+        {
+          "cross": "natures_spirit:block/lavender_top"
+        }
+      ],
+      "season": "summer"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_top_autumn"
+        }
+      ],
+      "season": "autumn"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_top_winter"
+        }
+      ],
+      "season": "winter"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_top_winter"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_top_spring"
+        }
+      ],
+      "solar_term": "beginning_of_spring"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_top_spring"
+        },
+        {
+          "cross": "natures_spirit:block/lavender_top"
+        }
+      ],
+      "solar_term": "beginning_of_summer"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "natures_spirit:block/lavender_top"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_top_autumn"
+        }
+      ],
+      "solar_term": "beginning_of_autumn"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_top_autumn"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_top_winter"
+        }
+      ],
+      "solar_term": "beginning_of_winter"
+    }
+  ]
+}

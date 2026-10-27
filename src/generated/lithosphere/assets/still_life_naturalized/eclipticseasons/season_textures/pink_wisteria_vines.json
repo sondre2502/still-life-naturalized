@@ -1,0 +1,83 @@
+{
+  "target": [
+    "natures_spirit:block/pink_wisteria_vines"
+  ],
+  "slices": [
+    {
+      "textures": [
+        {
+          "crop": "natures_spirit:block/pink_wisteria_vines"
+        }
+      ],
+      "season": "spring"
+    },
+    {
+      "textures": [
+        {
+          "crop": "still_life_naturalized:block/seasonal/pink_wisteria_vines_summer"
+        }
+      ],
+      "season": "summer"
+    },
+    {
+      "textures": [
+        {
+          "crop": "still_life_naturalized:block/seasonal/pink_wisteria_vines_autumn"
+        }
+      ],
+      "season": "autumn"
+    },
+    {
+      "textures": [
+        {
+          "crop": "still_life_naturalized:block/seasonal/pink_wisteria_vines_winter"
+        }
+      ],
+      "season": "winter"
+    },
+    {
+      "transition_textures": [
+        {
+          "crop": "still_life_naturalized:block/seasonal/pink_wisteria_vines_winter"
+        },
+        {
+          "crop": "natures_spirit:block/pink_wisteria_vines"
+        }
+      ],
+      "solar_term": "beginning_of_spring"
+    },
+    {
+      "transition_textures": [
+        {
+          "crop": "natures_spirit:block/pink_wisteria_vines"
+        },
+        {
+          "crop": "still_life_naturalized:block/seasonal/pink_wisteria_vines_summer"
+        }
+      ],
+      "solar_term": "beginning_of_summer"
+    },
+    {
+      "transition_textures": [
+        {
+          "crop": "still_life_naturalized:block/seasonal/pink_wisteria_vines_summer"
+        },
+        {
+          "crop": "still_life_naturalized:block/seasonal/pink_wisteria_vines_autumn"
+        }
+      ],
+      "solar_term": "beginning_of_autumn"
+    },
+    {
+      "transition_textures": [
+        {
+          "crop": "still_life_naturalized:block/seasonal/pink_wisteria_vines_autumn"
+        },
+        {
+          "crop": "still_life_naturalized:block/seasonal/pink_wisteria_vines_winter"
+        }
+      ],
+      "solar_term": "beginning_of_winter"
+    }
+  ]
+}

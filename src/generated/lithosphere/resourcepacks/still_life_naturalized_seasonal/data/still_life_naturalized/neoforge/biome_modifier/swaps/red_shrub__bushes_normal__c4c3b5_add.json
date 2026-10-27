@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:birch_forest",
+    "still_life:mixed_forest_steppe",
+    "still_life:mixed_wood_forest",
+    "still_life:mixed_wood_plains",
+    "still_life:temperate_forest",
+    "still_life:temperate_mixed_forest",
+    "still_life:warm_temperate_clearings"
+  ],
+  "features": [
+    "still_life_naturalized:swaps/red_shrub/bushes_normal"
+  ],
+  "step": "vegetal_decoration"
+}

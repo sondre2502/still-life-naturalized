@@ -64,6 +64,8 @@ class FileCfg:
     ns_decorators: bool = False
     exclude_decorators: list = field(default_factory=list)
     replace_with: str | None = None                      # replace the whole file with a reference to this NS placed feature
+    pack: str = "main"                                   # "seasonal": written to the pack that is only active with Ecliptic Seasons
+    mix_ns: dict = field(default_factory=dict)           # {"tree": NS configured tree, "weight": n, "keep": m}: n in n+m trees use NS's shape
 
 
 def load_cfgs(mapping: dict) -> dict[str, FileCfg]:
@@ -89,7 +91,11 @@ def load_cfgs(mapping: dict) -> dict[str, FileCfg]:
                 ns_decorators=ov.get("ns_decorators", s.get("ns_decorators", defaults.get("ns_decorators", False))),
                 exclude_decorators=list(defaults.get("exclude_decorators", [])),
                 replace_with=replace.get(f),
+                pack=s.get("pack", "main"),
+                mix_ns=s["mix_ns"] if f in s.get("mix_ns", {}).get("files", []) else {},
             )
+            if out[f].pack not in ("main", "seasonal"):
+                raise ValueError(f"{species}: pack must be 'main' or 'seasonal'")
     return out
 
 
@@ -291,6 +297,27 @@ def plan_file(file: str, src: dict, cfg: FileCfg, report: BlockReport | None, pr
     else:
         variants = [Variant(None, 1, first, None)]
         override = first.json
+    if cfg.mix_ns:
+        # some of these trees use Nature's Spirit's own shape: a copy of its tree config in this mod's namespace (Nature's Spirit's own id
+        # is re-pointed at Still Life shapes for saplings, so referencing it would loop)
+        if ns is None:
+            raise SystemExit(f"{file}: mix_ns needs the Nature's Spirit jar")
+        tree = cfg.mix_ns["tree"]
+        tns, tpath = tree.split(":", 1)
+        ns_json = ns.read_json(f"data/{tns}/worldgen/configured_feature/{tpath}.json")
+        for n in collect_state_names(ns_json):
+            if report is not None and not report.has(n):
+                raise SystemExit(f"{file}: {tree} places {n}, which is not a registered block")
+        if len(variants) == 1:
+            variants = [Variant(cfg.leaves[0][0], 1, first, f"trees/{file}/still_life")]
+        keep = int(cfg.mix_ns.get("keep", 1))
+        weight = int(cfg.mix_ns.get("weight", 1))
+        sl_entries = []
+        for v in variants:
+            sl_entries += [{"feature": f"{PACK_NAMESPACE}:{v.rel_path}", "placement": []}] * v.weight
+        variants.append(Variant(tree, weight, Result(json=ns_json), f"ns_shapes/{tpath}"))
+        entries = sl_entries * keep + [{"feature": f"{PACK_NAMESPACE}:ns_shapes/{tpath}", "placement": []}] * (weight * len(sl_entries))
+        override = {"type": "minecraft:simple_random_selector", "config": {"features": entries}}
     return FilePlan(file, cfg, src, variants, override, has_leaves)
 
 

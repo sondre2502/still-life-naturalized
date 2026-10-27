@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life_naturalized:scoped/cottonwood/oak",
+        "placement": []
+      },
+      {
+        "feature": "still_life:cf_foliage/trees/oak",
+        "placement": []
+      },
+      {
+        "feature": "still_life:cf_foliage/trees/oak",
+        "placement": []
+      },
+      {
+        "feature": "still_life:cf_foliage/trees/oak",
+        "placement": []
+      }
+    ]
+  }
+}

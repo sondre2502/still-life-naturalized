@@ -48,13 +48,21 @@ class SwapResult:
     placed: list = field(default_factory=list)       # Still Life placed features copied (scoped swaps)
     biome_count: int = 0
     why: str = ""
+    seasonal: bool = False                            # lives in the seasonal pack (only with Ecliptic Seasons)
 
 
 @dataclass
 class SwapPlan:
     results: list = field(default_factory=list)
     files: "OrderedDict[str, dict]" = field(default_factory=OrderedDict)    # path under the pack's data/ -> json
+    seasonal: set = field(default_factory=set)       # paths in `files` that go to the seasonal pack (Ecliptic Seasons only)
     saplings: "OrderedDict[str, list]" = field(default_factory=OrderedDict)
+    decorated: list = field(default_factory=list)    # (decorator id, feature path, decorator type)
+
+    def put(self, rel: str, j: dict, seasonal: bool = False):
+        self.files[rel] = j
+        if seasonal:
+            self.seasonal.add(rel)
 
 
 # ---------------------------------------------------------------- reading the current state
@@ -220,12 +228,20 @@ def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, writt
         new, count = fn(src, frm, to, report)
         if count == 0:
             raise SystemExit(f"swaps.json {sw['id']}: {frm} not found in a block provider of still_life:{feature}")
-        res = SwapResult(sw["id"], feature, mode, frm, to, [], count, why=sw.get("why", ""))
+        for extra in sw.get("also", []):               # more from -> to pairs in the same patch (short and tall dry grass)
+            new, n = fn(new, extra["from"], extra["to"], report)
+            if n == 0:
+                raise SystemExit(f"swaps.json {sw['id']}: {extra['from']} not found in a block provider of still_life:{feature}")
+            frm, to = f"{frm} + {extra['from']}", to + extra["to"]
+        seasonal = sw.get("pack", "main") == "seasonal"
+        if sw.get("pack", "main") not in ("main", "seasonal"):
+            raise SystemExit(f"swaps.json {sw['id']}: pack must be 'main' or 'seasonal'")
+        res = SwapResult(sw["id"], feature, mode, frm, to, [], count, why=sw.get("why", ""), seasonal=seasonal)
         cf_id = f"still_life:{feature}"
         users = _placed_users(sl, cf_id)
         if not sw.get("biomes"):
             written[rel] = new
-            plan.files[rel] = new
+            plan.put(rel, new, seasonal)
             res.biome_count = len({b for u in users for b in in_biomes.get("still_life:" + u[len("still_life/worldgen/placed_feature/"):-5], {})})
         else:
             targets = set(expand_class(cfg, sw["biomes"], sl_biomes))
@@ -235,7 +251,7 @@ def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, writt
             scoped_by_feature[feature] |= targets
             res.biomes = sorted(targets)
             new_cf = f"{ns}:swaps/{sw['id']}"
-            plan.files[f"{ns}/worldgen/configured_feature/swaps/{sw['id']}.json"] = new
+            plan.put(f"{ns}/worldgen/configured_feature/swaps/{sw['id']}.json", new, seasonal)
             used = set()
             for u in users:
                 pf_name = u[len("still_life/worldgen/placed_feature/"):-5]
@@ -247,7 +263,7 @@ def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, writt
                 pf["feature"] = new_cf
                 short = pf_name.rsplit("/", 1)[-1]
                 new_pf = f"{ns}:swaps/{sw['id']}/{short}"
-                plan.files[f"{ns}/worldgen/placed_feature/swaps/{sw['id']}/{short}.json"] = pf
+                plan.put(f"{ns}/worldgen/placed_feature/swaps/{sw['id']}/{short}.json", pf, seasonal)
                 res.placed.append(pf_id)
                 by_step = defaultdict(list)
                 for b, s in here.items():
@@ -256,10 +272,10 @@ def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, writt
                     bl = [f"still_life:{b}" for b in sorted(bs)]
                     tag = hashlib.sha1(",".join(bl).encode()).hexdigest()[:6]
                     base = f"{ns}/neoforge/biome_modifier/swaps/{sw['id']}__{short}__{tag}"
-                    plan.files[base + "_remove.json"] = OrderedDict(type="neoforge:remove_features", biomes=bl, features=[pf_id],
-                                                                   steps=[STEP_NAMES[step]])
-                    plan.files[base + "_add.json"] = OrderedDict(type="neoforge:add_features", biomes=bl, features=[new_pf],
-                                                                step=STEP_NAMES[step])
+                    plan.put(base + "_remove.json", OrderedDict(type="neoforge:remove_features", biomes=bl, features=[pf_id],
+                                                                steps=[STEP_NAMES[step]]), seasonal)
+                    plan.put(base + "_add.json", OrderedDict(type="neoforge:add_features", biomes=bl, features=[new_pf],
+                                                             step=STEP_NAMES[step]), seasonal)
                 used.update(here)
             if not used:
                 raise SystemExit(f"swaps.json {sw['id']}: no biome of class {sw['biomes']!r} uses {cf_id}")
@@ -278,7 +294,63 @@ def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, writt
                         config=OrderedDict(features=[OrderedDict(feature=v, placement=[]) for v in variants]))
         plan.files[f"{kns}/worldgen/configured_feature/{kpath}.json"] = j
         plan.saplings[key] = list(variants)
+
+    for dec in cfg.get("decorators", []):
+        if dec.get("enabled", True) is not False:
+            _decorate(dec, cur, pack, written, plan)
     return plan
+
+
+# ---------------------------------------------------------------- tree decorators added to existing trees and fallen logs
+
+def _has_mushrooms(cf: dict) -> bool:
+    """A fallen log Still Life itself treats as damp: it already grows mushrooms or moss on top."""
+    return any(d.get("type") == "minecraft:attached_to_logs" and re.search(r"mushroom|moss", json.dumps(d.get("block_provider", {})))
+               for d in cf.get("config", {}).get("log_decorators", []))
+
+
+def _decorate(dec: dict, cur: Current, pack: Path, written: dict, plan: SwapPlan):
+    """Adds one decorator (VanillaBackport's shelf mushroom) to Still Life's fallen logs that already carry mushrooms, this pack's own
+    fallen-log copies of them, and the Still Life tree files listed in `trees`. Reads the current version (tree re-skins stack)."""
+    d = dec["decorator"]
+    targets = []
+    if dec.get("fallen_logs"):
+        for n in cur.sl.names(prefix=SL_CF + "cf_foliage/trees/fallen/", suffix=".json"):
+            targets.append(n[len("data/"):])
+        own = pack / "data" / PACK_NAMESPACE / "worldgen/configured_feature/fallen"
+        if own.exists():
+            targets += sorted(p.relative_to(pack / "data").as_posix() for p in own.rglob("*.json"))
+    for t in dec.get("trees", []):
+        targets.append(f"still_life/worldgen/configured_feature/cf_foliage/trees/{t}.json")
+    for rel in targets:
+        j = cur.read(rel)
+        if j.get("type") == "minecraft:fallen_tree":
+            if not _has_mushrooms(j):
+                continue
+            decs = j["config"].setdefault("log_decorators", [])
+            confs = [j["config"]] if not any(x.get("type") == d["type"] for x in decs) else []
+            if confs:
+                decs.append(copy.deepcopy(d))
+        else:
+            from trees import tree_configs
+            confs = [c for c in tree_configs(j) if not any(x.get("type") == d["type"] for x in c.get("decorators", []))]
+            if not confs:
+                if "trees/" in rel and rel.endswith(tuple(f"{t}.json" for t in dec.get("trees", []))) and not tree_configs(j):
+                    # a re-skinned tree with several leaf colours is a selector over this pack's copies: decorate those
+                    for f in j.get("config", {}).get("features", []):
+                        fid = f["feature"] if isinstance(f, dict) else f
+                        if isinstance(fid, str) and fid.startswith(PACK_NAMESPACE + ":"):
+                            targets.append(f"{PACK_NAMESPACE}/worldgen/configured_feature/{fid.split(':', 1)[1]}.json")
+                continue
+            for c in confs:
+                c.setdefault("decorators", []).append(copy.deepcopy(d))
+        if not confs:
+            continue
+        written[rel] = j
+        plan.put(rel, j)
+        plan.decorated.append((dec["id"], rel, d["type"]))
+    if not plan.decorated or all(x[0] != dec["id"] for x in plan.decorated):
+        raise SystemExit(f"swaps.json decorators {dec['id']}: nothing was decorated")
 
 
 def _known_features(pack: Path, written: dict) -> set:

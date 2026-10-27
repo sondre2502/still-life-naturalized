@@ -1,0 +1,83 @@
+{
+  "target": [
+    "minecraft:block/red_shrub"
+  ],
+  "slices": [
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/red_shrub_spring"
+        }
+      ],
+      "season": "spring"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/red_shrub_summer"
+        }
+      ],
+      "season": "summer"
+    },
+    {
+      "textures": [
+        {
+          "cross": "minecraft:block/red_shrub"
+        }
+      ],
+      "season": "autumn"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/red_shrub_winter"
+        }
+      ],
+      "season": "winter"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/red_shrub_winter"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/red_shrub_spring"
+        }
+      ],
+      "solar_term": "beginning_of_spring"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/red_shrub_spring"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/red_shrub_summer"
+        }
+      ],
+      "solar_term": "beginning_of_summer"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/red_shrub_summer"
+        },
+        {
+          "cross": "minecraft:block/red_shrub"
+        }
+      ],
+      "solar_term": "beginning_of_autumn"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "minecraft:block/red_shrub"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/red_shrub_winter"
+        }
+      ],
+      "solar_term": "beginning_of_winter"
+    }
+  ]
+}

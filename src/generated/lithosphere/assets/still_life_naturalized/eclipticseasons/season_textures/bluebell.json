@@ -1,0 +1,83 @@
+{
+  "target": [
+    "natures_spirit:block/bluebell"
+  ],
+  "slices": [
+    {
+      "textures": [
+        {
+          "cross": "natures_spirit:block/bluebell"
+        }
+      ],
+      "season": "spring"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/bluebell_summer"
+        }
+      ],
+      "season": "summer"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/bluebell_autumn"
+        }
+      ],
+      "season": "autumn"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/bluebell_winter"
+        }
+      ],
+      "season": "winter"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/bluebell_winter"
+        },
+        {
+          "cross": "natures_spirit:block/bluebell"
+        }
+      ],
+      "solar_term": "beginning_of_spring"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "natures_spirit:block/bluebell"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/bluebell_summer"
+        }
+      ],
+      "solar_term": "beginning_of_summer"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/bluebell_summer"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/bluebell_autumn"
+        }
+      ],
+      "solar_term": "beginning_of_autumn"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/bluebell_autumn"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/bluebell_winter"
+        }
+      ],
+      "solar_term": "beginning_of_winter"
+    }
+  ]
+}

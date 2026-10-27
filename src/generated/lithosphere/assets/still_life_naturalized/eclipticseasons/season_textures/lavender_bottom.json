@@ -1,0 +1,83 @@
+{
+  "target": [
+    "natures_spirit:block/lavender_bottom"
+  ],
+  "slices": [
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_bottom_spring"
+        }
+      ],
+      "season": "spring"
+    },
+    {
+      "textures": [
+        {
+          "cross": "natures_spirit:block/lavender_bottom"
+        }
+      ],
+      "season": "summer"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_bottom_autumn"
+        }
+      ],
+      "season": "autumn"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_bottom_winter"
+        }
+      ],
+      "season": "winter"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_bottom_winter"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_bottom_spring"
+        }
+      ],
+      "solar_term": "beginning_of_spring"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_bottom_spring"
+        },
+        {
+          "cross": "natures_spirit:block/lavender_bottom"
+        }
+      ],
+      "solar_term": "beginning_of_summer"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "natures_spirit:block/lavender_bottom"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_bottom_autumn"
+        }
+      ],
+      "solar_term": "beginning_of_autumn"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_bottom_autumn"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/lavender_bottom_winter"
+        }
+      ],
+      "solar_term": "beginning_of_winter"
+    }
+  ]
+}

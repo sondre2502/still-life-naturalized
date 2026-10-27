@@ -1,0 +1,83 @@
+{
+  "target": [
+    "natures_spirit:block/purple_heather"
+  ],
+  "slices": [
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/purple_heather_spring"
+        }
+      ],
+      "season": "spring"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/purple_heather_summer"
+        }
+      ],
+      "season": "summer"
+    },
+    {
+      "textures": [
+        {
+          "cross": "natures_spirit:block/purple_heather"
+        }
+      ],
+      "season": "autumn"
+    },
+    {
+      "textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/purple_heather_winter"
+        }
+      ],
+      "season": "winter"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/purple_heather_winter"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/purple_heather_spring"
+        }
+      ],
+      "solar_term": "beginning_of_spring"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/purple_heather_spring"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/purple_heather_summer"
+        }
+      ],
+      "solar_term": "beginning_of_summer"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "still_life_naturalized:block/seasonal/purple_heather_summer"
+        },
+        {
+          "cross": "natures_spirit:block/purple_heather"
+        }
+      ],
+      "solar_term": "beginning_of_autumn"
+    },
+    {
+      "transition_textures": [
+        {
+          "cross": "natures_spirit:block/purple_heather"
+        },
+        {
+          "cross": "still_life_naturalized:block/seasonal/purple_heather_winter"
+        }
+      ],
+      "solar_term": "beginning_of_winter"
+    }
+  ]
+}

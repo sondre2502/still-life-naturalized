@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:dry_temperate_beach",
+    "still_life:mediterranean_beach",
+    "still_life:temperate_beach",
+    "still_life:warm_temperate_beach"
+  ],
+  "features": [
+    "still_life:pf_foliage/ground/dry_grass_beach"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

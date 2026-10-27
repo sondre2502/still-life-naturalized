@@ -2,6 +2,10 @@ modLoader = "javafml"
 loaderVersion = "[4,)"
 license = "All Rights Reserved"
 
+# client only: maple leaf particles only in autumn when Ecliptic Seasons is installed (see MapleLeafParticlesMixin)
+[[mixins]]
+config = "still_life_naturalized.mixins.json"
+
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
@@ -74,6 +78,14 @@ modId = "lithostitched"
 type = "discouraged"
 reason = "Nature's Spirit adds its own biomes when Lithostitched is installed; they do not belong in a Still Life world."
 versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+# optional: with it, the seasonal pack (maple, cottonwood, red shrub) is enabled and maple particles fall only in autumn
+[[dependencies."${mod_id}"]]
+modId = "eclipticseasons"
+type = "optional"
+versionRange = "[0.15,)"
 ordering = "NONE"
 side = "BOTH"
 

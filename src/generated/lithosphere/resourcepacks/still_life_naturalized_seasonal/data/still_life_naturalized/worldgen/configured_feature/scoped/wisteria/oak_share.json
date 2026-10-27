@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life_naturalized:scoped/wisteria/oak",
+        "placement": []
+      },
+      {
+        "feature": "still_life:cf_foliage/trees/oak",
+        "placement": []
+      },
+      {
+        "feature": "still_life:cf_foliage/trees/oak",
+        "placement": []
+      },
+      {
+        "feature": "still_life:cf_foliage/trees/oak",
+        "placement": []
+      },
+      {
+        "feature": "still_life:cf_foliage/trees/oak",
+        "placement": []
+      },
+      {
+        "feature": "still_life:cf_foliage/trees/oak",
+        "placement": []
+      }
+    ]
+  }
+}

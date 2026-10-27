@@ -46,7 +46,7 @@
       "If any unreplaced tree in the biome shares that bark block, Still Life's fallen log is left alone. Implemented with neoforge:remove_features + add_features."
     ],
     "enabled": true,
-    "exclude_species": ["joshua"]
+    "exclude_species": ["joshua", "maple"]
   },
   "species": {
     "aspen": {
@@ -77,7 +77,7 @@
       "ns_tree": "natures_spirit:redwood_tree"
     },
     "cypress": {
-      "_note": "Mediterranean cypress only. bald_cypress (a Louisiana bayou tree) deliberately stays Still Life's own, and so do maple and buried_maple (colours not wanted).",
+      "_note": "Mediterranean cypress only. bald_cypress (a Louisiana bayou tree) deliberately stays Still Life's own (maple: see the maple species).",
       "files": ["cypress"],
       "log": "natures_spirit:cypress_log",
       "wood": "natures_spirit:cypress_wood",
@@ -110,7 +110,9 @@
       "log": "natures_spirit:willow_log",
       "wood": "natures_spirit:willow_wood",
       "leaves": [{"block": "natures_spirit:willow_leaves", "weight": 1}],
-      "ns_tree": "natures_spirit:willow_tree"
+      "ns_tree": "natures_spirit:willow_tree",
+      "mix_ns": {"files": ["willow"], "tree": "natures_spirit:willow_tree", "weight": 1, "keep": 2,
+                 "_note": "0.8.0, user decision: 1 in 3 willows use Nature's Spirit's own denser weeping dome (a copy of natures_spirit:willow_tree)"}
     },
     "cedar": {
       "files": ["cedar"],
@@ -118,6 +120,19 @@
       "wood": "natures_spirit:cedar_wood",
       "leaves": [{"block": "natures_spirit:cedar_leaves", "weight": 1}],
       "ns_tree": "natures_spirit:cedar_tree"
+    },
+    "maple": {
+      "_note": "0.8.0, user decision: Still Life's maple shape gets Nature's Spirit maple bark and leaves (one colour per tree), but only in the seasonal pack, which is active only with Ecliptic Seasons: its season textures (tools/seasons.json) keep the leaves green in spring and summer and show the red/orange/yellow only in autumn. Without Ecliptic Seasons Still Life's dark-oak maples stay. buried_maple (buried wood) stays Still Life's. No NS decorators (its ground ring changes the soil), no fallen-log swap (the fallen logs live in the main pack).",
+      "pack": "seasonal",
+      "files": ["maple"],
+      "log": "natures_spirit:maple_log",
+      "wood": "natures_spirit:maple_wood",
+      "leaves": [
+        {"block": "natures_spirit:red_maple_leaves", "weight": 2},
+        {"block": "natures_spirit:orange_maple_leaves", "weight": 2},
+        {"block": "natures_spirit:yellow_maple_leaves", "weight": 1}
+      ],
+      "ns_decorators": false
     },
     "joshua": {
       "_note": "User decision: Still Life's joshua_tree is replaced entirely by Nature's Spirit's own joshua tree (natures_spirit:joshua_checked = NS's feature plus its sapling-survival check). Still Life's placed feature keeps deciding where and how often it spawns.",
@@ -196,6 +211,38 @@
       "wood": "natures_spirit:saxaul_wood",
       "leaves": [{"block": "natures_spirit:saxaul_leaves", "weight": 1}],
       "groups": ["desert_vegetation", "semiarid_desert"]
+    },
+    {
+      "id": "cottonwood",
+      "_note": "0.8.0, user decision: VanillaBackport poplar (cottonwood / black poplar) on Still Life's plain oak shape, 1 in 4 oaks, in the open prairie, steppe woods and bayou bottomland groups. Poplar leaves only come in autumn colours, so this is in the seasonal pack (Ecliptic Seasons textures keep them green until autumn); mostly yellow, some orange.",
+      "pack": "seasonal",
+      "sources": ["trees/oak"],
+      "keep_original": 3,
+      "log": "minecraft:poplar_log",
+      "wood": "minecraft:poplar_wood",
+      "leaves": [
+        {"block": "minecraft:yellow_poplar_leaves", "weight": 3},
+        {"block": "minecraft:orange_poplar_leaves", "weight": 1}
+      ],
+      "groups": ["lush_prairie", "mixed_forest_steppe", "bayou"]
+    },
+    {
+      "id": "wisteria",
+      "_note": "0.8.0, user decision: Nature's Spirit's own wisteria trees (copies of its four colour trees) as 1 in 6 of Still Life's oaks in the warm-temperate and humid subtropical woodlands (East Asia / south-east US style). Seasonal pack: Ecliptic Seasons textures show the flowers only in spring.",
+      "pack": "seasonal",
+      "sources": ["trees/oak"],
+      "keep_original": 5,
+      "log": "natures_spirit:wisteria_log",
+      "wood": "natures_spirit:wisteria_wood",
+      "leaves": [{"block": "natures_spirit:purple_wisteria_leaves"}, {"block": "natures_spirit:blue_wisteria_leaves"},
+                 {"block": "natures_spirit:white_wisteria_leaves"}, {"block": "natures_spirit:pink_wisteria_leaves"}],
+      "ns_features": [
+        {"feature": "natures_spirit:purple_wisteria_tree", "weight": 3},
+        {"feature": "natures_spirit:blue_wisteria_tree", "weight": 1},
+        {"feature": "natures_spirit:white_wisteria_tree", "weight": 2},
+        {"feature": "natures_spirit:pink_wisteria_tree", "weight": 1}
+      ],
+      "groups": ["warm_woodlands", "humid_subtropical_woodlands"]
     }
   ]
 }

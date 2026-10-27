@@ -24,18 +24,25 @@ pack = paths["pack"]
 z = zipfile.ZipFile(jar)
 names = {i.filename for i in z.infolist() if not i.is_dir()}
 bad = n = 0
-for f in pack.rglob("*"):
-    if f.is_file():
-        n += 1
-        key = "resourcepacks/still_life_naturalized/" + f.relative_to(pack).as_posix()
-        if key not in names:
-            print("MISSING in jar:", key)
-            bad += 1
-        elif hashlib.sha256(z.read(key)).digest() != hashlib.sha256(f.read_bytes()).digest():
-            print("DIFFERENT:", key)
-            bad += 1
-extra = [x for x in names if x.startswith("resourcepacks/") and not (pack / x[len("resourcepacks/still_life_naturalized/"):]).exists()]
-print(f"{jar.name}: pack files on disk {n}, mismatches {bad}, extra pack entries in jar {len(extra)}")
+# the main pack, the seasonal pack (Ecliptic Seasons only) and the season textures (client assets)
+trees_on_disk = {"resourcepacks/still_life_naturalized/": pack, "resourcepacks/still_life_naturalized_seasonal/": paths["seasonal"],
+                 "assets/still_life_naturalized/": paths["assets"]}
+for prefix, root in trees_on_disk.items():
+    for f in root.rglob("*"):
+        if f.is_file():
+            n += 1
+            key = prefix + f.relative_to(root).as_posix()
+            if key not in names:
+                print("MISSING in jar:", key)
+                bad += 1
+            elif hashlib.sha256(z.read(key)).digest() != hashlib.sha256(f.read_bytes()).digest():
+                print("DIFFERENT:", key)
+                bad += 1
+extra = [x for x in names if x.startswith(("resourcepacks/", "assets/"))
+         and not any(x.startswith(pre) and (root / x[len(pre):]).exists() for pre, root in trees_on_disk.items())]
+for x in extra:
+    print("EXTRA in jar:", x)
+print(f"{jar.name}: generated files on disk {n} (main pack, seasonal pack, season textures), mismatches {bad}, extra entries in jar {len(extra)}")
 # the noise settings live in the mod's own data (see tools/generate.py MOD_DATA), not in the pack
 mod_data = paths["mod_data"]
 md = [f for f in (mod_data / "data").rglob("*") if f.is_file()] if (mod_data / "data").exists() else []

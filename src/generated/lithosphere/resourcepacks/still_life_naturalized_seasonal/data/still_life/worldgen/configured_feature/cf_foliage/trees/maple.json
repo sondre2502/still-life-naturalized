@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life_naturalized:trees/maple/red_maple_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/maple/red_maple_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/maple/orange_maple_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/maple/orange_maple_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/maple/yellow_maple_leaves",
+        "placement": []
+      }
+    ]
+  }
+}

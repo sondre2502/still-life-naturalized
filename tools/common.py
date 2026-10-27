@@ -11,6 +11,7 @@ SL_PLACED = "data/still_life/worldgen/placed_feature/"
 SL_BIOMES = "data/still_life/worldgen/biome/"
 
 PACK_NAMESPACE = "still_life_naturalized"
+SEASONAL_PACK = "still_life_naturalized_seasonal"
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -29,8 +30,11 @@ def edition_paths(name: str) -> dict:
     return {
         "still_life": ROOT / "libs" / name / "still_life.jar",
         "ns": ROOT / "libs/common/natures_spirit.jar",
+        "vanillabackport": ROOT / "libs/common/vanillabackport.jar",
         "generated": gen,                                              # added to the jar's resources by build.gradle
         "pack": gen / "resourcepacks" / PACK_NAMESPACE,               # the TOP built-in pack
+        "seasonal": gen / "resourcepacks" / SEASONAL_PACK,            # TOP built-in pack, registered only with Ecliptic Seasons
+        "assets": gen / "assets" / PACK_NAMESPACE,                    # client resources (Ecliptic Seasons season textures)
         "mod_data": gen,                                               # the mod's own data/ (NeoForge mod_data)
     }
 

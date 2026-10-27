@@ -9,7 +9,11 @@
     "  Still Life's. biomes = a class below: only those biomes get the swap (needed when the patch is shared with other climates); without it",
     "  the patch file itself is changed, which is only done for patches Still Life already uses in the right biomes only.",
     "classes: regular expressions on Still Life biome names. Each pattern must match at least one biome.",
-    "saplings: Nature's Spirit sapling tree feature -> the Still Life-shaped trees it grows (one is picked at random). Coconut, joshua, maple and",
+    "also: more from -> to pairs applied to the same patch (one swap, so the biome class is claimed once). pack: 'seasonal' puts the swap in",
+    "  the pack that is only enabled with Ecliptic Seasons (for plants whose look relies on its season textures, tools/seasons.json).",
+    "decorators: a tree decorator added to Still Life's damp fallen logs (the ones that already grow mushrooms or moss), this pack's fallen-log",
+    "  copies of them, and the Still Life tree files listed in `trees` (re-skinned trees: every leaf-colour copy).",
+    "saplings: Nature's Spirit sapling tree feature -> the trees it grows, the same mix as the wild ones (one is picked at random; willow and wisteria include Nature's Spirit's own shape since 0.8.0). Coconut, joshua, maple and",
     "  saxaul are not listed, so they keep Nature's Spirit's own trees."
   ],
   "enabled": true,
@@ -39,6 +43,19 @@
       "patterns": ["^(wooded_)?semiarid_desert$", "^blooming_desert$", "^(painted_)?xeric_shrubland$", "^painted_basin$", "^yucca_scrubland$",
                    "^tropical_scrubland$", "^cacti_savanna$", "^desert_wetlands$", "^arid_highlands$", "^dry_warm_shrubland$",
                    "^(painted_)?arid_desert$"]
+    },
+    "dune_beaches": {
+      "description": "Temperate beaches whose dune tops grow Still Life's beach dry grass",
+      "patterns": ["^(warm_|dry_)?temperate_beach$", "^mediterranean_beach$"]
+    },
+    "grassy_beaches": {
+      "description": "Temperate and cool beaches (marram grass country), for their grass tufts: no arctic, snowy, tundra or tropical beaches",
+      "patterns": ["^(warm_|dry_|humid_)?temperate_beach$", "^mediterranean_beach$", "^taiga_beach$"]
+    },
+    "temperate_deciduous": {
+      "description": "Temperate broadleaf and mixed woods (the woods that turn in autumn)",
+      "patterns": ["^(old_growth_)?temperate_forest$", "^temperate_mixed_forest$", "^mixed_wood_(forest|plains)$", "^mixed_forest_steppe$",
+                   "^warm_temperate_(woodlands|clearings)$", "^birch_forest$"]
     }
   },
   "swaps": [
@@ -84,7 +101,22 @@
             {"block": "natures_spirit:foamy_succulent", "share": 0.05}, {"block": "natures_spirit:imperial_succulent", "share": 0.05},
             {"block": "natures_spirit:ornate_succulent", "share": 0.05}, {"block": "natures_spirit:regal_succulent", "share": 0.05},
             {"block": "natures_spirit:sage_succulent", "share": 0.05}],
-     "why": "the same in the arid deserts' dead-bush patches"}
+     "why": "the same in the arid deserts' dead-bush patches"},
+    {"id": "beach_grass_dunes", "feature": "cf_foliage/ground/dry_grass_patches", "mode": "tuft", "from": "minecraft:short_dry_grass",
+     "biomes": "dune_beaches", "to": [{"block": "natures_spirit:beach_grass", "share": 0.5}],
+     "also": [{"from": "minecraft:tall_dry_grass", "to": [{"block": "natures_spirit:tall_beach_grass", "share": 0.5}]}],
+     "why": "half the dry grass on temperate and Mediterranean dune tops becomes beach (marram) grass, short and tall; it grows on sand"},
+    {"id": "beach_grass", "feature": "cf_foliage/ground/grass_normal", "mode": "tuft", "from": "minecraft:short_grass", "biomes": "grassy_beaches",
+     "to": [{"block": "natures_spirit:beach_grass", "share": 0.3}],
+     "why": "3 in 10 grass tufts on temperate, humid, Mediterranean and taiga beaches (the cool beaches have no dry grass to swap)"},
+    {"id": "red_shrub", "feature": "cf_foliage/ground/bush_patches", "mode": "tuft", "from": "minecraft:bush", "biomes": "temperate_deciduous",
+     "pack": "seasonal", "to": [{"block": "minecraft:red_shrub", "share": 0.2}],
+     "why": "1 in 5 bushes in temperate broadleaf and mixed woods becomes VanillaBackport's red shrub: green in spring and summer, red in autumn, bare in winter (season textures, so only with Ecliptic Seasons)"}
+  ],
+  "decorators": [
+    {"id": "shelf_mushrooms", "decorator": {"type": "minecraft:shelf_mushroom", "probability": 0.5},
+     "fallen_logs": true, "trees": ["oak_old_large", "oak_ancient", "beech_large"],
+     "why": "VanillaBackport's bracket fungus on the side of Still Life's damp fallen logs (those that already grow mushrooms or moss) and on the old-growth forest's giant oaks and beeches."}
   ],
   "saplings": {
     "_note": "one entry per sapling tree feature Nature's Spirit uses (NSConfiguredFeatures); values are configured features in this pack or Still Life",
@@ -99,10 +131,10 @@
     "natures_spirit:olive_tree": ["still_life:cf_foliage/trees/olive"],
     "natures_spirit:willow_tree": ["still_life:cf_foliage/trees/willow"],
     "natures_spirit:cedar_tree": ["still_life:cf_foliage/trees/cedar"],
-    "natures_spirit:white_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/white_wisteria_leaves"],
-    "natures_spirit:blue_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/blue_wisteria_leaves"],
-    "natures_spirit:pink_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/pink_wisteria_leaves"],
-    "natures_spirit:purple_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/purple_wisteria_leaves"],
+    "natures_spirit:white_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/white_wisteria_leaves", "still_life_naturalized:ns_shapes/white_wisteria_tree"],
+    "natures_spirit:blue_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/blue_wisteria_leaves", "still_life_naturalized:ns_shapes/blue_wisteria_tree"],
+    "natures_spirit:pink_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/pink_wisteria_leaves", "still_life_naturalized:ns_shapes/pink_wisteria_tree"],
+    "natures_spirit:purple_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/purple_wisteria_leaves", "still_life_naturalized:ns_shapes/purple_wisteria_tree"],
     "natures_spirit:sugi_tree": ["still_life:cf_foliage/trees/juniper"],
     "natures_spirit:ghaf_tree": ["still_life:cf_foliage/trees/mopane"],
     "natures_spirit:palo_verde_tree": ["still_life_naturalized:scoped/palo_verde/acacia"]

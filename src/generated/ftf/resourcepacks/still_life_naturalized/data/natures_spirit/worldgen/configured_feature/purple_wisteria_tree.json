@@ -5,6 +5,10 @@
       {
         "feature": "still_life_naturalized:trees/pink_trumpet_tree/purple_wisteria_leaves",
         "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:ns_shapes/purple_wisteria_tree",
+        "placement": []
       }
     ]
   }

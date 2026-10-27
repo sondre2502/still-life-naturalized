@@ -1,0 +1,83 @@
+{
+  "target": [
+    "minecraft:block/yellow_poplar_leaves"
+  ],
+  "slices": [
+    {
+      "textures": [
+        {
+          "all": "still_life_naturalized:block/seasonal/yellow_poplar_leaves_spring"
+        }
+      ],
+      "season": "spring"
+    },
+    {
+      "textures": [
+        {
+          "all": "still_life_naturalized:block/seasonal/yellow_poplar_leaves_summer"
+        }
+      ],
+      "season": "summer"
+    },
+    {
+      "textures": [
+        {
+          "all": "minecraft:block/yellow_poplar_leaves"
+        }
+      ],
+      "season": "autumn"
+    },
+    {
+      "textures": [
+        {
+          "all": "still_life_naturalized:block/seasonal/yellow_poplar_leaves_winter"
+        }
+      ],
+      "season": "winter"
+    },
+    {
+      "transition_textures": [
+        {
+          "all": "still_life_naturalized:block/seasonal/yellow_poplar_leaves_winter"
+        },
+        {
+          "all": "still_life_naturalized:block/seasonal/yellow_poplar_leaves_spring"
+        }
+      ],
+      "solar_term": "beginning_of_spring"
+    },
+    {
+      "transition_textures": [
+        {
+          "all": "still_life_naturalized:block/seasonal/yellow_poplar_leaves_spring"
+        },
+        {
+          "all": "still_life_naturalized:block/seasonal/yellow_poplar_leaves_summer"
+        }
+      ],
+      "solar_term": "beginning_of_summer"
+    },
+    {
+      "transition_textures": [
+        {
+          "all": "still_life_naturalized:block/seasonal/yellow_poplar_leaves_summer"
+        },
+        {
+          "all": "minecraft:block/yellow_poplar_leaves"
+        }
+      ],
+      "solar_term": "beginning_of_autumn"
+    },
+    {
+      "transition_textures": [
+        {
+          "all": "minecraft:block/yellow_poplar_leaves"
+        },
+        {
+          "all": "still_life_naturalized:block/seasonal/yellow_poplar_leaves_winter"
+        }
+      ],
+      "solar_term": "beginning_of_winter"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "target": [
+    "natures_spirit:block/willow_vines_plant"
+  ],
+  "slices": [
+    {
+      "textures": [
+        {
+          "crop": "natures_spirit:block/willow_vines_plant"
+        }
+      ],
+      "season": "spring"
+    },
+    {
+      "textures": [
+        {
+          "crop": "natures_spirit:block/willow_vines_plant"
+        }
+      ],
+      "season": "summer"
+    },
+    {
+      "textures": [
+        {
+          "crop": "still_life_naturalized:block/seasonal/willow_vines_plant_autumn"
+        }
+      ],
+      "season": "autumn"
+    },
+    {
+      "textures": [
+        {
+          "crop": "still_life_naturalized:block/seasonal/willow_vines_plant_winter"
+        }
+      ],
+      "season": "winter"
+    },
+    {
+      "transition_textures": [
+        {
+          "crop": "still_life_naturalized:block/seasonal/willow_vines_plant_winter"
+        },
+        {
+          "crop": "natures_spirit:block/willow_vines_plant"
+        }
+      ],
+      "solar_term": "beginning_of_spring"
+    },
+    {
+      "transition_textures": [
+        {
+          "crop": "natures_spirit:block/willow_vines_plant"
+        },
+        {
+          "crop": "natures_spirit:block/willow_vines_plant"
+        }
+      ],
+      "solar_term": "beginning_of_summer"
+    },
+    {
+      "transition_textures": [
+        {
+          "crop": "natures_spirit:block/willow_vines_plant"
+        },
+        {
+          "crop": "still_life_naturalized:block/seasonal/willow_vines_plant_autumn"
+        }
+      ],
+      "solar_term": "beginning_of_autumn"
+    },
+    {
+      "transition_textures": [
+        {
+          "crop": "still_life_naturalized:block/seasonal/willow_vines_plant_autumn"
+        },
+        {
+          "crop": "still_life_naturalized:block/seasonal/willow_vines_plant_winter"
+        }
+      ],
+      "solar_term": "beginning_of_winter"
+    }
+  ]
+}
