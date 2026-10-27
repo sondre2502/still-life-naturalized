@@ -1,4 +1,4 @@
-"""Shared helpers for the still_life_spirit generator: jar access, JSON I/O, block registry report."""
+"""Shared helpers for the still_life_naturalized generator: jar access, JSON I/O, block registry report."""
 from __future__ import annotations
 
 import json
@@ -10,7 +10,41 @@ SL_CONFIGURED = "data/still_life/worldgen/configured_feature/"
 SL_PLACED = "data/still_life/worldgen/placed_feature/"
 SL_BIOMES = "data/still_life/worldgen/biome/"
 
-PACK_NAMESPACE = "still_life_spirit"
+PACK_NAMESPACE = "still_life_naturalized"
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def edition_cfg(name: str | None = None) -> tuple[str, dict]:
+    """(edition name, its entry in tools/editions.json); None = the default edition."""
+    eds = json.loads((ROOT / "tools/editions.json").read_text(encoding="utf-8"))
+    name = name or eds["default"]
+    if name not in eds or name.startswith("_") or name == "default":
+        raise SystemExit(f"unknown edition {name!r}; editions: {[k for k in eds if not k.startswith('_') and k != 'default']}")
+    return name, eds[name]
+
+
+def edition_paths(name: str) -> dict:
+    """Where an edition's inputs and generated files live."""
+    gen = ROOT / "src/generated" / name
+    return {
+        "still_life": ROOT / "libs" / name / "still_life.jar",
+        "ns": ROOT / "libs/common/natures_spirit.jar",
+        "generated": gen,                                              # added to the jar's resources by build.gradle
+        "pack": gen / "resourcepacks" / PACK_NAMESPACE,               # the TOP built-in pack
+        "mod_data": gen,                                               # the mod's own data/ (NeoForge mod_data)
+    }
+
+
+def merge(base: dict, over: dict) -> dict:
+    """Deep merge of an edition's overrides into a config (dicts merge, everything else replaces)."""
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def geology_cfg(path, edition: dict) -> dict:
+    return merge(json.loads(Path(path).read_text(encoding="utf-8")), edition.get("geology", {}))
 
 
 def loads_lenient(text: str):

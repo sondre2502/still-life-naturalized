@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Count blocks per biome in the generated chunks of a world (reads the .mca region files directly). Test tooling.
 
-    python tools/dev/anvil_census.py WORLD_DIR [--min-chunks N] [--blocks substr,substr,...]
+    python tools/dev/anvil_census.py WORLD_DIR [--min-chunks N] [--blocks substr,substr,...] [--states] [--top N] [--where]
 
-Run `save-all flush` on the server first. For every chunk: the biome at y~70 (centre cell), and counts of every block whose id contains
+Run `save-all flush` on the server first. For every chunk: the biome of the highest section that has blocks (the surface biome; FreeTerraForged
+terrain goes far above y 70, where a fixed section would be underground), and counts of every block whose id contains
 one of the --blocks substrings (default: all natures_spirit: blocks plus a few vanilla ones). Prints chunks per biome and the block
 counts per biome, so you can check that e.g. cattails only occur in wetland biomes or that no pale oak logs remain in the coastal rainforest.
 """
@@ -110,6 +111,13 @@ def main():
     if "--blocks" in args:
         wanted = args[args.index("--blocks") + 1].split(",")
     min_chunks = int(args[args.index("--min-chunks") + 1]) if "--min-chunks" in args else 1
+    states = "--states" in args          # tell double plants' halves apart (lavender[half=upper] ...)
+    top_n = int(args[args.index("--top") + 1]) if "--top" in args else 14
+    where = defaultdict(list) if "--where" in args else None      # biome -> block x,z of a few of its chunks
+
+    def label(p):
+        h = p.get("Properties", {}).get("half")
+        return f"{p['Name']}[{h}]" if states and h else p["Name"]
 
     def interesting(name):
         if wanted is not None:
@@ -125,8 +133,11 @@ def main():
                 continue
             n += 1
             biome = None
+            solid = [s for s in c.get("sections", []) if any(p["Name"] not in ("minecraft:air", "minecraft:cave_air", "minecraft:void_air")
+                                                             for p in s.get("block_states", {}).get("palette", []))]
+            surface_y = max((s.get("Y") for s in solid), default=4)
             for s in c.get("sections", []):
-                if s.get("Y") == 4:
+                if s.get("Y") == surface_y:
                     bp = s.get("biomes", {})
                     pal = bp.get("palette", [])
                     if len(pal) == 1:
@@ -137,6 +148,8 @@ def main():
                         biome = pal[idx[42]] if len(idx) > 42 else pal[0]
             biome = (biome or "?").replace("still_life:", "")
             chunks_per_biome[biome] += 1
+            if where is not None and len(where[biome]) < 6:
+                where[biome].append((c.get("xPos", 0) * 16 + 8, c.get("zPos", 0) * 16 + 8))
             for s in c.get("sections", []):
                 bs = s.get("block_states", {})
                 pal = bs.get("palette", [])
@@ -144,17 +157,19 @@ def main():
                 if not want:
                     continue
                 if len(pal) == 1:
-                    counts[biome][pal[0]["Name"]] += 4096
+                    counts[biome][label(pal[0])] += 4096
                     continue
                 bits = max(4, (len(pal) - 1).bit_length())
                 for v in unpack(bs.get("data", []), bits, 4096):
                     if v in want:
-                        counts[biome][pal[v]["Name"]] += 1
+                        counts[biome][label(pal[v])] += 1
     print(f"{n} full chunks, {len(chunks_per_biome)} biomes")
     for b, k in chunks_per_biome.most_common():
         if k >= min_chunks:
-            top = ", ".join(f"{name.split(':',1)[1]}={cnt}" for name, cnt in counts[b].most_common(14))
+            top = ", ".join(f"{name.split(':',1)[1]}={cnt}" for name, cnt in counts[b].most_common(top_n))
             print(f"{b:42s} {k:5d} chunks | {top}")
+            if where is not None:
+                print(f"{'':42s}   at {where[b]}")
 
 
 if __name__ == "__main__":

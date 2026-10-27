@@ -38,7 +38,7 @@ class ScopedItem:
 @dataclass
 class ScopedPlan:
     items: list
-    configured: dict = field(default_factory=OrderedDict)   # rel -> json  (data/still_life_spirit/worldgen/configured_feature/<rel>.json)
+    configured: dict = field(default_factory=OrderedDict)   # rel -> json  (data/still_life_naturalized/worldgen/configured_feature/<rel>.json)
     placed: dict = field(default_factory=OrderedDict)       # rel -> json
     groups: dict = field(default_factory=OrderedDict)       # group name -> json (overrides under data/still_life/.../groups/)
 

@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:coastal_temperate_rainforest",
+    "still_life:old_growth_coastal_temperate_rainforest",
+    "still_life:sparse_temperate_rainforest",
+    "still_life:temperate_rainforest",
+    "still_life:temperate_rainforest_highlands",
+    "still_life:temperate_rainforest_wetlands"
+  ],
+  "features": [
+    "still_life:pf_foliage/ground/fern_normal"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

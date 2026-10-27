@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:coastal_temperate_rainforest",
+    "still_life:old_growth_coastal_temperate_rainforest",
+    "still_life:sparse_temperate_rainforest",
+    "still_life:temperate_rainforest",
+    "still_life:temperate_rainforest_highlands",
+    "still_life:temperate_rainforest_wetlands"
+  ],
+  "features": [
+    "still_life_naturalized:swaps/lush_fern/fern_normal"
+  ],
+  "step": "vegetal_decoration"
+}

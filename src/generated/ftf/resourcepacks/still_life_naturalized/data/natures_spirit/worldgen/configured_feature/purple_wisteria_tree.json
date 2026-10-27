@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life_naturalized:trees/pink_trumpet_tree/purple_wisteria_leaves",
+        "placement": []
+      }
+    ]
+  }
+}

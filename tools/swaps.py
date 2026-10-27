@@ -1,0 +1,295 @@
+"""Swap stage: a share of Still Life's own ground plants become Nature's Spirit plants, in place, and saplings grow Still Life shapes.
+
+Still Life places its ground plants with small random_patch features (one block, or a weighted pair, per patch). Every swap here starts
+from that patch and changes only which block it places, so position, density, patch size and ground rules stay Still Life's:
+
+  * mode "patch": a whole patch becomes the Nature's Spirit plant with the given share, the rest stay Still Life's (clumps of one species,
+    the way flowers grow). Done with a random_selector over an inline copy of the patch.
+  * mode "tuft": inside every patch, a share of the plants becomes the Nature's Spirit plant (grass and ferns mixed tuft by tuft).
+    Done by re-weighting the patch's block provider.
+
+Where the patch file is used only in the right biomes (Still Life's rose bushes are Mediterranean-only), the file itself is overridden.
+Where it is shared with other climates (grass_normal is in 163 biomes), "biomes" names a class: the patch and Still Life's placed
+features for it are copied into this mod's namespace and swapped in per biome with neoforge:remove_features + add_features, exactly like
+the fallen logs.
+
+Every swap reads the current version of the Still Life file (the pack's override if an earlier stage wrote one, e.g. geology), so stages
+stack instead of overwriting each other.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import re
+from collections import OrderedDict, defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from common import PACK_NAMESPACE, BlockReport, Jar
+
+SL_CF = "data/still_life/worldgen/configured_feature/"
+SL_PF = "data/still_life/worldgen/placed_feature/"
+SL_BIOME_DIR = "data/still_life/worldgen/biome/"
+STEP_NAMES = ["raw_generation", "lakes", "local_modifications", "underground_structures", "surface_structures",
+              "strongholds", "underground_ores", "underground_decoration", "fluid_springs", "vegetal_decoration", "top_layer_modification"]
+WEIGHT_SCALE = 100
+
+
+@dataclass
+class SwapResult:
+    id: str
+    feature: str
+    mode: str
+    from_block: str
+    to: list
+    biomes: list                                      # [] = every biome that uses the patch
+    providers: int = 0                                # block providers changed
+    placed: list = field(default_factory=list)       # Still Life placed features copied (scoped swaps)
+    biome_count: int = 0
+    why: str = ""
+
+
+@dataclass
+class SwapPlan:
+    results: list = field(default_factory=list)
+    files: "OrderedDict[str, dict]" = field(default_factory=OrderedDict)    # path under the pack's data/ -> json
+    saplings: "OrderedDict[str, list]" = field(default_factory=OrderedDict)
+
+
+# ---------------------------------------------------------------- reading the current state
+
+class Current:
+    """Still Life data as the pack will see it: the pack's override if one exists (written by an earlier stage or swap), else the jar."""
+
+    def __init__(self, sl: Jar, pack: Path, written: dict):
+        self.sl, self.pack, self.written = sl, pack, written
+
+    def read(self, rel: str):
+        if rel in self.written:
+            return copy.deepcopy(self.written[rel])
+        p = self.pack / "data" / rel
+        if p.is_file():
+            return json.loads(p.read_text(encoding="utf-8"))
+        name = "data/" + rel
+        if not self.sl.has(name):
+            raise SystemExit(f"swaps: {name} is not in the Still Life jar")
+        return self.sl.read_json(name)
+
+
+def _biome_features(sl: Jar) -> "dict[str, dict[str, int]]":
+    """placed feature id -> {biome name: step index}"""
+    out: dict = defaultdict(dict)
+    for n in sl.names(prefix=SL_BIOME_DIR, suffix=".json"):
+        b = n[len(SL_BIOME_DIR):-5]
+        for step, feats in enumerate(sl.read_json(n).get("features", [])):
+            for f in feats if isinstance(feats, list) else [feats]:
+                if isinstance(f, str):
+                    out[f][b] = step
+    return out
+
+
+def _placed_users(sl: Jar, cf_id: str) -> list:
+    out = []
+    for n in sl.names(prefix=SL_PF, suffix=".json"):
+        j = sl.read_json(n)
+        if j.get("feature") == cf_id:
+            out.append(n[len("data/"):])
+    return out
+
+
+def expand_class(cfg: dict, name: str, sl_biomes: list) -> list:
+    cls = cfg["classes"].get(name)
+    if cls is None:
+        raise SystemExit(f"swaps.json: unknown biome class {name!r}")
+    hit = set()
+    for pat in cls["patterns"]:
+        rx = re.compile(pat)
+        m = [b for b in sl_biomes if rx.search(b)]
+        if not m:
+            raise SystemExit(f"swaps.json: class {name!r} pattern {pat!r} matches no Still Life biome")
+        hit.update(m)
+    return sorted(hit)
+
+
+# ---------------------------------------------------------------- transforms
+
+def _ns_state(orig: dict, block: str, report: BlockReport | None) -> dict:
+    """The Nature's Spirit state standing in for `orig`: same block properties where the new block has them (half=lower stays lower)."""
+    st = OrderedDict(Name=block)
+    if report is not None and not report.has(block):
+        raise SystemExit(f"swaps: {block} is not a registered block")
+    props = report.properties(block) if report is not None else {}
+    keep = OrderedDict((k, v) for k, v in orig.get("Properties", {}).items() if k in props and v in props[k])
+    if keep:
+        st["Properties"] = keep
+    return st
+
+
+def _providers(node, from_block: str, out: list):
+    if isinstance(node, dict):
+        if node.get("type") == "minecraft:simple_block":
+            tp = node["config"]["to_place"]
+            t = tp.get("type")
+            if t == "minecraft:simple_state_provider" and tp["state"]["Name"] == from_block:
+                out.append(node["config"])
+            elif t == "minecraft:weighted_state_provider" and any(e["data"]["Name"] == from_block for e in tp["entries"]):
+                out.append(node["config"])
+        for v in node.values():
+            _providers(v, from_block, out)
+    elif isinstance(node, list):
+        for v in node:
+            _providers(v, from_block, out)
+    return out
+
+
+def _tuft(src: dict, from_block: str, to: list, report) -> tuple[dict, int]:
+    out = copy.deepcopy(src)
+    total = sum(t["share"] for t in to)
+    if not 0 < total < 1:
+        raise SystemExit(f"swaps: tuft shares must add up to more than 0 and less than 1, got {total}")
+    confs = _providers(out, from_block, [])
+    for conf in confs:
+        tp = conf["to_place"]
+        if tp["type"] == "minecraft:simple_state_provider":
+            entries = [OrderedDict(data=tp["state"], weight=1)]
+        else:
+            entries = tp["entries"]
+        new = []
+        for e in entries:
+            w = e["weight"] * WEIGHT_SCALE
+            if e["data"]["Name"] != from_block or e["weight"] == 0:
+                new.append(OrderedDict(data=e["data"], weight=w))
+                continue
+            new.append(OrderedDict(data=e["data"], weight=round(w * (1 - total))))
+            for t in to:
+                new.append(OrderedDict(data=_ns_state(e["data"], t["block"], report), weight=round(w * t["share"])))
+        conf["to_place"] = OrderedDict(type="minecraft:weighted_state_provider", entries=new)
+    return out, len(confs)
+
+
+def _replaced(src: dict, from_block: str, block: str, report) -> tuple[dict, int]:
+    out = copy.deepcopy(src)
+    confs = _providers(out, from_block, [])
+    for conf in confs:
+        tp = conf["to_place"]
+        if tp["type"] == "minecraft:simple_state_provider":
+            tp["state"] = _ns_state(tp["state"], block, report)
+        else:
+            for e in tp["entries"]:
+                if e["data"]["Name"] == from_block:
+                    e["data"] = _ns_state(e["data"], block, report)
+    return out, len(confs)
+
+
+def _patch(src: dict, from_block: str, to: list, report) -> tuple[dict, int]:
+    """random_selector: each Nature's Spirit plant gets its share of the patches, Still Life's patch is the default."""
+    total = sum(t["share"] for t in to)
+    if not 0 < total < 1:
+        raise SystemExit(f"swaps: patch shares must add up to more than 0 and less than 1, got {total}")
+    feats, left, n = [], 1.0, 0
+    for t in to:
+        copy_json, n = _replaced(src, from_block, t["block"], report)
+        feats.append(OrderedDict(chance=round(t["share"] / left, 4), feature=OrderedDict(feature=copy_json, placement=[])))
+        left -= t["share"]
+    if n == 0:
+        return src, 0
+    return OrderedDict(type="minecraft:random_selector", config=OrderedDict(
+        features=feats, default=OrderedDict(feature=copy.deepcopy(src), placement=[]))), n
+
+
+# ---------------------------------------------------------------- plan
+
+def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, written: dict) -> SwapPlan:
+    plan = SwapPlan()
+    cur = Current(sl, pack, written)
+    sl_biomes = [n[len(SL_BIOME_DIR):-5] for n in sl.names(prefix=SL_BIOME_DIR, suffix=".json")]
+    in_biomes = _biome_features(sl)
+    ns = PACK_NAMESPACE
+    scoped_by_feature: dict = defaultdict(set)
+
+    for sw in cfg["swaps"]:
+        if sw.get("enabled", True) is False:
+            continue
+        feature, mode, frm, to = sw["feature"], sw["mode"], sw["from"], sw["to"]
+        rel = f"still_life/worldgen/configured_feature/{feature}.json"
+        src = cur.read(rel)
+        fn = _patch if mode == "patch" else _tuft if mode == "tuft" else None
+        if fn is None:
+            raise SystemExit(f"swaps.json {sw['id']}: mode must be 'patch' or 'tuft'")
+        new, count = fn(src, frm, to, report)
+        if count == 0:
+            raise SystemExit(f"swaps.json {sw['id']}: {frm} not found in a block provider of still_life:{feature}")
+        res = SwapResult(sw["id"], feature, mode, frm, to, [], count, why=sw.get("why", ""))
+        cf_id = f"still_life:{feature}"
+        users = _placed_users(sl, cf_id)
+        if not sw.get("biomes"):
+            written[rel] = new
+            plan.files[rel] = new
+            res.biome_count = len({b for u in users for b in in_biomes.get("still_life:" + u[len("still_life/worldgen/placed_feature/"):-5], {})})
+        else:
+            targets = set(expand_class(cfg, sw["biomes"], sl_biomes))
+            overlap = scoped_by_feature[feature] & targets
+            if overlap:
+                raise SystemExit(f"swaps.json {sw['id']}: biomes already swapped for {feature}: {sorted(overlap)[:5]}")
+            scoped_by_feature[feature] |= targets
+            res.biomes = sorted(targets)
+            new_cf = f"{ns}:swaps/{sw['id']}"
+            plan.files[f"{ns}/worldgen/configured_feature/swaps/{sw['id']}.json"] = new
+            used = set()
+            for u in users:
+                pf_name = u[len("still_life/worldgen/placed_feature/"):-5]
+                pf_id = f"still_life:{pf_name}"
+                here = {b: s for b, s in in_biomes.get(pf_id, {}).items() if b in targets}
+                if not here:
+                    continue
+                pf = cur.read(u)
+                pf["feature"] = new_cf
+                short = pf_name.rsplit("/", 1)[-1]
+                new_pf = f"{ns}:swaps/{sw['id']}/{short}"
+                plan.files[f"{ns}/worldgen/placed_feature/swaps/{sw['id']}/{short}.json"] = pf
+                res.placed.append(pf_id)
+                by_step = defaultdict(list)
+                for b, s in here.items():
+                    by_step[s].append(b)
+                for step, bs in sorted(by_step.items()):
+                    bl = [f"still_life:{b}" for b in sorted(bs)]
+                    tag = hashlib.sha1(",".join(bl).encode()).hexdigest()[:6]
+                    base = f"{ns}/neoforge/biome_modifier/swaps/{sw['id']}__{short}__{tag}"
+                    plan.files[base + "_remove.json"] = OrderedDict(type="neoforge:remove_features", biomes=bl, features=[pf_id],
+                                                                   steps=[STEP_NAMES[step]])
+                    plan.files[base + "_add.json"] = OrderedDict(type="neoforge:add_features", biomes=bl, features=[new_pf],
+                                                                step=STEP_NAMES[step])
+                used.update(here)
+            if not used:
+                raise SystemExit(f"swaps.json {sw['id']}: no biome of class {sw['biomes']!r} uses {cf_id}")
+            res.biome_count = len(used)
+        plan.results.append(res)
+
+    for key, variants in cfg.get("saplings", {}).items():
+        if key.startswith("_"):
+            continue
+        for v in variants:
+            vns, vpath = v.split(":", 1)
+            if not (v in _known_features(pack, written) or sl.has(f"data/{vns}/worldgen/configured_feature/{vpath}.json")):
+                raise SystemExit(f"swaps.json saplings {key}: {v} does not exist")
+        kns, kpath = key.split(":", 1)
+        j = OrderedDict(type="minecraft:simple_random_selector",
+                        config=OrderedDict(features=[OrderedDict(feature=v, placement=[]) for v in variants]))
+        plan.files[f"{kns}/worldgen/configured_feature/{kpath}.json"] = j
+        plan.saplings[key] = list(variants)
+    return plan
+
+
+def _known_features(pack: Path, written: dict) -> set:
+    out = set()
+    root = pack / "data"
+    for p in root.glob("*/worldgen/configured_feature/**/*.json"):
+        r = p.relative_to(root).as_posix()
+        nsp, rest = r.split("/", 1)
+        out.add(f"{nsp}:{rest[len('worldgen/configured_feature/'):-5]}")
+    for r in written:
+        nsp, rest = r.split("/", 1)
+        if rest.startswith("worldgen/configured_feature/"):
+            out.add(f"{nsp}:{rest[len('worldgen/configured_feature/'):-5]}")
+    return out

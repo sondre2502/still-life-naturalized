@@ -4,7 +4,7 @@
     python tools/dev/sample_biomes.py [EXTENT=3200] [STEP=160]
 
 For a grid of points: force-load the point's chunk, test it against the pack's own biome-set tags
-(`execute if biome X Y Z #still_life_spirit:sets/<name>`; the chunk must be loaded), release it. Writes
+(`execute if biome X Y Z #still_life_naturalized:sets/<name>`; the chunk must be loaded), release it. Writes
 tools/cache/biome_samples.json: set -> list of [x, z]. Generates ~ (2*EXTENT/STEP)^2 chunks as a side effect.
 """
 import json
@@ -30,7 +30,10 @@ def wait_loaded(r, x, z):
 def main():
     extent = int(sys.argv[1]) if len(sys.argv) > 1 else 3200
     step = int(sys.argv[2]) if len(sys.argv) > 2 else 160
-    sets = sorted(p.stem for p in (ROOT / "src/main/resources/resourcepacks/still_life_spirit/data/still_life_spirit/tags/worldgen/biome/sets").glob("*.json"))
+    sys.path.insert(0, str(ROOT / "tools"))
+    from common import edition_cfg, edition_paths
+    pack = edition_paths(edition_cfg(sys.argv[3] if len(sys.argv) > 3 else None)[0])["pack"]   # optional 3rd arg: edition
+    sets = sorted(p.stem for p in (pack / "data/still_life_naturalized/tags/worldgen/biome/sets").glob("*.json"))
     r = Rcon(timeout=900)
     pts = [(x, z) for x in range(-extent, extent + 1, step) for z in range(-extent, extent + 1, step)]
     found = {s: [] for s in sets}
@@ -43,7 +46,7 @@ def main():
             wait_loaded(r, x, z)
         for x, z in chunk:
             for s in sets:
-                if "passed" in r.cmd(f"execute if biome {x} 70 {z} #still_life_spirit:sets/{s}").lower():
+                if "passed" in r.cmd(f"execute if biome {x} 70 {z} #still_life_naturalized:sets/{s}").lower():
                     found[s].append([x, z])
         r.cmd("forceload remove all")
         print(f"{min(i + BATCH, len(pts))}/{len(pts)} points, {time.time() - t0:.0f}s", flush=True)

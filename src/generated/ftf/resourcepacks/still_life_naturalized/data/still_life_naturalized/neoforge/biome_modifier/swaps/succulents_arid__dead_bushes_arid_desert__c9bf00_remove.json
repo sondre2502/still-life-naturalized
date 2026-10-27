@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:arid_desert",
+    "still_life:painted_arid_desert"
+  ],
+  "features": [
+    "still_life:pf_foliage/ground/dead_bushes_arid_desert"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

@@ -250,7 +250,7 @@ class Variant:
     leaf_block: str | None   # None for single-variant files
     weight: int
     result: Result
-    rel_path: str | None     # path (under still_life_spirit configured_feature/) for multi-variant files
+    rel_path: str | None     # path (under still_life_naturalized configured_feature/) for multi-variant files
 
 
 @dataclass

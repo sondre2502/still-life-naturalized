@@ -5,9 +5,9 @@ license = "All Rights Reserved"
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
-displayName = "Still Life: Spirit"
+displayName = "Still Life: Naturalized"
 authors = "personal"
-description = '''Personal integration: Still Life's tree shapes re-skinned with Nature's Spirit wood, leaves and tree features, matching fallen logs, extra species on Still Life shapes (wisteria colours, aspen shrubs, palo verde, saxaul), wetland and river plants, and Still Life's terracotta rock replaced by Nature's Spirit kaolin, chert, travertine and rare chalk beach cliffs. Not for redistribution.'''
+description = '''Personal integration: Nature's Spirit wood, leaves and plants naturalized into Still Life (<% if (edition == 'ftf') { %>FreeTerraForged<% } else { %>Lithosphere<% } %> edition). Still Life's tree shapes re-skinned with Nature's Spirit wood, leaves and tree features, matching fallen logs, extra species on Still Life shapes (wisteria colours, aspen shrubs, palo verde, saxaul), wetland and river plants, and Still Life's terracotta rock replaced by Nature's Spirit kaolin, chert, travertine and rare chalk beach cliffs. Formerly "Still Life: Spirit". Not for redistribution.'''
 
 [[dependencies."${mod_id}"]]
 modId = "neoforge"
@@ -23,10 +23,11 @@ versionRange = "[1.21,1.21.1]"
 ordering = "NONE"
 side = "BOTH"
 
+# 2.3.0+ only adds its biomes when TerraBlender or Lithostitched is installed, so the stock jar works as a block library
 [[dependencies."${mod_id}"]]
 modId = "natures_spirit"
 type = "required"
-versionRange = "[2.2.5,)"
+versionRange = "[2.3.2,)"
 ordering = "AFTER"
 side = "BOTH"
 
@@ -37,9 +38,50 @@ versionRange = "[0.3,)"
 ordering = "AFTER"
 side = "BOTH"
 
+<% if (edition == 'ftf') { %># FreeTerraForged edition: carries a copy of the FTF edition of Still Life's noise settings (in mod_data, under FTF's preset)
+[[dependencies."${mod_id}"]]
+modId = "freeterraforged"
+type = "required"
+versionRange = "[1.0.0014,)"
+ordering = "AFTER"
+side = "BOTH"
+<% } else { %># Lithosphere edition: carries a copy of the Lithosphere edition of Still Life's noise settings, which uses Lithosphere's density functions
 [[dependencies."${mod_id}"]]
 modId = "mr_lithosphere"
 type = "required"
 versionRange = "[1.8,)"
 ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "freeterraforged"
+type = "incompatible"
+reason = "This is the Lithosphere edition of Still Life: Naturalized. With FreeTerraForged, use the -ftf jar instead."
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+<% } %>
+[[dependencies."${mod_id}"]]
+modId = "terrablender"
+type = "discouraged"
+reason = "Nature's Spirit adds its own biomes when TerraBlender is installed; they do not belong in a Still Life world."
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "lithostitched"
+type = "discouraged"
+reason = "Nature's Spirit adds its own biomes when Lithostitched is installed; they do not belong in a Still Life world."
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+# the old name of this mod; both at once would apply every override twice
+[[dependencies."${mod_id}"]]
+modId = "still_life_spirit"
+type = "incompatible"
+reason = "Still Life: Spirit was renamed to Still Life: Naturalized. Remove the old still_life_spirit jar."
+versionRange = "*"
+ordering = "NONE"
 side = "BOTH"

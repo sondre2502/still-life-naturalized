@@ -77,12 +77,39 @@
       "^glacial_", "^larch_woodlands$", "^lush_tundra$", "^montane_meadows$", "^muskeg$", "^snowy_", "^spruce_fir_forest$", "^taiga_",
       "^tundra_", "^wooded_boreal_", "^wooded_tundra$"]}
   ],
+  "band_remap": {
+    "_note": "0.7.0: Still Life's six band heights (y 75-145) were made for Lithosphere terrain; FreeTerraForged's is taller, so the bands are moved to the FTF height of the same part of the landscape. from/to = the y_litho/y_ftf control points of config/stilllife_ftf_bridge.properties (LargeRidgesHighDetail calibration); keep them in step if you recalibrate the bridge. enabled false = Still Life's heights.",
+    "enabled": true,
+    "from": [63, 76, 80, 90, 112, 142, 172, 201, 223, 256, 292, 349],
+    "to": [63, 76, 118, 160, 228, 313, 385, 431, 462, 510, 557, 649]
+  },
+  "sandy_soil": {
+    "_note": "0.7.0: the coarse dirt Still Life paints on the desert floor becomes Nature's Spirit sandy soil in these biomes (same noise patches). Every Still Life block list that names coarse dirt also gets sandy soil, so cacti, dead bushes and grass keep growing there. Patterns match tools/swaps.json class 'desert'.",
+    "enabled": true,
+    "block": "natures_spirit:sandy_soil",
+    "replaces": ["minecraft:coarse_dirt"],
+    "patterns": ["^(wooded_)?semiarid_desert$", "^blooming_desert$", "^(painted_)?xeric_shrubland$", "^painted_basin$", "^yucca_scrubland$",
+                 "^tropical_scrubland$", "^cacti_savanna$", "^desert_wetlands$", "^arid_highlands$", "^dry_warm_shrubland$", "^(painted_)?arid_desert$"]
+  },
+  "ground_list_extras": {
+    "_note": "block -> blocks added next to it in every Still Life 'grows on / replaces' block list (applied last, over the whole pack)",
+    "minecraft:coarse_dirt": ["natures_spirit:sandy_soil"]
+  },
   "chalk": {
     "block": "natures_spirit:white_chalk",
     "noise": "still_life:river_sediments",
     "min": 0.0,
     "intrusion_max": 0.3,
     "steep_only": false,
+    "flint": {
+      "_note": "0.7.0: one-block chert (flint) lines in the chalk every 'every' blocks between y 'from' and 'to', broken up where the 2D noise is below 'min', like the nodule bands in real chalk cliffs",
+      "block": "natures_spirit:chert",
+      "from": 61,
+      "to": 260,
+      "every": 6,
+      "noise": "minecraft:surface",
+      "min": -0.15
+    },
     "min_surface_y": 72,
     "biomes": [
       "temperate_beach", "dry_temperate_beach", "humid_temperate_beach", "warm_temperate_beach", "mediterranean_beach"

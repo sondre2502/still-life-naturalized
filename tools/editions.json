@@ -1,0 +1,23 @@
+{
+  "_readme": [
+    "The two builds of the mod. Everything (trees, plants, rock, swaps, saplings) is generated from the edition's own Still Life jar",
+    "(libs/<edition>/still_life.jar) into src/generated/<edition>/, and `gradlew build -Pedition=<edition>` packs that into",
+    "build/libs/still_life_naturalized-<version>-<edition>.jar. Both use modid still_life_naturalized, so only one can be installed.",
+    "noise_settings: where the rewritten minecraft:overworld noise settings go.",
+    "  'mod_data' = the mod's own data (NeoForge mod_data). Needed with FreeTerraForged: its per-world preset pack sits above mod_data and",
+    "  inherits the surface rule from below; in the TOP pack our copy would shadow FTF's whole file (terrain, world height).",
+    "  'pack' = the TOP built-in pack, as in 0.5.1, so it wins over Still Life's own copy for sure (Lithosphere has no preset pack).",
+    "geology: overrides merged into tools/geology.json for this edition."
+  ],
+  "default": "ftf",
+  "ftf": {
+    "title": "FreeTerraForged edition",
+    "noise_settings": "mod_data",
+    "geology": {"band_remap": {"enabled": true}}
+  },
+  "lithosphere": {
+    "title": "Lithosphere edition",
+    "noise_settings": "pack",
+    "geology": {"band_remap": {"enabled": false}}
+  }
+}

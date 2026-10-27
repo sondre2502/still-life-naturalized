@@ -71,6 +71,60 @@ def _find(node, pred):
     return _walk(node, pred, [])
 
 
+# ---------------------------------------------------------------- ground lists
+
+def _extend_lists(node, extras: dict) -> int:
+    n = 0
+    if isinstance(node, dict):
+        b = node.get("blocks")
+        lst = [b] if isinstance(b, str) else b
+        if isinstance(lst, list) and all(isinstance(x, str) for x in lst):
+            add = [e for k, es in extras.items() if k in lst for e in es if e not in lst]
+            if add:
+                node["blocks"] = list(lst) + list(dict.fromkeys(add))
+                n += 1
+        for v in node.values():
+            n += _extend_lists(v, extras)
+    elif isinstance(node, list):
+        for v in node:
+            n += _extend_lists(v, extras)
+    return n
+
+
+def extend_ground_lists(sl: Jar, pack, extras: dict) -> dict:
+    """Wherever a block list (a feature's "can grow on" / "may replace" list) names a block that geology replaces, add the replacement next
+    to it, so plants keep growing on the new ground. Runs last: over every JSON file the pack already has (all stages, all namespaces) and
+    over the Still Life features and placed features the pack does not override yet. Returns {pack-relative path: lists changed}."""
+    import json
+    from pathlib import Path
+    from common import dump_json, write_text
+    pack = Path(pack)
+    changed = {}
+    done = set()
+    for p in sorted((pack / "data").rglob("*.json")):
+        rel = p.relative_to(pack).as_posix()
+        done.add(rel)
+        if "/worldgen/" not in rel:
+            continue
+        j = json.loads(p.read_text(encoding="utf-8"))
+        n = _extend_lists(j, extras)
+        if n:
+            write_text(p, dump_json(j))
+            changed[rel] = n
+    keys = tuple(extras)
+    for name in sl.names(prefix="data/still_life/worldgen/", suffix=".json"):
+        if name in done or not (name.startswith(SL_CF) or name.startswith("data/still_life/worldgen/placed_feature/")):
+            continue
+        if not any(k in sl.read_text(name) for k in keys):
+            continue
+        j = sl.read_json(name)
+        n = _extend_lists(j, extras)
+        if n:
+            write_text(pack / name, dump_json(j))
+            changed[name] = n
+    return changed
+
+
 # ---------------------------------------------------------------- plan
 
 @dataclass
@@ -82,7 +136,11 @@ class GeologyPlan:
     class_biomes: "OrderedDict[str, list]" = field(default_factory=OrderedDict)  # palette -> still_life biome ids
     excluded_biomes: list = field(default_factory=list)                          # biomes the strata rule never applies to (caves)
     palettes: dict = field(default_factory=dict)
-    bands: list = field(default_factory=list)                                    # (low, high) y of Still Life's six bands
+    bands: list = field(default_factory=list)                                    # (low, high) surface y of the six bands, as generated
+    bands_original: list = field(default_factory=list)                           # the same in Still Life's rule (Lithosphere heights)
+    flint: dict = field(default_factory=dict)
+    sandy_biomes: list = field(default_factory=list)
+    sandy_nodes: int = 0
     chalk_biomes: list = field(default_factory=list)
     chalk: dict = field(default_factory=dict)
     stats: dict = field(default_factory=dict)                                    # file -> {'lists': n, 'names': n, 'rules': n}
@@ -106,6 +164,50 @@ def expand_classes(cfg: dict, sl_biomes: list[str], excluded: set) -> "OrderedDi
                     out[cls["palette"]].append(b)
     out["default"] = [b for b in names if b not in taken]
     return OrderedDict((p, [f"still_life:{b}" for b in sorted(v)]) for p, v in out.items())
+
+
+def remap_y(y: float, cfg: dict) -> int:
+    """Still Life's band heights were made for Lithosphere terrain. FreeTerraForged's terrain is taller; the Still Life x FTF bridge maps FTF
+    surface heights to Lithosphere-equivalent heights (quantile-matched). This is the inverse: a Lithosphere height -> the FTF height of the
+    same part of the landscape, piecewise linear between the bridge's control points."""
+    src, dst = cfg["from"], cfg["to"]
+    if len(src) != len(dst) or any(b <= a for a, b in zip(src, src[1:])):
+        raise SystemExit("geology.json: band_remap from/to must be the same length and increasing")
+    if y <= src[0]:
+        return round(y + dst[0] - src[0])
+    for (a, b), (c, d) in zip(zip(src, src[1:]), zip(dst, dst[1:])):
+        if y <= b:
+            return round(c + (y - a) * (d - c) / (b - a))
+    return round(y + dst[-1] - src[-1])
+
+
+def _remap_band_conds(band_conds: list, cfg: dict) -> list:
+    out = []
+    for a, nb in band_conds:
+        a2, nb2 = copy.deepcopy(a), copy.deepcopy(nb)
+        a2["anchor"]["absolute"] = remap_y(a["anchor"]["absolute"], cfg)
+        nb2["invert"]["anchor"]["absolute"] = remap_y(nb["invert"]["anchor"]["absolute"], cfg)
+        out.append((a2, nb2))
+    return out
+
+
+def _sandy_soil(rule: dict, cfg: dict, sl_biomes: list[str]) -> tuple[list, int]:
+    """In desert biomes, the coarse dirt Still Life paints on the desert floor becomes the soil given in cfg (Nature's Spirit sandy soil).
+    Every coarse-dirt block of the rule becomes `biome(desert) ? sandy soil : coarse dirt`, so Still Life's noise patterns stay as they are."""
+    names = [b.split(":", 1)[1] for b in sl_biomes]
+    ids = []
+    for pat in cfg["patterns"]:
+        hit = [b for b in names if re.search(pat, b)]
+        if not hit:
+            raise SystemExit(f"geology.json: sandy_soil pattern {pat!r} matches no Still Life biome")
+        ids += [f"still_life:{b}" for b in hit if f"still_life:{b}" not in ids]
+    ids.sort()
+    hits = _find(rule, lambda n: n.get("type") == "minecraft:block" and n["result_state"]["Name"] in cfg["replaces"])
+    for h in hits:
+        old = copy.deepcopy(h)
+        h.clear()
+        h.update(_seq([_cond(_biome(ids), _block(cfg["block"])), old]))
+    return ids, len(hits)
 
 
 def _bands_node(zone_bands: dict, band_conds: list) -> dict:
@@ -167,6 +269,9 @@ def transform_noise_settings(ns_json: dict, cfg: dict, sl_biomes: list[str], pla
         except (KeyError, AssertionError):
             raise SystemExit("Still Life surface rule changed: unexpected band structure in the sedimentary region")
         band_conds.append((a, nb))
+    plan.bands_original = [(a["anchor"]["absolute"], nb["invert"]["anchor"]["absolute"]) for a, nb in band_conds]
+    if cfg.get("band_remap", {}).get("enabled", False):
+        band_conds = _remap_band_conds(band_conds, cfg["band_remap"])
     plan.bands = [(a["anchor"]["absolute"], nb["invert"]["anchor"]["absolute"]) for a, nb in band_conds]
 
     # 2. biome classes -> palettes
@@ -204,6 +309,17 @@ def transform_noise_settings(ns_json: dict, cfg: dict, sl_biomes: list[str], pla
     if len(geo) != 1 or geo[0]["then_run"].get("type") != "minecraft:sequence":
         raise SystemExit("Still Life surface rule changed: geology sequence (stone_depth 20) not found")
     inner = _block(ch["block"])
+    fl = ch.get("flint")
+    if fl:
+        # thin flint (chert) lines in the chalk face, like the nodule bands of real chalk cliffs: one block high every `every` blocks,
+        # broken up by a 2D noise so a line runs for a stretch and stops
+        lines = []
+        for y in range(int(fl["from"]), int(fl["to"]), int(fl["every"])):
+            at = OrderedDict(type="minecraft:y_above", add_stone_depth=False, anchor=OrderedDict(absolute=y), surface_depth_multiplier=0)
+            above = OrderedDict(type="minecraft:y_above", add_stone_depth=False, anchor=OrderedDict(absolute=y + 1), surface_depth_multiplier=0)
+            lines.append(_cond(at, _cond(OrderedDict(type="minecraft:not", invert=above), _block(fl["block"]))))
+        inner = _seq([_cond(_noise(fl["noise"], float(fl["min"]), 10.0), _seq(lines)), inner])
+        plan.flint = fl
     inner = _cond(_noise(ch["noise"], float(ch["min"]), 10.0), inner)
     if ch.get("steep_only", False):
         # note: vanilla's `steep` (a 4-block height step within 2 blocks, in one direction only) almost never happens in Still Life's smooth terrain,
@@ -217,6 +333,12 @@ def transform_noise_settings(ns_json: dict, cfg: dict, sl_biomes: list[str], pla
     geo[0]["then_run"]["sequence"].insert(0, _cond(_biome(chalk_ids), inner))
     plan.chalk_biomes = chalk_ids
     plan.chalk = ch
+
+    # 5. sandy soil on the desert floor
+    if cfg.get("sandy_soil", {}).get("enabled", False):
+        plan.sandy_biomes, plan.sandy_nodes = _sandy_soil(rule, cfg["sandy_soil"], sl_biomes)
+        if plan.sandy_nodes == 0:
+            raise SystemExit("Still Life surface rule changed: no coarse dirt left to turn into sandy soil")
 
     left = _find(j, lambda n: is_terracotta(n.get("Name")))
     if left:
@@ -294,6 +416,10 @@ def plan_geology(sl: Jar, cfg: dict, report: BlockReport | None) -> GeologyPlan:
     plan.extras = sorted(blocks)
     if report is not None:
         missing = [b for b in plan.extras if not report.has(b)]
+        others = [cfg[k]["block"] for k in ("sandy_soil",) if cfg.get(k, {}).get("enabled", False)] + \
+                 ([cfg["chalk"]["flint"]["block"]] if cfg["chalk"].get("flint") else []) + \
+                 [e for k, v in cfg.get("ground_list_extras", {}).items() if not k.startswith("_") for e in v]
+        missing += [b for b in others if not report.has(b)]
         if missing:
             raise SystemExit("geology.json uses blocks that are not registered: " + ", ".join(missing))
     plan.palettes = cfg["palettes"]

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life_naturalized:trees/aspen_bush/birch_bush_small/aspen_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/aspen_bush/birch_bush_small/aspen_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/aspen_bush/birch_bush_small/aspen_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/aspen_bush/birch_bush_small/yellow_aspen_leaves",
+        "placement": []
+      }
+    ]
+  }
+}

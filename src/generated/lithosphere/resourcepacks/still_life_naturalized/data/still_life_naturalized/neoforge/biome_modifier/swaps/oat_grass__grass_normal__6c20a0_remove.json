@@ -1,0 +1,23 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:aspen_prairie",
+    "still_life:boreal_fields",
+    "still_life:cold_steppe",
+    "still_life:dry_cold_steppe",
+    "still_life:lush_prairie",
+    "still_life:mixed_forest_steppe",
+    "still_life:mixed_wood_plains",
+    "still_life:prairie",
+    "still_life:prairie_highlands",
+    "still_life:prairie_lowlands",
+    "still_life:shrub_steppe",
+    "still_life:wooded_prairie"
+  ],
+  "features": [
+    "still_life:pf_foliage/ground/grass_normal"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

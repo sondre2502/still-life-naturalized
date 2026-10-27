@@ -5,7 +5,7 @@
 
 Prints every suspicious line (grouped, with counts). "Detected setBlock in a far chunk" lines are grouped by the placed
 feature that caused them, so it is obvious whether the culprit is Still Life / VanillaBackport (pre-existing) or one of ours
-(still_life_spirit: / natures_spirit: features). Exits 1 if anything suspicious other than far-chunk lines remains, or if a
+(still_life_naturalized: / natures_spirit: features). Exits 1 if anything suspicious other than far-chunk lines remains, or if a
 far-chunk line is caused by a feature this project adds.
 """
 import re
@@ -24,7 +24,7 @@ FAR = re.compile(r"Detected setBlock in a far chunk.*currently generating: Resou
 rx = re.compile("|".join(PATTERNS), re.I)
 ig = re.compile("|".join(IGNORE), re.I)
 ts = re.compile(r"^\[[0-9a-zäöå.: ]+\] ", re.I)
-OURS = ("still_life_spirit:", "natures_spirit:")
+OURS = ("still_life_naturalized:", "natures_spirit:")
 
 
 def main():

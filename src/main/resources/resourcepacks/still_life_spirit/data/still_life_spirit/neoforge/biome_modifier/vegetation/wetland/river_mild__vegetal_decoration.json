@@ -1,9 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#still_life_spirit:sets/river_mild",
-  "features": [
-    "still_life_spirit:river/patch_azolla",
-    "still_life_spirit:river/patch_waterlily_noise"
-  ],
-  "step": "vegetal_decoration"
-}

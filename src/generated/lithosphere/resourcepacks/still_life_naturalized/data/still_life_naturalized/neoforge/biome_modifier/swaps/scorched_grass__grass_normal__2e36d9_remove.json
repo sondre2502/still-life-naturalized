@@ -1,0 +1,28 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:arid_highlands",
+    "still_life:cacti_savanna",
+    "still_life:dry_tropical_highlands",
+    "still_life:dry_warm_shrubland",
+    "still_life:grassland_savanna",
+    "still_life:painted_xeric_shrubland",
+    "still_life:savanna_highlands",
+    "still_life:semiarid_desert",
+    "still_life:semiarid_prairie",
+    "still_life:tropical_scrubland",
+    "still_life:tropical_thorn_clearings",
+    "still_life:tropical_thorn_forest",
+    "still_life:warm_shrubland",
+    "still_life:wooded_savanna",
+    "still_life:wooded_semiarid_desert",
+    "still_life:xeric_shrubland",
+    "still_life:yucca_scrubland"
+  ],
+  "features": [
+    "still_life:pf_foliage/ground/grass_normal"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

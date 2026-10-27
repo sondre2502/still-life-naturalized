@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life_naturalized:trees/aspen/aspen_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/aspen_large/aspen_leaves",
+        "placement": []
+      }
+    ]
+  }
+}

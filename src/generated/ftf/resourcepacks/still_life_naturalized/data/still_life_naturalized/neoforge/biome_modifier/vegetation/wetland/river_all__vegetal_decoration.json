@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#still_life_naturalized:sets/river_all",
+  "features": [
+    "still_life_naturalized:river/cattails_placed",
+    "still_life_naturalized:river/patch_sedge_grass",
+    "still_life_naturalized:river/patch_sedge_grass_water",
+    "still_life_naturalized:river/patch_tall_sedge_grass"
+  ],
+  "step": "vegetal_decoration"
+}

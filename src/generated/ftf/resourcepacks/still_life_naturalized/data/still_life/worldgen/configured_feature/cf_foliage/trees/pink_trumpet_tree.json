@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life_naturalized:trees/pink_trumpet_tree/pink_wisteria_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/pink_trumpet_tree/pink_wisteria_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/pink_trumpet_tree/white_wisteria_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/pink_trumpet_tree/purple_wisteria_leaves",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:trees/pink_trumpet_tree/blue_wisteria_leaves",
+        "placement": []
+      }
+    ]
+  }
+}

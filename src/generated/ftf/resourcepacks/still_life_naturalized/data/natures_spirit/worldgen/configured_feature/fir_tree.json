@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life:cf_foliage/trees/fir",
+        "placement": []
+      },
+      {
+        "feature": "still_life:cf_foliage/trees/douglas_fir",
+        "placement": []
+      }
+    ]
+  }
+}

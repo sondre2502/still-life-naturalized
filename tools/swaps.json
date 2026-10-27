@@ -1,0 +1,110 @@
+{
+  "_readme": [
+    "Swap stage (0.7.0): a share of Still Life's own ground plants become Nature's Spirit plants, in Still Life's own patches (same places, density",
+    "and patch shape), and Nature's Spirit saplings grow Still Life's tree shapes. Edit this file and re-run `python tools/generate.py all`.",
+    "",
+    "swaps: feature = Still Life patch (under still_life:worldgen/configured_feature/), from = the vanilla block in it, to = Nature's Spirit blocks",
+    "  with their share. mode 'patch' = that share of whole patches becomes the new plant (clumps of one species, for flowers and berries);",
+    "  mode 'tuft' = that share of the plants inside every patch (for grass and ferns). Shares of one swap add up to less than 1, the rest stays",
+    "  Still Life's. biomes = a class below: only those biomes get the swap (needed when the patch is shared with other climates); without it",
+    "  the patch file itself is changed, which is only done for patches Still Life already uses in the right biomes only.",
+    "classes: regular expressions on Still Life biome names. Each pattern must match at least one biome.",
+    "saplings: Nature's Spirit sapling tree feature -> the Still Life-shaped trees it grows (one is picked at random). Coconut, joshua, maple and",
+    "  saxaul are not listed, so they keep Nature's Spirit's own trees."
+  ],
+  "enabled": true,
+  "classes": {
+    "tundra_alpine": {
+      "description": "Open tundra, alpine and arctic land (not beaches, rivers or forest)",
+      "patterns": ["^alpine_(heathlands|plains|tundra)$", "^arctic_(desert|desert_basin|wetlands)$", "^barren_arctic_desert$", "^barren_tundra$",
+                   "^(snowy_)?boreal_alpine_tundra$", "^(frozen|snowy|lush|wooded)_tundra$"]
+    },
+    "prairie_steppe": {
+      "description": "Temperate prairie, steppe and plains",
+      "patterns": ["^(lush_|wooded_)?prairie$", "^prairie_(highlands|lowlands)$", "^aspen_prairie$", "^mixed_wood_plains$", "^mixed_forest_steppe$",
+                   "^(dry_)?cold_steppe$", "^shrub_steppe$", "^boreal_fields$"]
+    },
+    "savanna_dry": {
+      "description": "Savanna, dry shrubland and scrub, semi-arid land",
+      "patterns": ["^grassland_savanna$", "^wooded_savanna$", "^savanna_highlands$", "^cacti_savanna$", "^semiarid_(prairie|desert)$",
+                   "^wooded_semiarid_desert$", "^tropical_(scrubland|thorn_clearings|thorn_forest)$", "^(dry_)?warm_shrubland$",
+                   "^(painted_)?xeric_shrubland$", "^yucca_scrubland$", "^dry_tropical_highlands$", "^arid_highlands$"]
+    },
+    "temperate_rainforest": {
+      "description": "Coastal and inland temperate rainforest",
+      "patterns": ["^(old_growth_)?coastal_temperate_rainforest$", "^(sparse_)?temperate_rainforest$", "^temperate_rainforest_(highlands|wetlands)$"]
+    },
+    "desert": {
+      "description": "Deserts and desert scrub (the biomes whose coarse dirt becomes sandy soil, see geology.json)",
+      "patterns": ["^(wooded_)?semiarid_desert$", "^blooming_desert$", "^(painted_)?xeric_shrubland$", "^painted_basin$", "^yucca_scrubland$",
+                   "^tropical_scrubland$", "^cacti_savanna$", "^desert_wetlands$", "^arid_highlands$", "^dry_warm_shrubland$",
+                   "^(painted_)?arid_desert$"]
+    }
+  },
+  "swaps": [
+    {"id": "lavender", "feature": "cf_foliage/ground/rose_bushes", "mode": "patch", "from": "minecraft:rose_bush",
+     "to": [{"block": "natures_spirit:lavender", "share": 0.5}],
+     "why": "Mediterranean biomes only (Still Life's rose bushes grow nowhere else): half the clumps become lavender, the Mediterranean shrub"},
+    {"id": "heather", "feature": "cf_foliage/ground/azure_bluet_alpine", "mode": "patch", "from": "minecraft:azure_bluet",
+     "to": [{"block": "natures_spirit:purple_heather", "share": 0.3}, {"block": "natures_spirit:red_heather", "share": 0.1},
+            {"block": "natures_spirit:white_heather", "share": 0.1}],
+     "why": "the 11 taiga/tundra/alpine biomes with bluets: half the clumps become heather, mostly purple"},
+    {"id": "foxglove", "feature": "cf_foliage/ground/peony", "mode": "patch", "from": "minecraft:peony",
+     "to": [{"block": "natures_spirit:foxglove", "share": 0.4}],
+     "why": "the 12 temperate forests and rainforests with peonies: 2 in 5 clumps become foxglove"},
+    {"id": "bluebell", "feature": "cf_foliage/ground/lily_of_the_valley", "mode": "patch", "from": "minecraft:lily_of_the_valley",
+     "to": [{"block": "natures_spirit:bluebell", "share": 0.4}],
+     "why": "the 4 temperate woodlands with lily of the valley: 2 in 5 clumps become bluebells"},
+    {"id": "bearberries", "feature": "cf_foliage/ground/berry_bushes", "mode": "patch", "from": "minecraft:sweet_berry_bush",
+     "to": [{"block": "natures_spirit:red_bearberries", "share": 0.3}, {"block": "natures_spirit:purple_bearberries", "share": 0.1},
+            {"block": "natures_spirit:green_bearberries", "share": 0.1}],
+     "why": "the 20 boreal/tundra/bog biomes with sweet berries: half the bushes become bearberry mats, the real taiga berry"},
+    {"id": "frigid_grass", "feature": "cf_foliage/ground/grass_normal", "mode": "tuft", "from": "minecraft:short_grass", "biomes": "tundra_alpine",
+     "to": [{"block": "natures_spirit:frigid_grass", "share": 0.25}], "why": "1 in 4 grass tufts on tundra and alpine ground"},
+    {"id": "oat_grass", "feature": "cf_foliage/ground/grass_normal", "mode": "tuft", "from": "minecraft:short_grass", "biomes": "prairie_steppe",
+     "to": [{"block": "natures_spirit:oat_grass", "share": 0.25}], "why": "1 in 4 grass tufts on prairie and steppe"},
+    {"id": "scorched_grass", "feature": "cf_foliage/ground/grass_normal", "mode": "tuft", "from": "minecraft:short_grass", "biomes": "savanna_dry",
+     "to": [{"block": "natures_spirit:scorched_grass", "share": 0.25}], "why": "1 in 4 grass tufts in savanna and dry scrub"},
+    {"id": "tall_oat_grass", "feature": "cf_foliage/ground/grass_normal_tall", "mode": "tuft", "from": "minecraft:tall_grass", "biomes": "prairie_steppe",
+     "to": [{"block": "natures_spirit:tall_oat_grass", "share": 0.25}], "why": "1 in 4 tall grass plants on prairie and steppe"},
+    {"id": "tall_scorched_grass", "feature": "cf_foliage/ground/grass_normal_tall", "mode": "tuft", "from": "minecraft:tall_grass", "biomes": "savanna_dry",
+     "to": [{"block": "natures_spirit:tall_scorched_grass", "share": 0.25}], "why": "1 in 4 tall grass plants in savanna and dry scrub"},
+    {"id": "lush_fern", "feature": "cf_foliage/ground/fern_normal", "mode": "tuft", "from": "minecraft:fern", "biomes": "temperate_rainforest",
+     "to": [{"block": "natures_spirit:lush_fern", "share": 0.33}], "why": "1 in 3 ferns in temperate rainforests (tinted like the vanilla fern)"},
+    {"id": "large_lush_fern", "feature": "cf_foliage/ground/fern_normal_tall", "mode": "tuft", "from": "minecraft:large_fern", "biomes": "temperate_rainforest",
+     "to": [{"block": "natures_spirit:large_lush_fern", "share": 0.33}], "why": "1 in 3 large ferns in temperate rainforests"},
+    {"id": "succulents", "feature": "cf_foliage/ground/dead_bushes_normal", "mode": "tuft", "from": "minecraft:dead_bush", "biomes": "desert",
+     "to": [{"block": "natures_spirit:aureate_succulent", "share": 0.05}, {"block": "natures_spirit:drowsy_succulent", "share": 0.05},
+            {"block": "natures_spirit:foamy_succulent", "share": 0.05}, {"block": "natures_spirit:imperial_succulent", "share": 0.05},
+            {"block": "natures_spirit:ornate_succulent", "share": 0.05}, {"block": "natures_spirit:regal_succulent", "share": 0.05},
+            {"block": "natures_spirit:sage_succulent", "share": 0.05}],
+     "why": "about 1 in 3 dead bushes in deserts and desert scrub become a succulent (seven kinds)"},
+    {"id": "succulents_arid", "feature": "cf_foliage/ground/dead_bushes_on_grass", "mode": "tuft", "from": "minecraft:dead_bush", "biomes": "desert",
+     "to": [{"block": "natures_spirit:aureate_succulent", "share": 0.05}, {"block": "natures_spirit:drowsy_succulent", "share": 0.05},
+            {"block": "natures_spirit:foamy_succulent", "share": 0.05}, {"block": "natures_spirit:imperial_succulent", "share": 0.05},
+            {"block": "natures_spirit:ornate_succulent", "share": 0.05}, {"block": "natures_spirit:regal_succulent", "share": 0.05},
+            {"block": "natures_spirit:sage_succulent", "share": 0.05}],
+     "why": "the same in the arid deserts' dead-bush patches"}
+  ],
+  "saplings": {
+    "_note": "one entry per sapling tree feature Nature's Spirit uses (NSConfiguredFeatures); values are configured features in this pack or Still Life",
+    "natures_spirit:aspen_tree": ["still_life_naturalized:trees/aspen/aspen_leaves", "still_life_naturalized:trees/aspen_large/aspen_leaves"],
+    "natures_spirit:yellow_aspen_tree": ["still_life_naturalized:trees/aspen/yellow_aspen_leaves", "still_life_naturalized:trees/aspen_large/yellow_aspen_leaves"],
+    "natures_spirit:fir_tree": ["still_life:cf_foliage/trees/fir", "still_life:cf_foliage/trees/douglas_fir"],
+    "natures_spirit:redwood_tree": ["still_life:cf_foliage/trees/coast_redwood_small"],
+    "natures_spirit:large_redwood_tree": ["still_life:cf_foliage/trees/coast_redwood"],
+    "natures_spirit:cypress_tree": ["still_life:cf_foliage/trees/cypress"],
+    "natures_spirit:larch_tree": ["still_life:cf_foliage/trees/larch"],
+    "natures_spirit:mahogany_tree": ["still_life:cf_foliage/trees/mahogany"],
+    "natures_spirit:olive_tree": ["still_life:cf_foliage/trees/olive"],
+    "natures_spirit:willow_tree": ["still_life:cf_foliage/trees/willow"],
+    "natures_spirit:cedar_tree": ["still_life:cf_foliage/trees/cedar"],
+    "natures_spirit:white_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/white_wisteria_leaves"],
+    "natures_spirit:blue_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/blue_wisteria_leaves"],
+    "natures_spirit:pink_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/pink_wisteria_leaves"],
+    "natures_spirit:purple_wisteria_tree": ["still_life_naturalized:trees/pink_trumpet_tree/purple_wisteria_leaves"],
+    "natures_spirit:sugi_tree": ["still_life:cf_foliage/trees/juniper"],
+    "natures_spirit:ghaf_tree": ["still_life:cf_foliage/trees/mopane"],
+    "natures_spirit:palo_verde_tree": ["still_life_naturalized:scoped/palo_verde/acacia"]
+  }
+}

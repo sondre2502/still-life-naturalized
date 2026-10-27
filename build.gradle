@@ -12,6 +12,19 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// Two builds from one project (tools/editions.json): -Pedition=ftf (default) or -Pedition=lithosphere. The edition picks the generated
+// files (src/generated/<edition>, written by `python tools/generate.py all --edition <edition>`), the test-instance jars for runServer
+// (libs/common + libs/<edition>), the dependencies in neoforge.mods.toml and the jar name (still_life_naturalized-<version>-<edition>.jar).
+def edition = (project.findProperty('edition') ?: 'ftf').toString()
+if (!(edition in ['ftf', 'lithosphere'])) {
+    throw new GradleException("edition must be ftf or lithosphere, got '${edition}'")
+}
+if (!file("src/generated/${edition}/resourcepacks").isDirectory()) {
+    throw new GradleException("src/generated/${edition} is missing: run `python tools/generate.py all --edition ${edition}` first")
+}
+sourceSets.main.resources.srcDir "src/generated/${edition}"
+tasks.named('jar', Jar) { archiveClassifier = edition }
+
 neoForge {
     version = neo_version
 
@@ -42,17 +55,19 @@ neoForge {
     }
 }
 
-// Test-instance mods live in libs/ (git-ignored, never redistributed). We do not compile against them;
+// Test-instance mods live in libs/common and libs/<edition> (git-ignored, never redistributed). We do not compile against them;
 // they only need to be present at runtime so the dev server/client loads the full mod set.
 dependencies {
-    runtimeOnly fileTree(dir: 'libs', include: '*.jar')
+    runtimeOnly fileTree(dir: 'libs/common', include: '*.jar')
+    runtimeOnly fileTree(dir: "libs/${edition}", include: '*.jar')
 }
 
 tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = [
             mod_id      : mod_id,
             mod_version : mod_version,
-            neo_version : neo_version
+            neo_version : neo_version,
+            edition     : edition
     ]
     inputs.properties replaceProperties
     filesMatching(['META-INF/neoforge.mods.toml']) {

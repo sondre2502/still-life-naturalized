@@ -40,7 +40,7 @@ class Decision:
 @dataclass
 class FallenPlan:
     decisions: list
-    configured: dict = field(default_factory=OrderedDict)   # rel path -> json   (data/still_life_spirit/worldgen/configured_feature/<rel>.json)
+    configured: dict = field(default_factory=OrderedDict)   # rel path -> json   (data/still_life_naturalized/worldgen/configured_feature/<rel>.json)
     placed: dict = field(default_factory=OrderedDict)       # rel path -> json   (.../placed_feature/<rel>.json)
     modifiers: dict = field(default_factory=OrderedDict)    # rel path -> json   (.../neoforge/biome_modifier/<rel>.json)
     unhandled: list = field(default_factory=list)           # fallen logs reached only through groups (not direct biome entries)

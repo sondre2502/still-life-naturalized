@@ -1,0 +1,37 @@
+{
+  "feature": "still_life_naturalized:river/patch_azolla",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": 1,
+            "weight": 5
+          },
+          {
+            "data": 0,
+            "weight": 95
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:noise_based_count",
+      "noise_factor": 7,
+      "noise_offset": -0.15,
+      "noise_to_count_ratio": 8
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

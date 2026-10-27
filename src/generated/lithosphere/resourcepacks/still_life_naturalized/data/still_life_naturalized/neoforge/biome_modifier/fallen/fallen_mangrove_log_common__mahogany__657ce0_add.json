@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:old_growth_tropical_rainforest",
+    "still_life:tropical_rainforest"
+  ],
+  "features": [
+    "still_life_naturalized:fallen/fallen_mangrove_log_common/mahogany"
+  ],
+  "step": "vegetal_decoration"
+}
