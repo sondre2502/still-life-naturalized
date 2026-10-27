@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:humid_subtropical_woodlands",
+    "still_life:mixed_wood_forest"
+  ],
+  "features": [
+    "still_life:pf_foliage/trees/fallen/fallen_dark_oak_log"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "tries": 48,
+    "xz_spread": 7,
+    "y_spread": 2,
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 2133939190,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.04,
+            "threshold": 0.15,
+            "high_chance": 0.85,
+            "default_state": {
+              "Name": "natures_spirit:sedge_grass",
+              "Properties": {
+                "waterlogged": "true"
+              }
+            },
+            "low_states": [
+              {
+                "Name": "natures_spirit:sedge_grass",
+                "Properties": {
+                  "waterlogged": "true"
+                }
+              },
+              {
+                "Name": "natures_spirit:sedge_grass",
+                "Properties": {
+                  "waterlogged": "true"
+                }
+              },
+              {
+                "Name": "natures_spirit:sedge_grass",
+                "Properties": {
+                  "waterlogged": "true"
+                }
+              },
+              {
+                "Name": "natures_spirit:sedge_grass",
+                "Properties": {
+                  "waterlogged": "true"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_sedge_grass",
+                "Properties": {
+                  "half": "lower",
+                  "waterlogged": "true"
+                }
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:cattail",
+                "Properties": {
+                  "half": "lower",
+                  "waterlogged": "true"
+                }
+              },
+              {
+                "Name": "natures_spirit:cattail",
+                "Properties": {
+                  "half": "lower",
+                  "waterlogged": "true"
+                }
+              },
+              {
+                "Name": "natures_spirit:cattail",
+                "Properties": {
+                  "half": "lower",
+                  "waterlogged": "true"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_sedge_grass",
+                "Properties": {
+                  "half": "lower",
+                  "waterlogged": "true"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_sedge_grass",
+                "Properties": {
+                  "half": "lower",
+                  "waterlogged": "true"
+                }
+              },
+              {
+                "Name": "natures_spirit:sedge_grass",
+                "Properties": {
+                  "waterlogged": "true"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_fluids",
+                "fluids": "minecraft:water"
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:any_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      1,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      1,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -1,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -1,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      1,
+                      -1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      0,
+                      -1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      1,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      1,
+                      1,
+                      -1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      1,
+                      0,
+                      -1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -1,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -1,
+                      1,
+                      -1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -1,
+                      0,
+                      -1
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      2,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      2,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -2,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -2,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      1,
+                      -2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      0,
+                      -2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      2,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      2,
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      2,
+                      1,
+                      -2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      2,
+                      0,
+                      -2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -2,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -2,
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -2,
+                      1,
+                      -2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -2,
+                      0,
+                      -2
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      3,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      3,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -3,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -3,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      1,
+                      3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      0,
+                      3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      1,
+                      -3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      0,
+                      0,
+                      -3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      3,
+                      1,
+                      3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      3,
+                      0,
+                      3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      3,
+                      1,
+                      -3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      3,
+                      0,
+                      -3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -3,
+                      1,
+                      3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -3,
+                      0,
+                      3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -3,
+                      1,
+                      -3
+                    ]
+                  },
+                  {
+                    "type": "minecraft:solid",
+                    "offset": [
+                      -3,
+                      0,
+                      -3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,112 +1,182 @@
 {
-  "type": "minecraft:random_selector",
+  "type": "minecraft:random_patch",
   "config": {
-    "features": [
-      {
-        "chance": 0.4,
-        "feature": {
-          "feature": {
-            "type": "minecraft:random_patch",
-            "config": {
-              "feature": {
-                "feature": {
-                  "type": "minecraft:simple_block",
-                  "config": {
-                    "to_place": {
-                      "type": "minecraft:simple_state_provider",
-                      "state": {
-                        "Name": "natures_spirit:bluebell"
-                      }
-                    }
-                  }
-                },
-                "placement": [
-                  {
-                    "type": "minecraft:block_predicate_filter",
-                    "predicate": {
-                      "type": "minecraft:all_of",
-                      "predicates": [
-                        {
-                          "type": "minecraft:matching_blocks",
-                          "blocks": "minecraft:air"
-                        },
-                        {
-                          "type": "minecraft:matching_blocks",
-                          "blocks": [
-                            "minecraft:grass_block",
-                            "minecraft:coarse_dirt",
-                            "natures_spirit:sandy_soil"
-                          ],
-                          "offset": [
-                            0,
-                            -1,
-                            0
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              "tries": 70,
-              "xz_spread": 8,
-              "y_spread": 3
-            }
-          },
-          "placement": []
-        }
-      }
-    ],
-    "default": {
+    "feature": {
       "feature": {
-        "type": "minecraft:random_patch",
+        "type": "minecraft:simple_block",
         "config": {
-          "feature": {
-            "feature": {
-              "type": "minecraft:simple_block",
-              "config": {
-                "to_place": {
-                  "type": "minecraft:simple_state_provider",
-                  "state": {
-                    "Name": "minecraft:lily_of_the_valley"
-                  }
-                }
-              }
+          "to_place": {
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 1374766635,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
             },
-            "placement": [
+            "scale": 0.025,
+            "threshold": 0.0598,
+            "high_chance": 0.95,
+            "default_state": {
+              "Name": "minecraft:lily_of_the_valley"
+            },
+            "low_states": [
               {
-                "type": "minecraft:block_predicate_filter",
-                "predicate": {
-                  "type": "minecraft:all_of",
-                  "predicates": [
-                    {
-                      "type": "minecraft:matching_blocks",
-                      "blocks": "minecraft:air"
-                    },
-                    {
-                      "type": "minecraft:matching_blocks",
-                      "blocks": [
-                        "minecraft:grass_block",
-                        "minecraft:coarse_dirt",
-                        "natures_spirit:sandy_soil"
-                      ],
-                      "offset": [
-                        0,
-                        -1,
-                        0
-                      ]
-                    }
-                  ]
-                }
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              },
+              {
+                "Name": "minecraft:lily_of_the_valley"
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
+              },
+              {
+                "Name": "natures_spirit:bluebell"
               }
             ]
-          },
-          "tries": 70,
-          "xz_spread": 8,
-          "y_spread": 3
+          }
         }
       },
-      "placement": []
-    }
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air"
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:grass_block",
+                  "minecraft:coarse_dirt",
+                  "natures_spirit:sandy_soil"
+                ],
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tries": 70,
+    "xz_spread": 8,
+    "y_spread": 3
   }
 }

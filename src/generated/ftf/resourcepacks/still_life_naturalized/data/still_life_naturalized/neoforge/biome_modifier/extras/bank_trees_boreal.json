@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:boreal_river"
+  ],
+  "features": [
+    "still_life_naturalized:extras/bank_trees_boreal"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -1,120 +1,306 @@
 {
-  "type": "minecraft:random_selector",
+  "type": "minecraft:random_patch",
   "config": {
-    "features": [
-      {
-        "chance": 0.5,
-        "feature": {
-          "feature": {
-            "type": "minecraft:random_patch",
-            "config": {
-              "feature": {
-                "feature": {
-                  "type": "minecraft:simple_block",
-                  "config": {
-                    "to_place": {
-                      "type": "minecraft:simple_state_provider",
-                      "state": {
-                        "Name": "natures_spirit:lavender",
-                        "Properties": {
-                          "half": "lower"
-                        }
-                      }
-                    }
-                  }
-                },
-                "placement": [
-                  {
-                    "type": "minecraft:block_predicate_filter",
-                    "predicate": {
-                      "type": "minecraft:all_of",
-                      "predicates": [
-                        {
-                          "type": "minecraft:matching_blocks",
-                          "blocks": "minecraft:air"
-                        },
-                        {
-                          "type": "minecraft:matching_blocks",
-                          "blocks": [
-                            "minecraft:grass_block",
-                            "minecraft:coarse_dirt",
-                            "minecraft:moss_block",
-                            "natures_spirit:sandy_soil"
-                          ],
-                          "offset": [
-                            0,
-                            -1,
-                            0
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              "tries": 96,
-              "xz_spread": 7,
-              "y_spread": 3
-            }
-          },
-          "placement": []
-        }
-      }
-    ],
-    "default": {
+    "feature": {
       "feature": {
-        "type": "minecraft:random_patch",
+        "type": "minecraft:simple_block",
         "config": {
-          "feature": {
-            "feature": {
-              "type": "minecraft:simple_block",
-              "config": {
-                "to_place": {
-                  "type": "minecraft:simple_state_provider",
-                  "state": {
-                    "Name": "minecraft:rose_bush",
-                    "Properties": {
-                      "half": "lower"
-                    }
-                  }
-                }
+          "to_place": {
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 510836734,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.025,
+            "threshold": -0.0198,
+            "high_chance": 0.95,
+            "default_state": {
+              "Name": "minecraft:rose_bush",
+              "Properties": {
+                "half": "lower"
               }
             },
-            "placement": [
+            "low_states": [
               {
-                "type": "minecraft:block_predicate_filter",
-                "predicate": {
-                  "type": "minecraft:all_of",
-                  "predicates": [
-                    {
-                      "type": "minecraft:matching_blocks",
-                      "blocks": "minecraft:air"
-                    },
-                    {
-                      "type": "minecraft:matching_blocks",
-                      "blocks": [
-                        "minecraft:grass_block",
-                        "minecraft:coarse_dirt",
-                        "minecraft:moss_block",
-                        "natures_spirit:sandy_soil"
-                      ],
-                      "offset": [
-                        0,
-                        -1,
-                        0
-                      ]
-                    }
-                  ]
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:rose_bush",
+                "Properties": {
+                  "half": "lower"
+                }
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:lavender",
+                "Properties": {
+                  "half": "lower"
                 }
               }
             ]
-          },
-          "tries": 96,
-          "xz_spread": 7,
-          "y_spread": 3
+          }
         }
       },
-      "placement": []
-    }
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air"
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:grass_block",
+                  "minecraft:coarse_dirt",
+                  "minecraft:moss_block",
+                  "natures_spirit:sandy_soil"
+                ],
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tries": 96,
+    "xz_spread": 7,
+    "y_spread": 3
   }
 }

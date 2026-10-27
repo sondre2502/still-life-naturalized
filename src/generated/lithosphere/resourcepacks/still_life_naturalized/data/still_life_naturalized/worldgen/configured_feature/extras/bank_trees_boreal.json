@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life_naturalized:scoped/balsam_poplar/birch_large",
+        "placement": []
+      }
+    ]
+  }
+}

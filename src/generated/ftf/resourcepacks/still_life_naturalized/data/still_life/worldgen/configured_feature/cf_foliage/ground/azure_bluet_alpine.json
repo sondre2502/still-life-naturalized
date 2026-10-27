@@ -1,264 +1,182 @@
 {
-  "type": "minecraft:random_selector",
+  "type": "minecraft:random_patch",
   "config": {
-    "features": [
-      {
-        "chance": 0.3,
-        "feature": {
-          "feature": {
-            "type": "minecraft:random_patch",
-            "config": {
-              "feature": {
-                "feature": {
-                  "type": "minecraft:simple_block",
-                  "config": {
-                    "to_place": {
-                      "type": "minecraft:weighted_state_provider",
-                      "entries": [
-                        {
-                          "data": {
-                            "Name": "minecraft:short_grass"
-                          },
-                          "weight": 0
-                        },
-                        {
-                          "data": {
-                            "Name": "natures_spirit:purple_heather"
-                          },
-                          "weight": 1
-                        }
-                      ]
-                    }
-                  }
-                },
-                "placement": [
-                  {
-                    "type": "minecraft:block_predicate_filter",
-                    "predicate": {
-                      "type": "minecraft:all_of",
-                      "predicates": [
-                        {
-                          "type": "minecraft:matching_blocks",
-                          "blocks": "minecraft:air"
-                        },
-                        {
-                          "type": "minecraft:matching_blocks",
-                          "blocks": [
-                            "minecraft:grass_block",
-                            "minecraft:podzol",
-                            "minecraft:moss_block"
-                          ],
-                          "offset": [
-                            0,
-                            -1,
-                            0
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              "tries": 32,
-              "xz_spread": 3,
-              "y_spread": 3
-            }
-          },
-          "placement": []
-        }
-      },
-      {
-        "chance": 0.1429,
-        "feature": {
-          "feature": {
-            "type": "minecraft:random_patch",
-            "config": {
-              "feature": {
-                "feature": {
-                  "type": "minecraft:simple_block",
-                  "config": {
-                    "to_place": {
-                      "type": "minecraft:weighted_state_provider",
-                      "entries": [
-                        {
-                          "data": {
-                            "Name": "minecraft:short_grass"
-                          },
-                          "weight": 0
-                        },
-                        {
-                          "data": {
-                            "Name": "natures_spirit:red_heather"
-                          },
-                          "weight": 1
-                        }
-                      ]
-                    }
-                  }
-                },
-                "placement": [
-                  {
-                    "type": "minecraft:block_predicate_filter",
-                    "predicate": {
-                      "type": "minecraft:all_of",
-                      "predicates": [
-                        {
-                          "type": "minecraft:matching_blocks",
-                          "blocks": "minecraft:air"
-                        },
-                        {
-                          "type": "minecraft:matching_blocks",
-                          "blocks": [
-                            "minecraft:grass_block",
-                            "minecraft:podzol",
-                            "minecraft:moss_block"
-                          ],
-                          "offset": [
-                            0,
-                            -1,
-                            0
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              "tries": 32,
-              "xz_spread": 3,
-              "y_spread": 3
-            }
-          },
-          "placement": []
-        }
-      },
-      {
-        "chance": 0.1667,
-        "feature": {
-          "feature": {
-            "type": "minecraft:random_patch",
-            "config": {
-              "feature": {
-                "feature": {
-                  "type": "minecraft:simple_block",
-                  "config": {
-                    "to_place": {
-                      "type": "minecraft:weighted_state_provider",
-                      "entries": [
-                        {
-                          "data": {
-                            "Name": "minecraft:short_grass"
-                          },
-                          "weight": 0
-                        },
-                        {
-                          "data": {
-                            "Name": "natures_spirit:white_heather"
-                          },
-                          "weight": 1
-                        }
-                      ]
-                    }
-                  }
-                },
-                "placement": [
-                  {
-                    "type": "minecraft:block_predicate_filter",
-                    "predicate": {
-                      "type": "minecraft:all_of",
-                      "predicates": [
-                        {
-                          "type": "minecraft:matching_blocks",
-                          "blocks": "minecraft:air"
-                        },
-                        {
-                          "type": "minecraft:matching_blocks",
-                          "blocks": [
-                            "minecraft:grass_block",
-                            "minecraft:podzol",
-                            "minecraft:moss_block"
-                          ],
-                          "offset": [
-                            0,
-                            -1,
-                            0
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              "tries": 32,
-              "xz_spread": 3,
-              "y_spread": 3
-            }
-          },
-          "placement": []
-        }
-      }
-    ],
-    "default": {
+    "feature": {
       "feature": {
-        "type": "minecraft:random_patch",
+        "type": "minecraft:simple_block",
         "config": {
-          "feature": {
-            "feature": {
-              "type": "minecraft:simple_block",
-              "config": {
-                "to_place": {
-                  "type": "minecraft:weighted_state_provider",
-                  "entries": [
-                    {
-                      "data": {
-                        "Name": "minecraft:short_grass"
-                      },
-                      "weight": 0
-                    },
-                    {
-                      "data": {
-                        "Name": "minecraft:azure_bluet"
-                      },
-                      "weight": 1
-                    }
-                  ]
-                }
-              }
+          "to_place": {
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 3577107166,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
             },
-            "placement": [
+            "scale": 0.025,
+            "threshold": 0.1263,
+            "high_chance": 0.95,
+            "default_state": {
+              "Name": "minecraft:azure_bluet"
+            },
+            "low_states": [
               {
-                "type": "minecraft:block_predicate_filter",
-                "predicate": {
-                  "type": "minecraft:all_of",
-                  "predicates": [
-                    {
-                      "type": "minecraft:matching_blocks",
-                      "blocks": "minecraft:air"
-                    },
-                    {
-                      "type": "minecraft:matching_blocks",
-                      "blocks": [
-                        "minecraft:grass_block",
-                        "minecraft:podzol",
-                        "minecraft:moss_block"
-                      ],
-                      "offset": [
-                        0,
-                        -1,
-                        0
-                      ]
-                    }
-                  ]
-                }
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              },
+              {
+                "Name": "minecraft:azure_bluet"
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:purple_heather"
+              },
+              {
+                "Name": "natures_spirit:red_heather"
+              },
+              {
+                "Name": "natures_spirit:red_heather"
+              },
+              {
+                "Name": "natures_spirit:red_heather"
+              },
+              {
+                "Name": "natures_spirit:red_heather"
+              },
+              {
+                "Name": "natures_spirit:white_heather"
+              },
+              {
+                "Name": "natures_spirit:white_heather"
+              },
+              {
+                "Name": "natures_spirit:white_heather"
+              },
+              {
+                "Name": "natures_spirit:white_heather"
               }
             ]
-          },
-          "tries": 32,
-          "xz_spread": 3,
-          "y_spread": 3
+          }
         }
       },
-      "placement": []
-    }
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air"
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:grass_block",
+                  "minecraft:podzol",
+                  "minecraft:moss_block"
+                ],
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tries": 32,
+    "xz_spread": 3,
+    "y_spread": 3
   }
 }

@@ -1,12 +1,16 @@
-"""Swap stage: a share of Still Life's own ground plants become Nature's Spirit plants, in place, and saplings grow Still Life shapes.
+"""Swap stage: Nature's Spirit plants take over part of Still Life's own ground plants, in place, and saplings grow Still Life shapes.
 
 Still Life places its ground plants with small random_patch features (one block, or a weighted pair, per patch). Every swap here starts
-from that patch and changes only which block it places, so position, density, patch size and ground rules stay Still Life's:
+from that patch and changes only which block it places, so position, density, patch size and ground rules stay Still Life's.
 
-  * mode "patch": a whole patch becomes the Nature's Spirit plant with the given share, the rest stay Still Life's (clumps of one species,
-    the way flowers grow). Done with a random_selector over an inline copy of the patch.
-  * mode "tuft": inside every patch, a share of the plants becomes the Nature's Spirit plant (grass and ferns mixed tuft by tuft).
-    Done by re-weighting the patch's block provider.
+Drifts (0.9.0): the new plant is not sprinkled evenly with a dice roll per plant (that reads as salt and pepper). A smooth noise across
+the landscape decides where it takes over: a minecraft:noise_threshold_provider in the patch, so it forms its own stretches (a dune of
+marram, a slope of lavender, a tundra flat of frigid grass) with soft edges, and Still Life's plant keeps the rest. Inside a drift a few of
+Still Life's plants stay (1 - high_chance), outside it a few strays of the new plant appear (stray), so the edges blend.
+
+  * mode "patch" (flowers, berries): whole clumps, large drifts, almost pure inside;
+  * mode "tuft" (grass, ferns, succulents): smaller drifts with more mixing.
+The share is the part of the area the drifts cover (the threshold comes from it); tools/swaps.json "drift" sets scale and mixing.
 
 Where the patch file is used only in the right biomes (Still Life's rose bushes are Mediterranean-only), the file itself is overridden.
 Where it is shared with other climates (grass_normal is in 163 biomes), "biomes" names a class: the patch and Still Life's placed
@@ -25,6 +29,7 @@ import re
 from collections import OrderedDict, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
+from statistics import NormalDist
 
 from common import PACK_NAMESPACE, BlockReport, Jar
 
@@ -33,7 +38,12 @@ SL_PF = "data/still_life/worldgen/placed_feature/"
 SL_BIOME_DIR = "data/still_life/worldgen/biome/"
 STEP_NAMES = ["raw_generation", "lakes", "local_modifications", "underground_structures", "surface_structures",
               "strongholds", "underground_ores", "underground_decoration", "fluid_springs", "vegetal_decoration", "top_layer_modification"]
-WEIGHT_SCALE = 100
+DRIFT_DEFAULTS = {
+    "patch": {"scale": 0.025, "high_chance": 0.95, "stray": 0.0},
+    "tuft": {"scale": 0.045, "high_chance": 0.8, "stray": 0.05},
+}
+NOISE_SD = 0.3          # spread of a one-octave Minecraft normal noise; the threshold for an area share comes from it (measured, see report)
+SLOTS = 20              # states lists are weights spelled out as repeats
 
 
 @dataclass
@@ -48,21 +58,18 @@ class SwapResult:
     placed: list = field(default_factory=list)       # Still Life placed features copied (scoped swaps)
     biome_count: int = 0
     why: str = ""
-    seasonal: bool = False                            # lives in the seasonal pack (only with Ecliptic Seasons)
+    drift: str = ""                                   # summary of the noise settings
 
 
 @dataclass
 class SwapPlan:
     results: list = field(default_factory=list)
     files: "OrderedDict[str, dict]" = field(default_factory=OrderedDict)    # path under the pack's data/ -> json
-    seasonal: set = field(default_factory=set)       # paths in `files` that go to the seasonal pack (Ecliptic Seasons only)
     saplings: "OrderedDict[str, list]" = field(default_factory=OrderedDict)
     decorated: list = field(default_factory=list)    # (decorator id, feature path, decorator type)
 
-    def put(self, rel: str, j: dict, seasonal: bool = False):
+    def put(self, rel: str, j: dict):
         self.files[rel] = j
-        if seasonal:
-            self.seasonal.add(rel)
 
 
 # ---------------------------------------------------------------- reading the current state
@@ -134,76 +141,77 @@ def _ns_state(orig: dict, block: str, report: BlockReport | None) -> dict:
     return st
 
 
-def _providers(node, from_block: str, out: list):
+def _providers(node, names: set, out: list):
+    """simple_block configs whose state provider places one of `names`."""
     if isinstance(node, dict):
         if node.get("type") == "minecraft:simple_block":
             tp = node["config"]["to_place"]
             t = tp.get("type")
-            if t == "minecraft:simple_state_provider" and tp["state"]["Name"] == from_block:
+            if t == "minecraft:simple_state_provider" and tp["state"]["Name"] in names:
                 out.append(node["config"])
-            elif t == "minecraft:weighted_state_provider" and any(e["data"]["Name"] == from_block for e in tp["entries"]):
+            elif t == "minecraft:weighted_state_provider" and any(e["data"]["Name"] in names for e in tp["entries"]):
                 out.append(node["config"])
         for v in node.values():
-            _providers(v, from_block, out)
+            _providers(v, names, out)
     elif isinstance(node, list):
         for v in node:
-            _providers(v, from_block, out)
+            _providers(v, names, out)
     return out
 
 
-def _tuft(src: dict, from_block: str, to: list, report) -> tuple[dict, int]:
+def _spell(entries: list) -> list:
+    """[(state, weight)] -> list of states with repeats in proportion (at least one each), about SLOTS long."""
+    total = sum(w for _, w in entries if w > 0)
+    out = []
+    for st, w in entries:
+        if w > 0:
+            out += [copy.deepcopy(st)] * max(1, round(w / total * SLOTS))
+    return out
+
+
+def threshold_for(area: float) -> float:
+    """Noise value above which `area` (0..1) of the ground lies."""
+    area = min(max(area, 0.02), 0.98)
+    return round(NormalDist(0, NOISE_SD).inv_cdf(1 - area), 4)
+
+
+def _drift(src: dict, pairs: list, report, params: dict, seed: int) -> tuple[dict, int]:
+    """pairs: [(from block, [{"block", "share"}])]. Every provider placing a `from` block becomes a noise_threshold_provider: above the
+    threshold (about `share` of the ground) the new plants, with Still Life's plant kept at 1 - high_chance; below it Still Life's own mix
+    plus `stray` of the new plants."""
     out = copy.deepcopy(src)
-    total = sum(t["share"] for t in to)
-    if not 0 < total < 1:
-        raise SystemExit(f"swaps: tuft shares must add up to more than 0 and less than 1, got {total}")
-    confs = _providers(out, from_block, [])
+    mapping = {f: to for f, to in pairs}
+    share = max(sum(t["share"] for t in to) for _, to in pairs)
+    if not 0 < share < 1:
+        raise SystemExit(f"swaps: shares must add up to more than 0 and less than 1, got {share}")
+    hc, stray = params["high_chance"], params["stray"]
+    confs = _providers(out, set(mapping), [])
     for conf in confs:
         tp = conf["to_place"]
-        if tp["type"] == "minecraft:simple_state_provider":
-            entries = [OrderedDict(data=tp["state"], weight=1)]
-        else:
-            entries = tp["entries"]
-        new = []
-        for e in entries:
-            w = e["weight"] * WEIGHT_SCALE
-            if e["data"]["Name"] != from_block or e["weight"] == 0:
-                new.append(OrderedDict(data=e["data"], weight=w))
+        orig = [(tp["state"], 1)] if tp["type"] == "minecraft:simple_state_provider" else [(e["data"], e["weight"]) for e in tp["entries"]]
+        high, low, default, best = [], [], None, -1
+        for st, w in orig:
+            if w <= 0:
                 continue
-            new.append(OrderedDict(data=e["data"], weight=round(w * (1 - total))))
+            low.append((st, w))
+            to = mapping.get(st["Name"])
+            if not to:
+                high.append((st, w))
+                continue
+            if w > best:
+                default, best = st, w
+            tot = sum(t["share"] for t in to)
             for t in to:
-                new.append(OrderedDict(data=_ns_state(e["data"], t["block"], report), weight=round(w * t["share"])))
-        conf["to_place"] = OrderedDict(type="minecraft:weighted_state_provider", entries=new)
+                ns_st = _ns_state(st, t["block"], report)
+                high.append((ns_st, w * t["share"] / tot))
+                if stray > 0:
+                    low.append((ns_st, w * stray * t["share"] / tot))
+        conf["to_place"] = OrderedDict(
+            type="minecraft:noise_threshold_provider", seed=seed,
+            noise=OrderedDict(firstOctave=0, amplitudes=[1.0]), scale=params["scale"],
+            threshold=threshold_for(share / hc), high_chance=hc, default_state=copy.deepcopy(default),
+            low_states=_spell(low), high_states=_spell(high))
     return out, len(confs)
-
-
-def _replaced(src: dict, from_block: str, block: str, report) -> tuple[dict, int]:
-    out = copy.deepcopy(src)
-    confs = _providers(out, from_block, [])
-    for conf in confs:
-        tp = conf["to_place"]
-        if tp["type"] == "minecraft:simple_state_provider":
-            tp["state"] = _ns_state(tp["state"], block, report)
-        else:
-            for e in tp["entries"]:
-                if e["data"]["Name"] == from_block:
-                    e["data"] = _ns_state(e["data"], block, report)
-    return out, len(confs)
-
-
-def _patch(src: dict, from_block: str, to: list, report) -> tuple[dict, int]:
-    """random_selector: each Nature's Spirit plant gets its share of the patches, Still Life's patch is the default."""
-    total = sum(t["share"] for t in to)
-    if not 0 < total < 1:
-        raise SystemExit(f"swaps: patch shares must add up to more than 0 and less than 1, got {total}")
-    feats, left, n = [], 1.0, 0
-    for t in to:
-        copy_json, n = _replaced(src, from_block, t["block"], report)
-        feats.append(OrderedDict(chance=round(t["share"] / left, 4), feature=OrderedDict(feature=copy_json, placement=[])))
-        left -= t["share"]
-    if n == 0:
-        return src, 0
-    return OrderedDict(type="minecraft:random_selector", config=OrderedDict(
-        features=feats, default=OrderedDict(feature=copy.deepcopy(src), placement=[]))), n
 
 
 # ---------------------------------------------------------------- plan
@@ -215,33 +223,31 @@ def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, writt
     in_biomes = _biome_features(sl)
     ns = PACK_NAMESPACE
     scoped_by_feature: dict = defaultdict(set)
+    defaults = {k: dict(DRIFT_DEFAULTS[k], **cfg.get("drift_defaults", {}).get(k, {})) for k in DRIFT_DEFAULTS}
 
     for sw in cfg["swaps"]:
         if sw.get("enabled", True) is False:
             continue
-        feature, mode, frm, to = sw["feature"], sw["mode"], sw["from"], sw["to"]
+        feature, mode = sw["feature"], sw["mode"]
+        if mode not in defaults:
+            raise SystemExit(f"swaps.json {sw['id']}: mode must be 'patch' or 'tuft'")
+        pairs = [(sw["from"], sw["to"])] + [(a["from"], a["to"]) for a in sw.get("also", [])]
+        params = dict(defaults[mode], **sw.get("drift", {}))
+        seed = int(hashlib.sha1(sw["id"].encode()).hexdigest()[:8], 16)
         rel = f"still_life/worldgen/configured_feature/{feature}.json"
         src = cur.read(rel)
-        fn = _patch if mode == "patch" else _tuft if mode == "tuft" else None
-        if fn is None:
-            raise SystemExit(f"swaps.json {sw['id']}: mode must be 'patch' or 'tuft'")
-        new, count = fn(src, frm, to, report)
+        new, count = _drift(src, pairs, report, params, seed)
         if count == 0:
-            raise SystemExit(f"swaps.json {sw['id']}: {frm} not found in a block provider of still_life:{feature}")
-        for extra in sw.get("also", []):               # more from -> to pairs in the same patch (short and tall dry grass)
-            new, n = fn(new, extra["from"], extra["to"], report)
-            if n == 0:
-                raise SystemExit(f"swaps.json {sw['id']}: {extra['from']} not found in a block provider of still_life:{feature}")
-            frm, to = f"{frm} + {extra['from']}", to + extra["to"]
-        seasonal = sw.get("pack", "main") == "seasonal"
-        if sw.get("pack", "main") not in ("main", "seasonal"):
-            raise SystemExit(f"swaps.json {sw['id']}: pack must be 'main' or 'seasonal'")
-        res = SwapResult(sw["id"], feature, mode, frm, to, [], count, why=sw.get("why", ""), seasonal=seasonal)
+            raise SystemExit(f"swaps.json {sw['id']}: {[f for f, _ in pairs]} not found in a block provider of still_life:{feature}")
+        frm = " + ".join(f for f, _ in pairs)
+        to = [t for _, ts in pairs for t in ts]
+        res = SwapResult(sw["id"], feature, mode, frm, to, [], count, why=sw.get("why", ""),
+                         drift=f"scale {params['scale']}, {round(params['high_chance'] * 100)}% inside, {round(params['stray'] * 100)}% strays")
         cf_id = f"still_life:{feature}"
         users = _placed_users(sl, cf_id)
         if not sw.get("biomes"):
             written[rel] = new
-            plan.put(rel, new, seasonal)
+            plan.put(rel, new)
             res.biome_count = len({b for u in users for b in in_biomes.get("still_life:" + u[len("still_life/worldgen/placed_feature/"):-5], {})})
         else:
             targets = set(expand_class(cfg, sw["biomes"], sl_biomes))
@@ -251,7 +257,7 @@ def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, writt
             scoped_by_feature[feature] |= targets
             res.biomes = sorted(targets)
             new_cf = f"{ns}:swaps/{sw['id']}"
-            plan.put(f"{ns}/worldgen/configured_feature/swaps/{sw['id']}.json", new, seasonal)
+            plan.put(f"{ns}/worldgen/configured_feature/swaps/{sw['id']}.json", new)
             used = set()
             for u in users:
                 pf_name = u[len("still_life/worldgen/placed_feature/"):-5]
@@ -263,7 +269,7 @@ def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, writt
                 pf["feature"] = new_cf
                 short = pf_name.rsplit("/", 1)[-1]
                 new_pf = f"{ns}:swaps/{sw['id']}/{short}"
-                plan.put(f"{ns}/worldgen/placed_feature/swaps/{sw['id']}/{short}.json", pf, seasonal)
+                plan.put(f"{ns}/worldgen/placed_feature/swaps/{sw['id']}/{short}.json", pf)
                 res.placed.append(pf_id)
                 by_step = defaultdict(list)
                 for b, s in here.items():
@@ -273,9 +279,9 @@ def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, writt
                     tag = hashlib.sha1(",".join(bl).encode()).hexdigest()[:6]
                     base = f"{ns}/neoforge/biome_modifier/swaps/{sw['id']}__{short}__{tag}"
                     plan.put(base + "_remove.json", OrderedDict(type="neoforge:remove_features", biomes=bl, features=[pf_id],
-                                                                steps=[STEP_NAMES[step]]), seasonal)
+                                                                steps=[STEP_NAMES[step]]))
                     plan.put(base + "_add.json", OrderedDict(type="neoforge:add_features", biomes=bl, features=[new_pf],
-                                                             step=STEP_NAMES[step]), seasonal)
+                                                             step=STEP_NAMES[step]))
                 used.update(here)
             if not used:
                 raise SystemExit(f"swaps.json {sw['id']}: no biome of class {sw['biomes']!r} uses {cf_id}")

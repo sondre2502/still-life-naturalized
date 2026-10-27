@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:boreal_river",
+    "still_life:tundra_river"
+  ],
+  "features": [
+    "still_life_naturalized:extras/reed_edge_cold"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -9,6 +9,7 @@ Rules (all configurable per species in mapping.json):
     (a marker or trunk block that the tree itself places, e.g. cedar's crowding check on its own oak_log). Ids the
     file never places (e.g. palm's oak_leaves/acacia_leaves match) refer to blocks in the world and stay vanilla.
   * several leaf blocks per species => one copy of the tree config per leaf block, picked per tree.
+  * no leaf blocks ("leaves": []) => the tree keeps Still Life's own leaves (new bark, same crown: maple bark with dark oak leaves).
 """
 from __future__ import annotations
 
@@ -64,7 +65,6 @@ class FileCfg:
     ns_decorators: bool = False
     exclude_decorators: list = field(default_factory=list)
     replace_with: str | None = None                      # replace the whole file with a reference to this NS placed feature
-    pack: str = "main"                                   # "seasonal": written to the pack that is only active with Ecliptic Seasons
     mix_ns: dict = field(default_factory=dict)           # {"tree": NS configured tree, "weight": n, "keep": m}: n in n+m trees use NS's shape
 
 
@@ -91,11 +91,8 @@ def load_cfgs(mapping: dict) -> dict[str, FileCfg]:
                 ns_decorators=ov.get("ns_decorators", s.get("ns_decorators", defaults.get("ns_decorators", False))),
                 exclude_decorators=list(defaults.get("exclude_decorators", [])),
                 replace_with=replace.get(f),
-                pack=s.get("pack", "main"),
                 mix_ns=s["mix_ns"] if f in s.get("mix_ns", {}).get("files", []) else {},
             )
-            if out[f].pack not in ("main", "seasonal"):
-                raise ValueError(f"{species}: pack must be 'main' or 'seasonal'")
     return out
 
 
@@ -177,6 +174,9 @@ def transform(src: dict, cfg: FileCfg, leaf_block: str, report: BlockReport | No
             res.subs.append(Sub(role, name, props_in, name, props_in, [], short_where(path), True, kept=True))
             return copy.deepcopy(node)
         new = target[role]
+        if new is None:                                   # "leaves": [] keeps Still Life's leaves
+            res.subs.append(Sub(role, name, props_in, name, props_in, [], short_where(path), decorator, kept=True))
+            return copy.deepcopy(node)
         validate_block(new)
         if report is not None and report.has(new):
             allowed = report.properties(new)
@@ -194,7 +194,7 @@ def transform(src: dict, cfg: FileCfg, leaf_block: str, report: BlockReport | No
         role = role_of(s)
         if role is None or s.startswith("#"):
             return s
-        if s in produced:
+        if s in produced and target[role] is not None:
             new = target[role]
             validate_block(new)
             res.id_swaps.append((s, new, short_where(path)))
@@ -282,7 +282,7 @@ def plan_file(file: str, src: dict, cfg: FileCfg, report: BlockReport | None, pr
             raise SystemExit(f"replace_with target {cfg.replace_with} is not a placed feature in the NS jar")
         override = {"type": "minecraft:simple_random_selector", "config": {"features": [cfg.replace_with]}}
         return FilePlan(file, cfg, src, [Variant(None, 1, Result(json=override), None)], override, False, replaced=cfg.replace_with)
-    first = transform(src, cfg, cfg.leaves[0][0], report, produced, ns)
+    first = transform(src, cfg, cfg.leaves[0][0] if cfg.leaves else None, report, produced, ns)
     has_leaves = any(s.role == "leaves" and not s.kept for s in first.subs)
     if len(cfg.leaves) > 1 and has_leaves:
         variants = []
@@ -309,7 +309,7 @@ def plan_file(file: str, src: dict, cfg: FileCfg, report: BlockReport | None, pr
             if report is not None and not report.has(n):
                 raise SystemExit(f"{file}: {tree} places {n}, which is not a registered block")
         if len(variants) == 1:
-            variants = [Variant(cfg.leaves[0][0], 1, first, f"trees/{file}/still_life")]
+            variants = [Variant(cfg.leaves[0][0] if cfg.leaves else "still_life:own_leaves", 1, first, f"trees/{file}/still_life")]
         keep = int(cfg.mix_ns.get("keep", 1))
         weight = int(cfg.mix_ns.get("weight", 1))
         sl_entries = []

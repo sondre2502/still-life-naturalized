@@ -4,8 +4,8 @@ Still Life's fallen logs copy the bark stand-in of the trees around them (it use
 
 Mechanism: one `neoforge:remove_features` (Still Life's fallen log) and one `neoforge:add_features` (ours) per feature and biome group.
 
-- Fallen-log placements in Still Life biomes: **93**; swapped to Nature's Spirit: **25**; left as Still Life's own: **68**.
-- Generated: 5 configured features, 6 placed features, 12 biome modifiers.
+- Fallen-log placements in Still Life biomes: **93**; swapped to Nature's Spirit: **27**; left as Still Life's own: **66**.
+- Generated: 6 configured features, 7 placed features, 14 biome modifiers.
 
 ## Swapped
 
@@ -19,10 +19,12 @@ Mechanism: one `neoforge:remove_features` (Still Life's fallen log) and one `neo
 | cold_taiga | `fallen_dark_oak_log` | `dark_oak_log` | larch | larch log |
 | cold_taiga_clearings | `fallen_dark_oak_log` | `dark_oak_log` | larch | larch log |
 | coniferous_woodlands | `fallen_stripped_dark_oak_log` | `stripped_dark_oak_log` | fir, fir_large | fir log |
+| humid_subtropical_woodlands | `fallen_dark_oak_log` | `dark_oak_log` | maple | maple log |
 | humid_temperate_beach | `fallen_pale_oak_log_common` | `pale_oak_log` | douglas_fir | fir log |
 | humid_temperate_beach | `fallen_stripped_dark_oak_log` | `stripped_dark_oak_log` | fir | fir log |
 | larch_woodlands | `fallen_dark_oak_log` | `dark_oak_log` | larch | larch log |
 | mediterranean_wooded_highlands | `fallen_stripped_dark_oak_log` | `stripped_dark_oak_log` | fir | fir log |
+| mixed_wood_forest | `fallen_dark_oak_log` | `dark_oak_log` | maple | maple log |
 | old_growth_coastal_temperate_rainforest | `fallen_pale_oak_log_common` | `pale_oak_log` | douglas_fir, douglas_fir_large | fir log |
 | old_growth_coastal_temperate_rainforest | `fallen_stripped_dark_oak_log` | `stripped_dark_oak_log` | fir_large | fir log |
 | old_growth_tropical_rainforest | `fallen_mangrove_log_common` | `mangrove_log` | mahogany, mahogany_large | mahogany log |
@@ -61,13 +63,11 @@ Mechanism: one `neoforge:remove_features` (Still Life's fallen log) and one `neo
 | frozen_muskeg | `fallen_stripped_spruce_log` | also used by unreplaced trees: pine |
 | frozen_taiga | `fallen_spruce_log` | also used by unreplaced trees: snowy/spruce, snowy/spruce_large, snowy/spruce_small |
 | frozen_taiga_clearings | `fallen_spruce_log` | also used by unreplaced trees: snowy/spruce, snowy/spruce_small |
-| humid_subtropical_woodlands | `fallen_dark_oak_log` | also used by unreplaced trees: maple |
 | humid_subtropical_woodlands | `fallen_oak_log` | also used by unreplaced trees: live_oak, oak |
 | larch_woodlands | `fallen_spruce_log` | also used by unreplaced trees: spruce |
 | mediterranean_forest | `fallen_oak_log` | also used by unreplaced trees: oak, oak_old |
 | mediterranean_swamp | `fallen_oak_log` | also used by unreplaced trees: oak, oak_old |
 | mire | `fallen_birch_log` | also used by unreplaced trees: birch, birch_dead, birch_large |
-| mixed_wood_forest | `fallen_dark_oak_log` | also used by unreplaced trees: maple |
 | mixed_wood_forest | `fallen_oak_log` | also used by unreplaced trees: oak, oak_old |
 | monsoon_forest | `fallen_acacia_log` | also used by unreplaced trees: acacia, acacia_large |
 | monsoon_forest | `fallen_jungle_log` | no tree in this biome uses that bark block |

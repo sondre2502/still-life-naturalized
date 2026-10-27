@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life:cf_foliage/trees/willow",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:scoped/black_poplar/oak",
+        "placement": []
+      }
+    ]
+  }
+}

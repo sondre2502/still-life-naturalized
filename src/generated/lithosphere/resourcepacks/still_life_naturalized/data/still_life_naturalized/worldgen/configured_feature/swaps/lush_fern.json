@@ -6,25 +6,142 @@
         "type": "minecraft:simple_block",
         "config": {
           "to_place": {
-            "type": "minecraft:weighted_state_provider",
-            "entries": [
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 3617186381,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.045,
+            "threshold": 0.0663,
+            "high_chance": 0.8,
+            "default_state": {
+              "Name": "minecraft:fern"
+            },
+            "low_states": [
               {
-                "data": {
-                  "Name": "minecraft:short_grass"
-                },
-                "weight": 0
+                "Name": "minecraft:fern"
               },
               {
-                "data": {
-                  "Name": "minecraft:fern"
-                },
-                "weight": 67
+                "Name": "minecraft:fern"
               },
               {
-                "data": {
-                  "Name": "natures_spirit:lush_fern"
-                },
-                "weight": 33
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "minecraft:fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
+              },
+              {
+                "Name": "natures_spirit:lush_fern"
               }
             ]
           }

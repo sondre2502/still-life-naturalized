@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:aspen_parkland",
+    "still_life:humid_savanna",
+    "still_life:marl_prairie",
+    "still_life:pine_woods",
+    "still_life:pinelands",
+    "still_life:scorched_taiga"
+  ],
+  "features": [
+    "still_life:pf_foliage/ground/fern_normal"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

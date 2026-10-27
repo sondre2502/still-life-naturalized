@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:temperate_river",
+    "still_life:warm_temperate_river"
+  ],
+  "features": [
+    "still_life_naturalized:extras/bank_trees_temperate"
+  ],
+  "step": "vegetal_decoration"
+}

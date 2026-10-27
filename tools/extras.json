@@ -1,0 +1,197 @@
+{
+  "_readme": [
+    "Extras (tools/extras.py): features of this mod's own in the river biomes, placed by distance to water.",
+    "biome_sets: Still Life biomes (checked against the jar). density [few, many] = patches per chunk, following a large-scale noise so some",
+    "stretches of river are lush and others nearly bare. Patches: tries, xz_spread, y_spread; water [min, max] = water at that distance",
+    "(sideways, level with or one below the plant) and none closer than min. reed_water_patch: plants standing in water one block deep with",
+    "the bank within land [min, max]. Plants pick their block from a smooth noise, so they grow in drifts.",
+    "Still Life rivers are wide: most patch centres land mid-river and only the tries that reach a bank place anything."
+  ],
+  "enabled": true,
+  "biome_sets": {
+    "rivers_mild": [
+      "temperate_river",
+      "warm_temperate_river",
+      "mediterranean_river",
+      "tropical_rainforest_river"
+    ],
+    "rivers_dry": [
+      "steppe_river",
+      "savanna_river",
+      "desert_river"
+    ],
+    "rivers_cold": [
+      "boreal_river",
+      "tundra_river"
+    ],
+    "rivers_temperate": [
+      "temperate_river",
+      "warm_temperate_river"
+    ],
+    "rivers_warm": [
+      "mediterranean_river",
+      "tropical_rainforest_river"
+    ],
+    "rivers_steppe": [
+      "steppe_river"
+    ],
+    "rivers_boreal": [
+      "boreal_river"
+    ]
+  },
+  "reed_edge": [
+    {
+      "id": "reed_edge_mild",
+      "sets": [
+        "rivers_mild"
+      ],
+      "density": [
+        0,
+        14
+      ],
+      "why": "sedge with stands of cattails and tall sedge along the water"
+    },
+    {
+      "id": "reed_edge_dry",
+      "sets": [
+        "rivers_dry"
+      ],
+      "density": [
+        0,
+        6
+      ],
+      "why": "thinner where the land is dry"
+    },
+    {
+      "id": "reed_edge_cold",
+      "sets": [
+        "rivers_cold"
+      ],
+      "density": [
+        0,
+        6
+      ],
+      "why": "thinner in the north"
+    }
+  ],
+  "reed_patch": {
+    "tries": 56,
+    "xz_spread": 8,
+    "y_spread": 2,
+    "water": [
+      1,
+      6
+    ],
+    "scale": 0.04,
+    "threshold": 0.15,
+    "high_chance": 0.85
+  },
+  "bank_flowers": [
+    {
+      "id": "bank_flowers_temperate",
+      "sets": [
+        "rivers_temperate"
+      ],
+      "states": [
+        "minecraft:lily_of_the_valley",
+        "natures_spirit:bleeding_heart",
+        "natures_spirit:anemone"
+      ],
+      "why": "Nature's Spirit's river flowers a few blocks back from the edge, in drifts of one kind",
+      "density": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "bank_flowers_warm",
+      "sets": [
+        "rivers_warm"
+      ],
+      "states": [
+        "natures_spirit:bleeding_heart",
+        "natures_spirit:anemone",
+        "natures_spirit:hibiscus"
+      ],
+      "why": "the same with hibiscus on warm rivers",
+      "density": [
+        0,
+        6
+      ]
+    }
+  ],
+  "flower_patch": {
+    "tries": 48,
+    "xz_spread": 7,
+    "y_spread": 2,
+    "water": [
+      2,
+      8
+    ],
+    "scale": 0.03
+  },
+  "bank_trees": [
+    {
+      "id": "bank_trees_temperate",
+      "sets": [
+        "rivers_temperate"
+      ],
+      "count": 10,
+      "trees": [
+        "still_life:cf_foliage/trees/willow",
+        "still_life_naturalized:scoped/black_poplar/oak"
+      ],
+      "why": "willows and black poplars standing on temperate river banks"
+    },
+    {
+      "id": "bank_trees_warm",
+      "sets": [
+        "rivers_warm"
+      ],
+      "count": 6,
+      "trees": [
+        "still_life:cf_foliage/trees/willow",
+        "still_life_naturalized:scoped/black_poplar/oak"
+      ],
+      "why": "the same, fewer"
+    },
+    {
+      "id": "bank_trees_steppe",
+      "sets": [
+        "rivers_steppe"
+      ],
+      "count": 10,
+      "trees": [
+        "still_life_naturalized:scoped/black_poplar/oak"
+      ],
+      "why": "black poplars along steppe rivers (the gallery woods of open country)"
+    },
+    {
+      "id": "bank_trees_boreal",
+      "sets": [
+        "rivers_boreal"
+      ],
+      "count": 6,
+      "trees": [
+        "still_life_naturalized:scoped/balsam_poplar/birch_large"
+      ],
+      "why": "balsam poplars along northern rivers"
+    }
+  ],
+  "tree_water": [
+    2,
+    6
+  ],
+  "reed_water_patch": {
+    "tries": 48,
+    "xz_spread": 7,
+    "y_spread": 2,
+    "land": [
+      1,
+      3
+    ],
+    "scale": 0.04,
+    "threshold": 0.15,
+    "high_chance": 0.85
+  }
+}

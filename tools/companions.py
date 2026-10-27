@@ -97,7 +97,7 @@ def plan_companions(mapping: dict, cfgs: dict[str, FileCfg], produced_by_species
         cfg = species_cfg.get(entry["species"])
         if cfg is None:
             continue  # species not mapped (e.g. removed): nothing to follow
-        target = {"log": cfg.log, "wood": cfg.wood, "leaves": cfg.leaves[0][0]}
+        target = {"log": cfg.log, "wood": cfg.wood, "leaves": cfg.leaves[0][0] if cfg.leaves else None}
         produced = produced_by_species.get(entry["species"], set())
         for p in entry["files"]:
             src = sl.read_json(f"data/still_life/worldgen/{p}.json")
@@ -115,7 +115,7 @@ def plan_companions(mapping: dict, cfgs: dict[str, FileCfg], produced_by_species
             ns_by_role["leaves"].append(b)
         ns_by_role["log"].append(cfg.log)
         ns_by_role["wood"].append(cfg.wood)
-    for s in mapping.get("scoped", []):          # biome-scoped species (palo verde, saxaul, cottonwood) are overhead trees too
+    for s in mapping.get("scoped", []):          # biome-scoped species (palo verde, saxaul, wisteria) are overhead trees too
         ns_by_role["leaves"] += [l["block"] for l in s["leaves"]]
         ns_by_role["log"].append(s["log"])
         ns_by_role["wood"].append(s["wood"])

@@ -34,7 +34,7 @@ Block validation against the registry report: **ON - every substituted state che
 | `willow` | willow | `minecraft:tree` | `willow_log` | `willow_wood` | willow_leaves x1 | 3 | 2 | wisteria_vines_tree_decorator |
 | `willow_dead` | willow | `minecraft:tree` | `willow_log` | `willow_wood` | willow_leaves x1 | 3 | - | wisteria_vines_tree_decorator |
 | `cedar` | cedar | `minecraft:random_patch` | `cedar_log` | `cedar_wood` | cedar_leaves x1 | 2 | - | - |
-| `maple` | maple | `minecraft:tree` | `maple_log` | `maple_wood` | red_maple_leaves x2, orange_maple_leaves x2, yellow_maple_leaves x1 | 2 | 3 | - |
+| `maple` | maple | `minecraft:tree` | `maple_log` | `maple_wood` | Still Life's own | 1 | - | - |
 | `joshua_tree` | joshua | replaced by `natures_spirit:joshua_checked` | - | - | - | - | - | - |
 | `palm_trunk` | coconut | `minecraft:random_patch` | `coconut_log` | `coconut_wood` | coconut_leaves x1 | 56 | - | coconut_tree_decorator |
 | `palm_crown` | coconut | `minecraft:disk` | `coconut_log` | `coconut_wood` | coconut_leaves x1 | 54 | - | - |
@@ -180,7 +180,7 @@ Vanilla wood/leaf ids **left unchanged** (not placed by this file): `minecraft:o
 
 ### `cypress.json` - cypress
 
-Wrapper `minecraft:random_patch` - Mediterranean cypress only. bald_cypress (a Louisiana bayou tree) deliberately stays Still Life's own (maple: see the maple species). Overrides `data/still_life/worldgen/configured_feature/cf_foliage/trees/cypress.json`.
+Wrapper `minecraft:random_patch` - Mediterranean cypress only. bald_cypress (a Louisiana bayou tree) deliberately stays Still Life's own and so does buried_maple (maple: bark only, see the maple species). Overrides `data/still_life/worldgen/configured_feature/cf_foliage/trees/cypress.json`.
 
 | role | vanilla | -> | NS | n | where | notes |
 |---|---|---|---|---|---|---|
@@ -302,13 +302,13 @@ Block-id strings renamed with the placed block: `minecraft:oak_log` -> `natures_
 
 ### `maple.json` - maple
 
-Wrapper `minecraft:tree` - 0.8.0, user decision: Still Life's maple shape gets Nature's Spirit maple bark and leaves (one colour per tree), but only in the seasonal pack, which is active only with Ecliptic Seasons: its season textures (tools/seasons.json) keep the leaves green in spring and summer and show the red/orange/yellow only in autumn. Without Ecliptic Seasons Still Life's dark-oak maples stay. buried_maple (buried wood) stays Still Life's. No NS decorators (its ground ring changes the soil), no fallen-log swap (the fallen logs live in the main pack). Overrides `data/still_life/worldgen/configured_feature/cf_foliage/trees/maple.json`.
+Wrapper `minecraft:tree` - 0.10.0, user decision: Still Life's maple trees get Nature's Spirit maple bark but keep their own dark oak leaves (green, biome-tinted; no maple leaf blocks, their colours are autumn-only). No Nature's Spirit decorators (its ground ring changes the soil). Fallen logs follow (fallen dark oak logs become maple where only maples use that bark). Overrides `data/still_life/worldgen/configured_feature/cf_foliage/trees/maple.json`.
 
-**Colour per tree:** the file becomes a `simple_random_selector` over 5 entries pointing at 3 generated copies (`red_maple_leaves` x2, `orange_maple_leaves` x2, `yellow_maple_leaves` x1) at `still_life_naturalized:trees/maple/<leaf>`. Copies differ only in the leaf block.
+No leaf blocks are placed by this file (foliage is air only), so no colour copies.
 
 | role | vanilla | -> | NS | n | where | notes |
 |---|---|---|---|---|---|---|
-| leaves | `minecraft:dark_oak_leaves`{distance=7, persistent=false, waterlogged=false} | -> | `natures_spirit:red_maple_leaves`{distance=7, persistent=false, waterlogged=false} | 1 | foliage_provider |  |
+| leaves | `minecraft:dark_oak_leaves`{distance=7, persistent=false, waterlogged=false} | -> | (unchanged) | 1 | foliage_provider |  |
 | log | `minecraft:dark_oak_log`{axis=y} | -> | `natures_spirit:maple_log`{axis=y} | 1 | trunk_provider |  |
 
 Unchanged blocks: `minecraft:air` x1, `minecraft:dirt` x1.
@@ -414,11 +414,11 @@ These are not trees, but they look for the vanilla logs/leaves of the trees we r
 
 - **`placed_feature/pf_foliage/trees/palm_crown`** (marker rename, 37 predicate lists): `minecraft:oak_wood` -> `natures_spirit:coconut_wood`. Still Life's palms place `oak_wood` markers and this separate placed feature scans for them to finish the crown; without the rename, palms near chunk edges end up with no crown or half a crown.
 - **`placed_feature/pf_foliage/trees/palm_crown_additional`** (marker rename, 37 predicate lists): `minecraft:oak_wood` -> `natures_spirit:coconut_wood`. Still Life's palms place `oak_wood` markers and this separate placed feature scans for them to finish the crown; without the rename, palms near chunk edges end up with no crown or half a crown.
-- **`placed_feature/pf_foliage/ground/leaf_litter_normal`** (tree vicinity, 12 predicate lists): vanilla logs/leaves already listed stay; 41 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
-- **`placed_feature/pf_foliage/ground/leaf_litter_rare`** (tree vicinity, 12 predicate lists): vanilla logs/leaves already listed stay; 41 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
-- **`configured_feature/cf_terrain/forest/podzol_patches`** (tree vicinity, 15 predicate lists): vanilla logs/leaves already listed stay; 41 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
-- **`configured_feature/cf_terrain/forest/coarse_dirt_patches`** (tree vicinity, 16 predicate lists): vanilla logs/leaves already listed stay; 41 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
-- **`configured_feature/cf_terrain/forest/rooted_dirt_patches`** (tree vicinity, 15 predicate lists): vanilla logs/leaves already listed stay; 41 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
+- **`placed_feature/pf_foliage/ground/leaf_litter_normal`** (tree vicinity, 12 predicate lists): vanilla logs/leaves already listed stay; 36 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
+- **`placed_feature/pf_foliage/ground/leaf_litter_rare`** (tree vicinity, 12 predicate lists): vanilla logs/leaves already listed stay; 36 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
+- **`configured_feature/cf_terrain/forest/podzol_patches`** (tree vicinity, 15 predicate lists): vanilla logs/leaves already listed stay; 36 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
+- **`configured_feature/cf_terrain/forest/coarse_dirt_patches`** (tree vicinity, 16 predicate lists): vanilla logs/leaves already listed stay; 36 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
+- **`configured_feature/cf_terrain/forest/rooted_dirt_patches`** (tree vicinity, 15 predicate lists): vanilla logs/leaves already listed stay; 36 Nature's Spirit blocks appended, so the forest-floor effect also appears under the new trees.
 
 Looked at and **left alone** (they tie to specific vanilla woods, not 'any tree'): `vines`, `spanish_moss*`, `hanging_vines*`, `banyan_roots`, `beehives`, `boulder`/`ice_sheet`/`icebergs`, `creaking_hearts`, `magma_blocks_*`. Say if one of these should follow the new trees too.
 
@@ -455,18 +455,27 @@ Still Life's dead desert trees get saxaul wood (gnarled desert tree) in the dese
 - Group files rewritten (references replaced): `desert_vegetation` (2), `semiarid_desert` (1)
 - `trees/dead_tree`: stripped_dark_oak_log -> saxaul_log
 
-### cottonwood
+### black_poplar
 
-0.8.0, user decision: VanillaBackport poplar (cottonwood / black poplar) on Still Life's plain oak shape, 1 in 4 oaks, in the open prairie, steppe woods and bayou bottomland groups. Poplar leaves only come in autumn colours, so this is in the seasonal pack (Ecliptic Seasons textures keep them green until autumn); mostly yellow, some orange.
+0.10.0, user decision: VanillaBackport poplar bark on Still Life's oak shape with its own green oak leaves (black poplar / cottonwood, the floodplain poplar), 1 in 4 oaks in the lush prairie, mixed forest steppe and bayou groups. Also stands on temperate and steppe river banks (tools/extras.json).
 
 - Sources (Still Life shapes): `trees/oak`
-- Blocks: log `minecraft:poplar_log`, wood `minecraft:poplar_wood`, leaves `minecraft:yellow_poplar_leaves` x3, `minecraft:orange_poplar_leaves` x1
+- Blocks: log `minecraft:poplar_log`, wood `minecraft:poplar_wood`, leaves 
 - Group files rewritten (references replaced): `bayou` (2), `lush_prairie` (2), `mixed_forest_steppe` (1)
-- `trees/oak`: oak_leaves -> yellow_poplar_leaves, oak_log -> poplar_log
+- `trees/oak`: oak_leaves -> oak_leaves, oak_log -> poplar_log
+
+### balsam_poplar
+
+0.10.0, user decision: poplar bark with Nature's Spirit aspen leaves (biome-tinted green) on Still Life's large birch shape, 1 in 3 large birches in the birch forest and mire groups (balsam poplar, the northern poplar).
+
+- Sources (Still Life shapes): `trees/birch_large`
+- Blocks: log `minecraft:poplar_log`, wood `minecraft:poplar_wood`, leaves `natures_spirit:aspen_leaves` x1
+- Group files rewritten (references replaced): `birch_forest` (1), `mire` (1)
+- `trees/birch_large`: birch_leaves -> aspen_leaves, birch_log -> poplar_log
 
 ### wisteria
 
-0.8.0, user decision: Nature's Spirit's own wisteria trees (copies of its four colour trees) as 1 in 6 of Still Life's oaks in the warm-temperate and humid subtropical woodlands (East Asia / south-east US style). Seasonal pack: Ecliptic Seasons textures show the flowers only in spring.
+0.8.0, user decision: Nature's Spirit's own wisteria trees (copies of its four colour trees) as 1 in 6 of Still Life's oaks in the warm-temperate and humid subtropical woodlands (East Asia / south-east US style). They flower all year, like Nature's Spirit's own.
 
 - Sources (Still Life shapes): `trees/oak`
 - Blocks: log `natures_spirit:wisteria_log`, wood `natures_spirit:wisteria_wood`, leaves `natures_spirit:purple_wisteria_leaves` x1, `natures_spirit:blue_wisteria_leaves` x1, `natures_spirit:white_wisteria_leaves` x1, `natures_spirit:pink_wisteria_leaves` x1

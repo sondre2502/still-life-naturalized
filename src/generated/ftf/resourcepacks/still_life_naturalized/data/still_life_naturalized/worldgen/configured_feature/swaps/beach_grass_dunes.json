@@ -14,31 +14,145 @@
                     "type": "minecraft:simple_block",
                     "config": {
                       "to_place": {
-                        "type": "minecraft:weighted_state_provider",
-                        "entries": [
+                        "type": "minecraft:noise_threshold_provider",
+                        "seed": 705953415,
+                        "noise": {
+                          "firstOctave": 0,
+                          "amplitudes": [
+                            1.0
+                          ]
+                        },
+                        "scale": 0.045,
+                        "threshold": -0.0956,
+                        "high_chance": 0.8,
+                        "default_state": {
+                          "Name": "minecraft:short_dry_grass"
+                        },
+                        "low_states": [
                           {
-                            "data": {
-                              "Name": "minecraft:tall_dry_grass"
-                            },
-                            "weight": 25000
+                            "Name": "minecraft:tall_dry_grass"
                           },
                           {
-                            "data": {
-                              "Name": "natures_spirit:tall_beach_grass"
-                            },
-                            "weight": 25000
+                            "Name": "minecraft:tall_dry_grass"
                           },
                           {
-                            "data": {
-                              "Name": "minecraft:short_dry_grass"
-                            },
-                            "weight": 30000
+                            "Name": "minecraft:tall_dry_grass"
                           },
                           {
-                            "data": {
-                              "Name": "natures_spirit:beach_grass"
-                            },
-                            "weight": 30000
+                            "Name": "minecraft:tall_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:tall_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:tall_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:tall_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:tall_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:tall_dry_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:tall_beach_grass"
+                          },
+                          {
+                            "Name": "minecraft:short_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:short_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:short_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:short_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:short_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:short_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:short_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:short_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:short_dry_grass"
+                          },
+                          {
+                            "Name": "minecraft:short_dry_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          }
+                        ],
+                        "high_states": [
+                          {
+                            "Name": "natures_spirit:tall_beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:tall_beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:tall_beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:tall_beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:tall_beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:tall_beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:tall_beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:tall_beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:tall_beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
+                          },
+                          {
+                            "Name": "natures_spirit:beach_grass"
                           }
                         ]
                       }

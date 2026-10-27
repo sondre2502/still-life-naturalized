@@ -55,11 +55,9 @@ neoForge {
     }
 }
 
-// Test-instance mods live in libs/common and libs/<edition> (git-ignored, never redistributed). We only compile against Ecliptic
-// Seasons' API (SeasonCheck, optional at runtime); the rest only needs to be present at runtime so the dev server/client loads the
-// full mod set.
+// Test-instance mods live in libs/common and libs/<edition> (git-ignored, never redistributed). We do not compile against them;
+// they only need to be present at runtime so the dev server/client loads the full mod set.
 dependencies {
-    compileOnly files('libs/common/eclipticseasons.jar')
     runtimeOnly fileTree(dir: 'libs/common', include: '*.jar')
     runtimeOnly fileTree(dir: "libs/${edition}", include: '*.jar')
 }

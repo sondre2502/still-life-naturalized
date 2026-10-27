@@ -6,25 +6,265 @@
         "type": "minecraft:simple_block",
         "config": {
           "to_place": {
-            "type": "minecraft:weighted_state_provider",
-            "entries": [
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 3644081323,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.045,
+            "threshold": 0.0663,
+            "high_chance": 0.8,
+            "default_state": {
+              "Name": "minecraft:large_fern",
+              "Properties": {
+                "half": "lower"
+              }
+            },
+            "low_states": [
               {
-                "data": {
-                  "Name": "minecraft:large_fern",
-                  "Properties": {
-                    "half": "lower"
-                  }
-                },
-                "weight": 67
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
               },
               {
-                "data": {
-                  "Name": "natures_spirit:large_lush_fern",
-                  "Properties": {
-                    "half": "lower"
-                  }
-                },
-                "weight": 33
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:large_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:large_lush_fern",
+                "Properties": {
+                  "half": "lower"
+                }
               }
             ]
           }

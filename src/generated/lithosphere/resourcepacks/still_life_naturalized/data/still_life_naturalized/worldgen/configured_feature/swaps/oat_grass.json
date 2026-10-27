@@ -6,25 +6,142 @@
         "type": "minecraft:simple_block",
         "config": {
           "to_place": {
-            "type": "minecraft:weighted_state_provider",
-            "entries": [
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 1237012800,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.045,
+            "threshold": 0.3109,
+            "high_chance": 0.8,
+            "default_state": {
+              "Name": "minecraft:short_grass"
+            },
+            "low_states": [
               {
-                "data": {
-                  "Name": "minecraft:short_grass"
-                },
-                "weight": 225
+                "Name": "minecraft:short_grass"
               },
               {
-                "data": {
-                  "Name": "natures_spirit:oat_grass"
-                },
-                "weight": 75
+                "Name": "minecraft:short_grass"
               },
               {
-                "data": {
-                  "Name": "minecraft:fern"
-                },
-                "weight": 0
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "minecraft:short_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:oat_grass"
               }
             ]
           }

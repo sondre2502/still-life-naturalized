@@ -1,4 +1,4 @@
-# Test checklist (version 0.8.0, Still Life: Naturalized)
+# Test checklist (version 1.0.0, Still Life: Naturalized)
 
 Everything here is for you to check in game. 0.6.0 was 0.5.1 renamed and moved to the FreeTerraForged edition of Still Life and stock Nature's Spirit 2.3.2 (sections 0 and 1). New in 0.7.0: section 8 (plant swaps, desert floor, saplings), the band and flint bullets in section 5, and two editions (section 0). New in 0.8.0: section 9 (beach grass, season textures, seasonal maple and red shrub, shelf mushrooms); Ecliptic Seasons in both instances.
 
@@ -13,7 +13,7 @@ Pick the edition that matches the instance (only one can be installed; both are 
 | jar | where from |
 |---|---|
 | `natures_spirit-2.3.2-1.21.1.jar` | the normal Nature's Spirit download (no fork needed any more) |
-| `still_life_naturalized-0.8.0-ftf.jar` | this project |
+| `still_life_naturalized-1.0.0-ftf.jar` | this project |
 | `still_life-0.3-ftf-1.21.1.jar` + `stilllife_ftf_bridge-1.0.0.jar` | your jars |
 | `freeterraforged-1.0.0014.jar` | your jar |
 | `VanillaBackport-neoforge-1.21.1-1.2.2.jar` + `Platform-neoforge-1.21.1-1.4.2.jar` | your jars |
@@ -23,7 +23,7 @@ Pick the edition that matches the instance (only one can be installed; both are 
 | jar | where from |
 |---|---|
 | `natures_spirit-2.3.2-1.21.1.jar` | replaces `natures_spirit-2.2.5-1.21.1-notb.jar` |
-| `still_life_naturalized-0.8.0-lithosphere.jar` | this project; replaces `still_life_spirit-0.5.1.jar` |
+| `still_life_naturalized-1.0.0-lithosphere.jar` | this project; replaces `still_life_spirit-0.5.1.jar` |
 | `still-life-0.3-1.21.1[UNOFFICIAL BACKPORT].jar` + `lithosphere-1.8.2.jar` + `moredensityfunctions-neoforge-1.21.1-2.3.0.jar` | your jars |
 | `VanillaBackport` + `Platform` | your jars (1.1.7.10 + 1.3.3/1.4.x as in those instances) |
 
@@ -115,22 +115,24 @@ Everything here replaces part of Still Life's own plants in the same spots; noth
 - [ ] **Saplings:** plant a Nature's Spirit aspen, fir, larch, cypress, olive, willow, cedar, mahogany, wisteria, sugi, ghaf or palo verde sapling and bonemeal it: it grows the same Still Life shape as the wild trees. 2x2 redwood saplings grow the big coast redwood. Coconut, joshua, maple and saxaul still grow Nature's Spirit's own trees.
 - [ ] **Too much or too little:** each swap is one line in `tools/swaps.json` (the share); tell me which.
 
-## 9. Beach grass, seasons, shelf mushrooms (new in 0.8.0)
+## 9. Drifts, beach grass, wisteria, willow, shelf mushrooms (0.9.0)
 
-Needs Ecliptic Seasons (to jump between seasons use Ecliptic Seasons' `/ecliptic solar set ...` command; it is listed by tab-completion). Set graphics to Fancy for the leaf looks.
+No season textures any more: you can switch off or remove nothing; Ecliptic Seasons and Better Leaves work as without this mod.
 
-- [ ] **Beach grass:** on temperate, warm, dry, Mediterranean, humid temperate and taiga beaches, part of the grass on the dune tops is beach grass (short and some tall). None on arctic, snowy, tundra or tropical beaches.
-- [ ] **Maple (rainforest edges, coniferous and mixed woods, lush prairie, bayou: wherever Still Life grows its maple shape):** maple bark; leaves fresh green in spring, green in summer, red, orange or yellow (one colour per tree) in autumn, bare twigs in winter. They should not stand out against the oaks in summer. Tell me if the summer green is too light or too dark next to the tinted leaves.
-- [ ] **Maple leaf particles:** coloured leaf particles fall from maples only in autumn (new client mixin, untested so far). If they still fall in summer, or the game logs a mixin error for `still_life_naturalized.mixins.json`, tell me.
-- [ ] **Yellow aspen (aspen biomes):** the yellow ones are green like the rest until autumn, then yellow, bare in winter.
-- [ ] **Red shrub (temperate broadleaf and mixed woods):** about 1 in 5 bushes, green in summer, red in autumn, bare in winter.
-- [ ] **Shelf mushrooms:** brown brackets on the side of mossy/mushroomy fallen logs and on the giant old-growth oaks and beeches.
-- [ ] **Cottonwood (lush prairie, mixed forest steppe, bayou):** about 1 in 4 oaks have dark furrowed poplar bark; green in summer, mostly gold (some orange) in autumn, bare in winter.
-- [ ] **Wisteria (warm-temperate and humid subtropical woodlands):** about 1 in 6 oaks are twisted wisteria trees with hanging clusters: purple, white, blue or pink flowers in spring, green leaves and green hanging shoots in summer and autumn, bare in winter. Tell me if some look too low and sprawling.
-- [ ] **Willow (swamps, rivers):** about 1 in 3 willows are the denser Nature's Spirit dome; all willows go yellow in autumn.
-- [ ] **Flowers off-season:** bluebells flower in spring, foxglove and lavender in summer, heather in autumn; the rest of the year they are green clumps (heather grey-green).
-- [ ] **Saplings:** a willow or wisteria sapling grows either the Still Life-shaped tree or Nature's Spirit's own, at random.
-- [ ] **Without Ecliptic Seasons** (optional): `/datapack list` has no seasonal pack; maples are Still Life's dark-oak ones, no cottonwood, wisteria trees or red shrubs; beach grass, the willow mix, yellow aspen and shelf mushrooms are still there (flowers bloom and yellow aspen stays yellow all year, as in 0.7).
+- [ ] **Drifts:** the swapped plants (lavender, heather, foxglove, bluebell, bearberries, frigid/oat/scorched grass, lush ferns, succulents, beach grass) now grow in their own stretches with soft edges instead of being sprinkled evenly between Still Life's plants. Tell me if a drift is too big, too small or too pure (each is one `drift` line in `tools/swaps.json`).
+- [ ] **Beach grass:** on temperate, warm, dry, Mediterranean, humid temperate and taiga beaches, in groups along the dunes.
+- [ ] **Wisteria (warm-temperate and humid subtropical woodlands):** about 1 in 6 oaks are Nature's Spirit wisteria trees, flowering all year.
+- [ ] **Willow:** about 1 in 3 willows are Nature's Spirit's denser dome; willow and wisteria saplings grow the same mix.
+- [ ] **Shelf mushrooms:** on mossy/mushroomy fallen logs and on the old-growth giant oaks and beeches.
+- [ ] **Gone on purpose:** no maple or poplar leaves anywhere (Still Life's dark-oak maples and oaks as before), no red shrub.
+
+## 10. Riverbanks, fungi, maple and poplar bark (0.10.0)
+
+- [ ] **River edges:** a patchy band of sedge right at the water, with stands of cattails and tall sedge; flowers (lily of the valley, bleeding heart, anemone; hibiscus on warm rivers) a few blocks back; now and then a willow or black poplar on temperate banks, black poplars on steppe rivers, balsam poplars on boreal rivers,; plants in clumps a few blocks up the bank with bare stretches between, and some sedge and cattails standing in the shallow water. No fallen poplar logs. Tell me if the edge is too thin or too thick.
+- [ ] **Maples:** Nature's Spirit maple bark with Still Life's green dark oak crowns; fallen maple logs in mixed wood forest and humid subtropical woods.
+- [ ] **Black poplar** (lush prairie, mixed forest steppe, bayou, river banks): oak crowns on dark furrowed poplar bark. **Balsam poplar** (birch forest, mire): aspen leaves on poplar bark, Still Life's large birch shape.
+- [ ] **Fungi:** brown shelf mushrooms here and there on old oaks, beeches and large birches; grey polypores on dead snags and on some douglas firs.
+- [ ] **Floor:** shiitake drifts among the brown mushrooms in rainforests and old-growth woods; golden flaxen ferns in pine woods and the drier woods; bitter sprouts in the tundra grass.
 
 ## 7. Report back
 

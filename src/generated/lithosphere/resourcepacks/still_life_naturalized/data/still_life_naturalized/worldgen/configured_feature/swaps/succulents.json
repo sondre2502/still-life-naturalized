@@ -6,61 +6,163 @@
         "type": "minecraft:simple_block",
         "config": {
           "to_place": {
-            "type": "minecraft:weighted_state_provider",
-            "entries": [
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 2892710343,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.045,
+            "threshold": 0.2329,
+            "high_chance": 0.8,
+            "default_state": {
+              "Name": "minecraft:dead_bush"
+            },
+            "low_states": [
               {
-                "data": {
-                  "Name": "minecraft:short_grass"
-                },
-                "weight": 0
+                "Name": "minecraft:dead_bush"
               },
               {
-                "data": {
-                  "Name": "minecraft:dead_bush"
-                },
-                "weight": 65
+                "Name": "minecraft:dead_bush"
               },
               {
-                "data": {
-                  "Name": "natures_spirit:aureate_succulent"
-                },
-                "weight": 5
+                "Name": "minecraft:dead_bush"
               },
               {
-                "data": {
-                  "Name": "natures_spirit:drowsy_succulent"
-                },
-                "weight": 5
+                "Name": "minecraft:dead_bush"
               },
               {
-                "data": {
-                  "Name": "natures_spirit:foamy_succulent"
-                },
-                "weight": 5
+                "Name": "minecraft:dead_bush"
               },
               {
-                "data": {
-                  "Name": "natures_spirit:imperial_succulent"
-                },
-                "weight": 5
+                "Name": "minecraft:dead_bush"
               },
               {
-                "data": {
-                  "Name": "natures_spirit:ornate_succulent"
-                },
-                "weight": 5
+                "Name": "minecraft:dead_bush"
               },
               {
-                "data": {
-                  "Name": "natures_spirit:regal_succulent"
-                },
-                "weight": 5
+                "Name": "minecraft:dead_bush"
               },
               {
-                "data": {
-                  "Name": "natures_spirit:sage_succulent"
-                },
-                "weight": 5
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "minecraft:dead_bush"
+              },
+              {
+                "Name": "natures_spirit:aureate_succulent"
+              },
+              {
+                "Name": "natures_spirit:drowsy_succulent"
+              },
+              {
+                "Name": "natures_spirit:foamy_succulent"
+              },
+              {
+                "Name": "natures_spirit:imperial_succulent"
+              },
+              {
+                "Name": "natures_spirit:ornate_succulent"
+              },
+              {
+                "Name": "natures_spirit:regal_succulent"
+              },
+              {
+                "Name": "natures_spirit:sage_succulent"
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:aureate_succulent"
+              },
+              {
+                "Name": "natures_spirit:aureate_succulent"
+              },
+              {
+                "Name": "natures_spirit:aureate_succulent"
+              },
+              {
+                "Name": "natures_spirit:drowsy_succulent"
+              },
+              {
+                "Name": "natures_spirit:drowsy_succulent"
+              },
+              {
+                "Name": "natures_spirit:drowsy_succulent"
+              },
+              {
+                "Name": "natures_spirit:foamy_succulent"
+              },
+              {
+                "Name": "natures_spirit:foamy_succulent"
+              },
+              {
+                "Name": "natures_spirit:foamy_succulent"
+              },
+              {
+                "Name": "natures_spirit:imperial_succulent"
+              },
+              {
+                "Name": "natures_spirit:imperial_succulent"
+              },
+              {
+                "Name": "natures_spirit:imperial_succulent"
+              },
+              {
+                "Name": "natures_spirit:ornate_succulent"
+              },
+              {
+                "Name": "natures_spirit:ornate_succulent"
+              },
+              {
+                "Name": "natures_spirit:ornate_succulent"
+              },
+              {
+                "Name": "natures_spirit:regal_succulent"
+              },
+              {
+                "Name": "natures_spirit:regal_succulent"
+              },
+              {
+                "Name": "natures_spirit:regal_succulent"
+              },
+              {
+                "Name": "natures_spirit:sage_succulent"
+              },
+              {
+                "Name": "natures_spirit:sage_succulent"
+              },
+              {
+                "Name": "natures_spirit:sage_succulent"
               }
             ]
           }

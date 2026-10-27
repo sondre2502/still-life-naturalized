@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:mediterranean_river",
+    "still_life:tropical_rainforest_river"
+  ],
+  "features": [
+    "still_life_naturalized:extras/bank_flowers_warm"
+  ],
+  "step": "vegetal_decoration"
+}

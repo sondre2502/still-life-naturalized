@@ -4,15 +4,12 @@
     python tools/dev/render_tree.py WORLD X1 Y1 Z1 X2 Y2 Z2 OUT.png [--season summer] [--edition ftf] [--scale 1]
 
 Looks north (from +z towards -z): every pixel walks back through the box until it hits an opaque texture pixel, so cut-out leaves show
-the branches behind them. Textures come from this mod's generated season textures (Ecliptic Seasons, including entries that are switched
-off in tools/seasons.json, for previews), Nature's Spirit, VanillaBackport and the vanilla client jar. Biome-tinted leaves and grass get a
-fixed foliage colour per season (a rough stand-in for Ecliptic Seasons' colour maps). No lighting, no ambient occlusion: this is for
+the branches behind them. Textures come from Nature's Spirit, VanillaBackport and the vanilla client jar. Biome-tinted leaves and grass get a fixed
+foliage colour per --season (a rough stand-in for the biome and season colour maps). No lighting, no ambient occlusion: this is for
 judging colours and shapes side by side, not a screenshot.
 """
 from __future__ import annotations
 
-import copy
-import json
 import sys
 import zipfile
 from pathlib import Path
@@ -24,8 +21,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from anvil_census import chunks_of, unpack  # noqa: E402
 from render_map import color_of  # noqa: E402
 import pngio  # noqa: E402
-import seasons  # noqa: E402
-from common import Jar, edition_paths  # noqa: E402
+from common import edition_paths  # noqa: E402
 
 AIR = {"minecraft:air", "minecraft:cave_air", "minecraft:void_air"}
 CLIENT = Path.home() / ".gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
@@ -74,27 +70,13 @@ class Textures:
         self.season = season
         self.jars = [zipfile.ZipFile(paths["ns"]), zipfile.ZipFile(paths["vanillabackport"]), zipfile.ZipFile(CLIENT)]
         self.cache = {}
-        # season textures: every entry of tools/seasons.json, the switched-off ones too (previews of candidates)
-        cfg = json.loads((ROOT / "tools/seasons.json").read_text(encoding="utf-8"))
-        cfg = copy.deepcopy(cfg)
-        for e in cfg["textures"]:
-            e.pop("enabled", None)
-        plan = seasons.plan_seasons(cfg, {"natures_spirit": Jar(paths["ns"]), "vanillabackport": Jar(paths["vanillabackport"])})
-        self.season_files = plan.files
-        self.season_tex = {}
-        for _id, model, tex in plan.rows:
-            ns, path = model.split(":", 1)
-            self.season_tex[f"{ns}:{path.split('/')[-1]}"] = tex[season]
 
     def png(self, tex_id: str):
         if tex_id in self.cache:
             return self.cache[tex_id]
         ns, path = tex_id.split(":", 1)
         img = None
-        if ns == "still_life_naturalized":
-            data = self.season_files.get(f"textures/{path}.png")
-            img = pngio.read(data) if data else None
-        else:
+        if True:
             for z in self.jars:
                 try:
                     img = pngio.read(z.read(f"assets/{ns}/textures/{path}.png"))
@@ -111,9 +93,7 @@ class Textures:
         """(16x16 pixels, tint or None) for the face seen from the south."""
         ns, short = name.split(":", 1)
         tint = None
-        if name in self.season_tex:
-            tex = self.season_tex[name]
-        elif short.endswith(("_wood", "_hyphae")):
+        if short.endswith(("_wood", "_hyphae")):
             tex = f"{ns}:block/{short[:-5]}_log" if short.endswith("_wood") else f"{ns}:block/{short[:-7]}_stem"
         elif short.endswith("_log") and props.get("axis") == "z":
             tex = f"{ns}:block/{short}_top"

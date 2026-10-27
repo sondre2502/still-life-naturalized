@@ -2,16 +2,12 @@ modLoader = "javafml"
 loaderVersion = "[4,)"
 license = "All Rights Reserved"
 
-# client only: maple leaf particles only in autumn when Ecliptic Seasons is installed (see MapleLeafParticlesMixin)
-[[mixins]]
-config = "still_life_naturalized.mixins.json"
-
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "Still Life: Naturalized"
-authors = "personal"
-description = '''Personal integration: Nature's Spirit wood, leaves and plants naturalized into Still Life (<% if (edition == 'ftf') { %>FreeTerraForged<% } else { %>Lithosphere<% } %> edition). Still Life's tree shapes re-skinned with Nature's Spirit wood, leaves and tree features, matching fallen logs, extra species on Still Life shapes (wisteria colours, aspen shrubs, palo verde, saxaul), wetland and river plants, and Still Life's terracotta rock replaced by Nature's Spirit kaolin, chert, travertine and rare chalk beach cliffs. Formerly "Still Life: Spirit". Not for redistribution.'''
+authors = "Sondre"
+description = '''Brings Nature's Spirit into Still Life (<% if (edition == 'ftf') { %>FreeTerraForged<% } else { %>Lithosphere<% } %> edition) without its biomes. Still Life's own trees, shapes and biomes stay, but grow Nature's Spirit wood, leaves and plants where they fit: fir, redwood, aspen, larch, cypress, olive, willow, wisteria and more, matching fallen logs, river banks, swapped-in flowers and grasses that grow in natural patches, and Nature's Spirit stone in place of the terracotta. Do not use with Lithostitched or TerraBlender.'''
 
 [[dependencies."${mod_id}"]]
 modId = "neoforge"
@@ -32,6 +28,14 @@ side = "BOTH"
 modId = "natures_spirit"
 type = "required"
 versionRange = "[2.3.2,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# poplar wood, shelf mushrooms and the dry grass Still Life uses come from VanillaBackport 1.2
+[[dependencies."${mod_id}"]]
+modId = "vanillabackport"
+type = "required"
+versionRange = "[1.2,)"
 ordering = "AFTER"
 side = "BOTH"
 
@@ -77,23 +81,6 @@ side = "BOTH"
 modId = "lithostitched"
 type = "discouraged"
 reason = "Nature's Spirit adds its own biomes when Lithostitched is installed; they do not belong in a Still Life world."
-versionRange = "*"
-ordering = "NONE"
-side = "BOTH"
-
-# optional: with it, the seasonal pack (maple, cottonwood, red shrub) is enabled and maple particles fall only in autumn
-[[dependencies."${mod_id}"]]
-modId = "eclipticseasons"
-type = "optional"
-versionRange = "[0.15,)"
-ordering = "NONE"
-side = "BOTH"
-
-# the old name of this mod; both at once would apply every override twice
-[[dependencies."${mod_id}"]]
-modId = "still_life_spirit"
-type = "incompatible"
-reason = "Still Life: Spirit was renamed to Still Life: Naturalized. Remove the old still_life_spirit jar."
 versionRange = "*"
 ordering = "NONE"
 side = "BOTH"

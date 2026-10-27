@@ -24,9 +24,7 @@ pack = paths["pack"]
 z = zipfile.ZipFile(jar)
 names = {i.filename for i in z.infolist() if not i.is_dir()}
 bad = n = 0
-# the main pack, the seasonal pack (Ecliptic Seasons only) and the season textures (client assets)
-trees_on_disk = {"resourcepacks/still_life_naturalized/": pack, "resourcepacks/still_life_naturalized_seasonal/": paths["seasonal"],
-                 "assets/still_life_naturalized/": paths["assets"]}
+trees_on_disk = {"resourcepacks/still_life_naturalized/": pack}
 for prefix, root in trees_on_disk.items():
     for f in root.rglob("*"):
         if f.is_file():
@@ -42,7 +40,7 @@ extra = [x for x in names if x.startswith(("resourcepacks/", "assets/"))
          and not any(x.startswith(pre) and (root / x[len(pre):]).exists() for pre, root in trees_on_disk.items())]
 for x in extra:
     print("EXTRA in jar:", x)
-print(f"{jar.name}: generated files on disk {n} (main pack, seasonal pack, season textures), mismatches {bad}, extra entries in jar {len(extra)}")
+print(f"{jar.name}: generated files on disk {n}, mismatches {bad}, extra entries in jar {len(extra)}")
 # the noise settings live in the mod's own data (see tools/generate.py MOD_DATA), not in the pack
 mod_data = paths["mod_data"]
 md = [f for f in (mod_data / "data").rglob("*") if f.is_file()] if (mod_data / "data").exists() else []

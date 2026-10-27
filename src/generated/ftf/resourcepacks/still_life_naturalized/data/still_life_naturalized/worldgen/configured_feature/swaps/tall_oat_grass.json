@@ -6,25 +6,265 @@
         "type": "minecraft:simple_block",
         "config": {
           "to_place": {
-            "type": "minecraft:weighted_state_provider",
-            "entries": [
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 3578729783,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.045,
+            "threshold": 0.3109,
+            "high_chance": 0.8,
+            "default_state": {
+              "Name": "minecraft:tall_grass",
+              "Properties": {
+                "half": "lower"
+              }
+            },
+            "low_states": [
               {
-                "data": {
-                  "Name": "minecraft:tall_grass",
-                  "Properties": {
-                    "half": "lower"
-                  }
-                },
-                "weight": 75
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
               },
               {
-                "data": {
-                  "Name": "natures_spirit:tall_oat_grass",
-                  "Properties": {
-                    "half": "lower"
-                  }
-                },
-                "weight": 25
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:tall_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "natures_spirit:tall_oat_grass",
+                "Properties": {
+                  "half": "lower"
+                }
               }
             ]
           }
