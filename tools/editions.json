@@ -7,13 +7,16 @@
     "  'mod_data' = the mod's own data (NeoForge mod_data). Needed with FreeTerraForged: its per-world preset pack sits above mod_data and",
     "  inherits the surface rule from below; in the TOP pack our copy would shadow FTF's whole file (terrain, world height).",
     "  'pack' = the TOP built-in pack, as in 0.5.1, so it wins over Still Life's own copy for sure (Lithosphere has no preset pack).",
-    "geology: overrides merged into tools/geology.json for this edition."
+    "geology: overrides merged into tools/geology.json for this edition.",
+    "geology.bridge_heights: true = Still Life's heights (surface rule y_above, feature height ranges) are written with the Still Life x FTF bridge's",
+    "  datapack types (bridge 2.1+), which resolve them in each world through the bridge's measured height curve, so they follow any",
+    "  FreeTerraForged preset; band_remap (one preset's numbers baked in) is then not used. See tools/bridge.py."
   ],
   "default": "ftf",
   "ftf": {
     "title": "FreeTerraForged edition",
     "noise_settings": "mod_data",
-    "geology": {"band_remap": {"enabled": true}}
+    "geology": {"band_remap": {"enabled": false}, "bridge_heights": true}
   },
   "lithosphere": {
     "title": "Lithosphere edition",

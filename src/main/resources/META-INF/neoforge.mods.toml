@@ -53,6 +53,15 @@ type = "required"
 versionRange = "[1.0.0014,)"
 ordering = "AFTER"
 side = "BOTH"
+
+# Still Life's heights in the noise settings and features are written with the bridge's datapack types (stilllife_ftf_bridge:y_above,
+# stilllife_ftf_bridge:height_range), which resolve them through each world's measured height curve
+[[dependencies."${mod_id}"]]
+modId = "stilllife_ftf_bridge"
+type = "required"
+versionRange = "[2.1.0,)"
+ordering = "AFTER"
+side = "BOTH"
 <% } else { %># Lithosphere edition: carries a copy of the Lithosphere edition of Still Life's noise settings, which uses Lithosphere's density functions
 [[dependencies."${mod_id}"]]
 modId = "mr_lithosphere"

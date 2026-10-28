@@ -576,7 +576,9 @@ def geology_report(plan, cfg: dict, sl_name: str) -> str:
     a("|---|---|")
     a(f"| `noise_settings/overworld.json` (surface rule) | sedimentary terracotta region -> per-biome palettes below; light-gray pluton terracotta -> `{nice(cfg['light_gray_pluton'])}`; "
       f"buried woods floor -> `{nice(cfg['buried_woods'])}`; rare chalk cliffs added (below). The six bands (column surface height) are at y {', '.join(f'{lo}-{hi}' for lo, hi in plan.bands)}"
-      + (f" (Still Life's y {', '.join(f'{lo}-{hi}' for lo, hi in plan.bands_original)} on Lithosphere terrain, moved to the same part of FreeTerraForged's taller terrain through the bridge's height curve, `band_remap`)" if plan.bands != plan.bands_original else "") + " |")
+      + (f" (Still Life's y {', '.join(f'{lo}-{hi}' for lo, hi in plan.bands_original)} on Lithosphere terrain, moved to the same part of FreeTerraForged's taller terrain through the bridge's height curve, `band_remap`)" if plan.bands != plan.bands_original else "")
+      + (f" on Lithosphere terrain; these and every other height of Still Life's rule ({plan.bridged_anchors} conditions) use `stilllife_ftf_bridge:y_above`, "
+         "so the bridge moves them to the same part of each world's terrain, whatever its FreeTerraForged preset" if plan.bridged_anchors else "") + " |")
     if plan.sandy_nodes:
         a(f"| surface rule, desert floor | {plan.sandy_nodes} coarse-dirt blocks of the rule -> `{nice(cfg['sandy_soil']['block'])}` in {len(plan.sandy_biomes)} desert biomes ({', '.join(b.split(':')[1] for b in plan.sandy_biomes)}); "
           f"every Still Life block list that names coarse dirt also gets it (`ground_list_extras`), so plants keep growing there |")

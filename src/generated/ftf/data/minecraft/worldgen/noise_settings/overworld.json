@@ -333,7 +333,7 @@
                         "if_true": {
                           "type": "minecraft:not",
                           "invert": {
-                            "type": "minecraft:y_above",
+                            "type": "stilllife_ftf_bridge:y_above",
                             "add_stone_depth": true,
                             "anchor": {
                               "absolute": 65
@@ -362,7 +362,7 @@
                         "if_true": {
                           "type": "minecraft:not",
                           "invert": {
-                            "type": "minecraft:y_above",
+                            "type": "stilllife_ftf_bridge:y_above",
                             "add_stone_depth": true,
                             "anchor": {
                               "absolute": 62
@@ -436,7 +436,7 @@
                         "if_true": {
                           "type": "minecraft:not",
                           "invert": {
-                            "type": "minecraft:y_above",
+                            "type": "stilllife_ftf_bridge:y_above",
                             "add_stone_depth": true,
                             "anchor": {
                               "absolute": 65
@@ -515,7 +515,7 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": true,
                       "anchor": {
                         "absolute": 41
@@ -527,7 +527,7 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
+                          "type": "stilllife_ftf_bridge:y_above",
                           "add_stone_depth": true,
                           "anchor": {
                             "absolute": 65
@@ -613,7 +613,7 @@
               "then_run": {
                 "type": "minecraft:condition",
                 "if_true": {
-                  "type": "minecraft:y_above",
+                  "type": "stilllife_ftf_bridge:y_above",
                   "add_stone_depth": false,
                   "anchor": {
                     "absolute": 52
@@ -628,7 +628,7 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
+                          "type": "stilllife_ftf_bridge:y_above",
                           "add_stone_depth": false,
                           "anchor": {
                             "absolute": 63
@@ -753,7 +753,7 @@
               "then_run": {
                 "type": "minecraft:condition",
                 "if_true": {
-                  "type": "minecraft:y_above",
+                  "type": "stilllife_ftf_bridge:y_above",
                   "add_stone_depth": false,
                   "anchor": {
                     "absolute": 52
@@ -768,7 +768,7 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
+                          "type": "stilllife_ftf_bridge:y_above",
                           "add_stone_depth": false,
                           "anchor": {
                             "absolute": 63
@@ -879,7 +879,7 @@
               "then_run": {
                 "type": "minecraft:condition",
                 "if_true": {
-                  "type": "minecraft:y_above",
+                  "type": "stilllife_ftf_bridge:y_above",
                   "add_stone_depth": false,
                   "anchor": {
                     "absolute": 52
@@ -894,7 +894,7 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
+                          "type": "stilllife_ftf_bridge:y_above",
                           "add_stone_depth": false,
                           "anchor": {
                             "absolute": 63
@@ -1001,7 +1001,7 @@
               "then_run": {
                 "type": "minecraft:condition",
                 "if_true": {
-                  "type": "minecraft:y_above",
+                  "type": "stilllife_ftf_bridge:y_above",
                   "add_stone_depth": false,
                   "anchor": {
                     "absolute": 62
@@ -1013,7 +1013,7 @@
                   "if_true": {
                     "type": "minecraft:not",
                     "invert": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": false,
                       "anchor": {
                         "absolute": 64
@@ -1051,7 +1051,7 @@
               "then_run": {
                 "type": "minecraft:condition",
                 "if_true": {
-                  "type": "minecraft:y_above",
+                  "type": "stilllife_ftf_bridge:y_above",
                   "add_stone_depth": false,
                   "anchor": {
                     "absolute": 40
@@ -1063,7 +1063,7 @@
                   "if_true": {
                     "type": "minecraft:not",
                     "invert": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": false,
                       "anchor": {
                         "absolute": 60
@@ -1103,7 +1103,7 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": false,
                       "anchor": {
                         "absolute": 59
@@ -1115,7 +1115,7 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
+                          "type": "stilllife_ftf_bridge:y_above",
                           "add_stone_depth": false,
                           "anchor": {
                             "absolute": 63
@@ -1178,7 +1178,7 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": false,
                       "anchor": {
                         "absolute": 40
@@ -1190,7 +1190,7 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
+                          "type": "stilllife_ftf_bridge:y_above",
                           "add_stone_depth": false,
                           "anchor": {
                             "absolute": 60
@@ -1220,7 +1220,7 @@
               "then_run": {
                 "type": "minecraft:condition",
                 "if_true": {
-                  "type": "minecraft:y_above",
+                  "type": "stilllife_ftf_bridge:y_above",
                   "add_stone_depth": false,
                   "anchor": {
                     "absolute": 40
@@ -1232,7 +1232,7 @@
                   "if_true": {
                     "type": "minecraft:not",
                     "invert": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": false,
                       "anchor": {
                         "absolute": 63
@@ -1272,7 +1272,7 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": false,
                       "anchor": {
                         "absolute": 40
@@ -1284,7 +1284,7 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
+                          "type": "stilllife_ftf_bridge:y_above",
                           "add_stone_depth": false,
                           "anchor": {
                             "absolute": 62
@@ -1317,7 +1317,7 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": false,
                       "anchor": {
                         "absolute": 62
@@ -1329,7 +1329,7 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
+                          "type": "stilllife_ftf_bridge:y_above",
                           "add_stone_depth": false,
                           "anchor": {
                             "absolute": 63
@@ -1392,7 +1392,7 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": false,
                       "anchor": {
                         "absolute": 63
@@ -1404,7 +1404,7 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
+                          "type": "stilllife_ftf_bridge:y_above",
                           "add_stone_depth": false,
                           "anchor": {
                             "absolute": 64
@@ -1529,7 +1529,7 @@
                     {
                       "type": "minecraft:condition",
                       "if_true": {
-                        "type": "minecraft:y_above",
+                        "type": "stilllife_ftf_bridge:y_above",
                         "add_stone_depth": false,
                         "anchor": {
                           "absolute": 64
@@ -1575,7 +1575,7 @@
                     {
                       "type": "minecraft:condition",
                       "if_true": {
-                        "type": "minecraft:y_above",
+                        "type": "stilllife_ftf_bridge:y_above",
                         "add_stone_depth": false,
                         "anchor": {
                           "absolute": 72
@@ -1768,7 +1768,7 @@
                     {
                       "type": "minecraft:condition",
                       "if_true": {
-                        "type": "minecraft:y_above",
+                        "type": "stilllife_ftf_bridge:y_above",
                         "add_stone_depth": false,
                         "anchor": {
                           "absolute": 370
@@ -2419,7 +2419,7 @@
               "then_run": {
                 "type": "minecraft:condition",
                 "if_true": {
-                  "type": "minecraft:y_above",
+                  "type": "stilllife_ftf_bridge:y_above",
                   "add_stone_depth": false,
                   "anchor": {
                     "absolute": 40
@@ -2431,7 +2431,7 @@
                   "if_true": {
                     "type": "minecraft:not",
                     "invert": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": false,
                       "anchor": {
                         "absolute": 63
@@ -4451,7 +4451,7 @@
             {
               "type": "minecraft:condition",
               "if_true": {
-                "type": "minecraft:y_above",
+                "type": "stilllife_ftf_bridge:y_above",
                 "add_stone_depth": false,
                 "anchor": {
                   "absolute": 62
@@ -4463,7 +4463,7 @@
                 "if_true": {
                   "type": "minecraft:not",
                   "invert": {
-                    "type": "minecraft:y_above",
+                    "type": "stilllife_ftf_bridge:y_above",
                     "add_stone_depth": false,
                     "anchor": {
                       "absolute": 63
@@ -4621,7 +4621,7 @@
                 "then_run": {
                   "type": "minecraft:condition",
                   "if_true": {
-                    "type": "minecraft:y_above",
+                    "type": "stilllife_ftf_bridge:y_above",
                     "add_stone_depth": true,
                     "anchor": {
                       "absolute": 12
@@ -4662,7 +4662,7 @@
                   "if_true": {
                     "type": "minecraft:not",
                     "invert": {
-                      "type": "minecraft:y_above",
+                      "type": "stilllife_ftf_bridge:y_above",
                       "add_stone_depth": true,
                       "anchor": {
                         "absolute": 15
@@ -4725,7 +4725,7 @@
                         "then_run": {
                           "type": "minecraft:condition",
                           "if_true": {
-                            "type": "minecraft:y_above",
+                            "type": "stilllife_ftf_bridge:y_above",
                             "add_stone_depth": true,
                             "anchor": {
                               "absolute": 72
@@ -6121,7 +6121,7 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
                                                   "absolute": 75
@@ -6133,10 +6133,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 118
+                                                      "absolute": 80
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6152,10 +6152,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 160
+                                                  "absolute": 90
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6164,10 +6164,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 175
+                                                      "absolute": 95
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6183,10 +6183,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 197
+                                                  "absolute": 102
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6195,10 +6195,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 219
+                                                      "absolute": 109
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6214,10 +6214,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 242
+                                                  "absolute": 117
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6226,10 +6226,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 259
+                                                      "absolute": 123
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6245,10 +6245,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 273
+                                                  "absolute": 128
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6257,10 +6257,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 288
+                                                      "absolute": 133
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6276,10 +6276,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 307
+                                                  "absolute": 140
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6288,10 +6288,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 320
+                                                      "absolute": 145
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6375,7 +6375,7 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
                                                   "absolute": 75
@@ -6387,10 +6387,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 118
+                                                      "absolute": 80
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6406,10 +6406,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 160
+                                                  "absolute": 90
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6418,10 +6418,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 175
+                                                      "absolute": 95
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6437,10 +6437,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 197
+                                                  "absolute": 102
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6449,10 +6449,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 219
+                                                      "absolute": 109
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6468,10 +6468,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 242
+                                                  "absolute": 117
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6480,10 +6480,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 259
+                                                      "absolute": 123
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6499,10 +6499,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 273
+                                                  "absolute": 128
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6511,10 +6511,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 288
+                                                      "absolute": 133
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6530,10 +6530,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 307
+                                                  "absolute": 140
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6542,10 +6542,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 320
+                                                      "absolute": 145
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6747,7 +6747,7 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
                                                   "absolute": 75
@@ -6759,10 +6759,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 118
+                                                      "absolute": 80
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6778,10 +6778,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 160
+                                                  "absolute": 90
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6790,10 +6790,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 175
+                                                      "absolute": 95
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6809,10 +6809,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 197
+                                                  "absolute": 102
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6821,10 +6821,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 219
+                                                      "absolute": 109
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6840,10 +6840,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 242
+                                                  "absolute": 117
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6852,10 +6852,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 259
+                                                      "absolute": 123
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6871,10 +6871,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 273
+                                                  "absolute": 128
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6883,10 +6883,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 288
+                                                      "absolute": 133
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6902,10 +6902,10 @@
                                             {
                                               "type": "minecraft:condition",
                                               "if_true": {
-                                                "type": "minecraft:y_above",
+                                                "type": "stilllife_ftf_bridge:y_above",
                                                 "add_stone_depth": true,
                                                 "anchor": {
-                                                  "absolute": 307
+                                                  "absolute": 140
                                                 },
                                                 "surface_depth_multiplier": 1
                                               },
@@ -6914,10 +6914,10 @@
                                                 "if_true": {
                                                   "type": "minecraft:not",
                                                   "invert": {
-                                                    "type": "minecraft:y_above",
+                                                    "type": "stilllife_ftf_bridge:y_above",
                                                     "add_stone_depth": true,
                                                     "anchor": {
-                                                      "absolute": 320
+                                                      "absolute": 145
                                                     },
                                                     "surface_depth_multiplier": 1
                                                   }
@@ -6989,7 +6989,7 @@
                                           {
                                             "type": "minecraft:condition",
                                             "if_true": {
-                                              "type": "minecraft:y_above",
+                                              "type": "stilllife_ftf_bridge:y_above",
                                               "add_stone_depth": true,
                                               "anchor": {
                                                 "absolute": 75
@@ -7001,10 +7001,10 @@
                                               "if_true": {
                                                 "type": "minecraft:not",
                                                 "invert": {
-                                                  "type": "minecraft:y_above",
+                                                  "type": "stilllife_ftf_bridge:y_above",
                                                   "add_stone_depth": true,
                                                   "anchor": {
-                                                    "absolute": 118
+                                                    "absolute": 80
                                                   },
                                                   "surface_depth_multiplier": 1
                                                 }
@@ -7020,10 +7020,10 @@
                                           {
                                             "type": "minecraft:condition",
                                             "if_true": {
-                                              "type": "minecraft:y_above",
+                                              "type": "stilllife_ftf_bridge:y_above",
                                               "add_stone_depth": true,
                                               "anchor": {
-                                                "absolute": 160
+                                                "absolute": 90
                                               },
                                               "surface_depth_multiplier": 1
                                             },
@@ -7032,10 +7032,10 @@
                                               "if_true": {
                                                 "type": "minecraft:not",
                                                 "invert": {
-                                                  "type": "minecraft:y_above",
+                                                  "type": "stilllife_ftf_bridge:y_above",
                                                   "add_stone_depth": true,
                                                   "anchor": {
-                                                    "absolute": 175
+                                                    "absolute": 95
                                                   },
                                                   "surface_depth_multiplier": 1
                                                 }
@@ -7051,10 +7051,10 @@
                                           {
                                             "type": "minecraft:condition",
                                             "if_true": {
-                                              "type": "minecraft:y_above",
+                                              "type": "stilllife_ftf_bridge:y_above",
                                               "add_stone_depth": true,
                                               "anchor": {
-                                                "absolute": 197
+                                                "absolute": 102
                                               },
                                               "surface_depth_multiplier": 1
                                             },
@@ -7063,10 +7063,10 @@
                                               "if_true": {
                                                 "type": "minecraft:not",
                                                 "invert": {
-                                                  "type": "minecraft:y_above",
+                                                  "type": "stilllife_ftf_bridge:y_above",
                                                   "add_stone_depth": true,
                                                   "anchor": {
-                                                    "absolute": 219
+                                                    "absolute": 109
                                                   },
                                                   "surface_depth_multiplier": 1
                                                 }
@@ -7082,10 +7082,10 @@
                                           {
                                             "type": "minecraft:condition",
                                             "if_true": {
-                                              "type": "minecraft:y_above",
+                                              "type": "stilllife_ftf_bridge:y_above",
                                               "add_stone_depth": true,
                                               "anchor": {
-                                                "absolute": 242
+                                                "absolute": 117
                                               },
                                               "surface_depth_multiplier": 1
                                             },
@@ -7094,10 +7094,10 @@
                                               "if_true": {
                                                 "type": "minecraft:not",
                                                 "invert": {
-                                                  "type": "minecraft:y_above",
+                                                  "type": "stilllife_ftf_bridge:y_above",
                                                   "add_stone_depth": true,
                                                   "anchor": {
-                                                    "absolute": 259
+                                                    "absolute": 123
                                                   },
                                                   "surface_depth_multiplier": 1
                                                 }
@@ -7113,10 +7113,10 @@
                                           {
                                             "type": "minecraft:condition",
                                             "if_true": {
-                                              "type": "minecraft:y_above",
+                                              "type": "stilllife_ftf_bridge:y_above",
                                               "add_stone_depth": true,
                                               "anchor": {
-                                                "absolute": 273
+                                                "absolute": 128
                                               },
                                               "surface_depth_multiplier": 1
                                             },
@@ -7125,10 +7125,10 @@
                                               "if_true": {
                                                 "type": "minecraft:not",
                                                 "invert": {
-                                                  "type": "minecraft:y_above",
+                                                  "type": "stilllife_ftf_bridge:y_above",
                                                   "add_stone_depth": true,
                                                   "anchor": {
-                                                    "absolute": 288
+                                                    "absolute": 133
                                                   },
                                                   "surface_depth_multiplier": 1
                                                 }
@@ -7144,10 +7144,10 @@
                                           {
                                             "type": "minecraft:condition",
                                             "if_true": {
-                                              "type": "minecraft:y_above",
+                                              "type": "stilllife_ftf_bridge:y_above",
                                               "add_stone_depth": true,
                                               "anchor": {
-                                                "absolute": 307
+                                                "absolute": 140
                                               },
                                               "surface_depth_multiplier": 1
                                             },
@@ -7156,10 +7156,10 @@
                                               "if_true": {
                                                 "type": "minecraft:not",
                                                 "invert": {
-                                                  "type": "minecraft:y_above",
+                                                  "type": "stilllife_ftf_bridge:y_above",
                                                   "add_stone_depth": true,
                                                   "anchor": {
-                                                    "absolute": 320
+                                                    "absolute": 145
                                                   },
                                                   "surface_depth_multiplier": 1
                                                 }

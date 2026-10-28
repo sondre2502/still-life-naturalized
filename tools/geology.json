@@ -78,7 +78,7 @@
       "^tundra_", "^wooded_boreal_", "^wooded_tundra$"]}
   ],
   "band_remap": {
-    "_note": "0.7.0: Still Life's six band heights (y 75-145) were made for Lithosphere terrain; FreeTerraForged's is taller, so the bands are moved to the FTF height of the same part of the landscape. from/to = the y_litho/y_ftf control points of config/stilllife_ftf_bridge.properties (LargeRidgesHighDetail calibration); keep them in step if you recalibrate the bridge. enabled false = Still Life's heights.",
+    "_note": "0.7.0: Still Life's six band heights (y 75-145) were made for Lithosphere terrain; FreeTerraForged's is taller, so the bands are moved to the FTF height of the same part of the landscape. from/to = the y_litho/y_ftf control points of config/stilllife_ftf_bridge.properties (LargeRidgesHighDetail calibration). enabled false = Still Life's heights. 1.1.0: the FTF edition no longer uses this; it sets bridge_heights (tools/editions.json), so bridge 2.1 moves the bands per world, for any preset.",
     "enabled": true,
     "from": [63, 76, 80, 90, 112, 142, 172, 201, 223, 256, 292, 349],
     "to": [63, 76, 118, 160, 228, 313, 385, 431, 462, 510, 557, 649]

@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import (PACK_NAMESPACE, SL_TREES, BlockReport, Jar, dump_json, edition_cfg, edition_paths, geology_cfg, write_text)  # noqa: E402
+import bridge  # noqa: E402
 import companions  # noqa: E402
 import extras  # noqa: E402
 import fallen  # noqa: E402
@@ -273,6 +274,14 @@ def finish_ground_lists(args):
         print(f"ground lists: {sum(changed.values())} block lists in {len(changed)} files got {sorted({e for v in extras.values() for e in v})}")
 
 
+def bridge_heights(args):
+    """Last pass over the written pack (editions with geology.bridge_heights): Still Life's absolute height ranges in every generated placed
+    feature become stilllife_ftf_bridge:height_range, so they follow the world's preset like the rest of Still Life (tools/bridge.py)."""
+    if geology_cfg(args.geology_config, args.edition_cfg).get("bridge_heights", False):
+        files, n = bridge.convert_placed_features(Path(args.pack_dir))
+        print(f"bridge heights: {n} height ranges in {files} placed features use stilllife_ftf_bridge:height_range")
+
+
 def stage_vegetation(args, reports_dir: Path, write: bool):
     cfg, data, features, sets, missing, unknown, groups, sl_biomes, patch_cf, patch_pf = build_veg(args)
     md = reports.vegetation_report(features, cfg, sets, missing, unknown, sl_biomes, groups, data, Path(args.still_life).name, Path(args.ns).name)
@@ -285,6 +294,7 @@ def stage_vegetation(args, reports_dir: Path, write: bool):
             n = write_veg_pack(groups, sets, patch_cf, patch_pf, Path(args.pack_dir))
             print(f"wrote {n} vegetation files into {args.pack_dir}")
             finish_ground_lists(args)
+            bridge_heights(args)
         else:
             write_veg_pack(OrderedDict(), sets, {}, {}, Path(args.pack_dir))  # wipes the generated vegetation files, writes none
             print("vegetation disabled in tools/vegetation.json (\"enabled\": false): removed generated vegetation files, wrote none")
@@ -306,6 +316,7 @@ def stage_trees(args, reports_dir: Path, write: bool):
         print(f"wrote {n} files into {args.pack_dir}")
         stage_geology(args, reports_dir, True)      # data/still_life was just wiped; restore the geology overrides that live in it
         stage_swaps(args, reports_dir)              # then the plant swaps on top of both, then the ground-list pass
+        bridge_heights(args)
         write_text(Path(args.pack_dir) / "pack.mcmeta", dump_json(OrderedDict(pack=OrderedDict(
             pack_format=48,
             description=f"Still Life: Naturalized ({args.edition_cfg['title']}) - generated tree overrides, plant swaps, vegetation biome "

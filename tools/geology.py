@@ -19,6 +19,7 @@ import re
 from collections import OrderedDict
 from dataclasses import dataclass, field
 
+import bridge
 from common import BlockReport, Jar
 
 NOISE_SETTINGS = "data/minecraft/worldgen/noise_settings/overworld.json"
@@ -138,6 +139,7 @@ class GeologyPlan:
     palettes: dict = field(default_factory=dict)
     bands: list = field(default_factory=list)                                    # (low, high) surface y of the six bands, as generated
     bands_original: list = field(default_factory=list)                           # the same in Still Life's rule (Lithosphere heights)
+    bridged_anchors: int = 0                                                     # Still Life y_above conditions handed to the bridge
     flint: dict = field(default_factory=dict)
     sandy_biomes: list = field(default_factory=list)
     sandy_nodes: int = 0
@@ -247,6 +249,11 @@ def transform_noise_settings(ns_json: dict, cfg: dict, sl_biomes: list[str], pla
     j = copy.deepcopy(ns_json)
     rule = j["surface_rule"]
     noise = cfg["sedimentary_noise"]
+    bridged = cfg.get("bridge_heights", False)
+    if bridged:
+        # Still Life's own heights (bands, snow caps, beach and riverbed levels) resolve per world through the bridge's height curve; the
+        # rules added below keep their own types (flint lines are rock layering in absolute blocks)
+        plan.bridged_anchors = bridge.convert_surface_rule(rule)
 
     # 1. the sedimentary terracotta region: noise_threshold(sedimentary, -10 .. 0.1)
     seds = _find(rule, lambda n: n.get("type") == "minecraft:condition"
@@ -265,12 +272,12 @@ def transform_noise_settings(ns_json: dict, cfg: dict, sl_biomes: list[str], pla
             a = el["if_true"]
             inner = el["then_run"]
             nb = inner["if_true"]
-            assert a["type"] == "minecraft:y_above" and nb["type"] == "minecraft:not" and inner["then_run"]["result_state"]["Name"] == "minecraft:orange_terracotta"
+            assert bridge.is_y_above(a) and nb["type"] == "minecraft:not" and inner["then_run"]["result_state"]["Name"] == "minecraft:orange_terracotta"
         except (KeyError, AssertionError):
             raise SystemExit("Still Life surface rule changed: unexpected band structure in the sedimentary region")
         band_conds.append((a, nb))
     plan.bands_original = [(a["anchor"]["absolute"], nb["invert"]["anchor"]["absolute"]) for a, nb in band_conds]
-    if cfg.get("band_remap", {}).get("enabled", False):
+    if cfg.get("band_remap", {}).get("enabled", False) and not bridged:
         band_conds = _remap_band_conds(band_conds, cfg["band_remap"])
     plan.bands = [(a["anchor"]["absolute"], nb["invert"]["anchor"]["absolute"]) for a, nb in band_conds]
 
@@ -327,8 +334,8 @@ def transform_noise_settings(ns_json: dict, cfg: dict, sl_biomes: list[str], pla
         inner = _cond(OrderedDict(type="minecraft:steep"), inner)
     if ch.get("min_surface_y") is not None:
         # the column's surface (block y + stone depth above) is at least this high: raised ground in a beach biome = a headland / cliff
-        inner = _cond(OrderedDict(type="minecraft:y_above", add_stone_depth=True, anchor=OrderedDict(absolute=int(ch["min_surface_y"])),
-                                  surface_depth_multiplier=0), inner)
+        # a Lithosphere-scale height like Still Life's beaches, so with the bridge it follows the world's terrain too
+        inner = _cond(bridge.y_above(int(ch["min_surface_y"]), True, 0, bridged), inner)
     inner = _cond(_noise("still_life:intrusion", -10.0, float(ch["intrusion_max"])), inner)
     geo[0]["then_run"]["sequence"].insert(0, _cond(_biome(chalk_ids), inner))
     plan.chalk_biomes = chalk_ids

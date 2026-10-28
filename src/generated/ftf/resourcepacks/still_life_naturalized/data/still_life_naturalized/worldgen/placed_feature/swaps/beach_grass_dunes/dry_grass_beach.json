@@ -13,15 +13,12 @@
       "heightmap": "WORLD_SURFACE_WG"
     },
     {
-      "type": "minecraft:height_range",
-      "height": {
-        "type": "minecraft:uniform",
-        "max_inclusive": {
-          "absolute": 68
-        },
-        "min_inclusive": {
-          "above_bottom": 65
-        }
+      "type": "stilllife_ftf_bridge:height_range",
+      "min_inclusive": {
+        "above_bottom": 65
+      },
+      "max_inclusive": {
+        "absolute": 68
       }
     },
     {
