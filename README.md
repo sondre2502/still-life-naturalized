@@ -2,22 +2,20 @@
 
 Still Life's terrain and biomes, grown with Nature's Spirit wood, leaves, plants and stone. None of Nature's Spirit's own biomes are added. NeoForge 1.21.1.
 
-![Still Life tree shapes with Nature's Spirit leaves](docs/img/maple_aspen_autumn.png)
-
 ## The mods
 
-- **Still Life**: world generator with realistic terrain, biomes and tree shapes, built from vanilla blocks.
-- **Nature's Spirit**: adds new wood, leaves, plants and stone, plus its own biomes.
-- **VanillaBackport**: supplies the poplar wood.
-- **Lithosphere**: terrain the Lithosphere version of Still Life runs on (with Lithostitched).
-- **FreeTerraForged**: terrain the FTF version of Still Life runs on, joined by the Still Life x FTF bridge (Lifeforged).
+- **Still Life**: by Jayzet. A worldgen datapack that replaces the Overworld with realistic terrain, biomes and trees, using vanilla blocks.
+- **Lithosphere**: by Jayzet. A worldgen datapack for more cinematic terrain. The Lithosphere version is for regular Still Life played with Lithosphere.
+- **Still Life FTF edition + bridge**: an unofficial Still Life edition for FreeTerraForged terrain, with the Still Life x FTF bridge placing its biomes on that terrain.
+- **Nature's Spirit**: by Team Hibiscus. Adds a lot of new wood, leaves, plants and stone, and its own biomes.
+- **VanillaBackport**: by BlackGear. Backports newer vanilla content; the poplars come from here.
 
 ## How it works
 
-- Still Life decides the world: terrain, biomes and where trees and plants go.
-- This mod swaps the blocks in Still Life's own trees, plants and rock for Nature's Spirit ones that fit the biome, and adds a few plants, fallen logs and ores in patches.
-- Nature's Spirit's own biomes are kept out, so it only provides blocks.
-- No new blocks or items of its own; it's all worldgen data loaded on top of Still Life.
+- Still Life still makes the world: terrain, biomes, and where every tree and plant goes.
+- Naturalized rewrites Still Life's own tree, plant and rock features to use Nature's Spirit (and VanillaBackport) blocks that fit each biome, and adds a few patches of plants, fallen logs and ores.
+- Nature's Spirit's own biomes are kept out of the world, so it only supplies the blocks.
+- Naturalized adds no blocks or items itself; it's worldgen data loaded on top of Still Life.
 
 ## What it does
 
