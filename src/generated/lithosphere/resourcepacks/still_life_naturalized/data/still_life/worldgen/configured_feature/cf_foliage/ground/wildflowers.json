@@ -1,0 +1,224 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 484815915,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.025,
+            "threshold": 0.3432,
+            "high_chance": 0.95,
+            "default_state": {
+              "Name": "minecraft:wildflowers",
+              "Properties": {
+                "facing": "north",
+                "flower_amount": "1"
+              }
+            },
+            "low_states": [
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "north",
+                  "flower_amount": "1"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "east",
+                  "flower_amount": "1"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "south",
+                  "flower_amount": "1"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "west",
+                  "flower_amount": "1"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "north",
+                  "flower_amount": "2"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "east",
+                  "flower_amount": "2"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "south",
+                  "flower_amount": "2"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "west",
+                  "flower_amount": "2"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "north",
+                  "flower_amount": "3"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "east",
+                  "flower_amount": "3"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "south",
+                  "flower_amount": "3"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "west",
+                  "flower_amount": "3"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "north",
+                  "flower_amount": "4"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "east",
+                  "flower_amount": "4"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "south",
+                  "flower_amount": "4"
+                }
+              },
+              {
+                "Name": "minecraft:wildflowers",
+                "Properties": {
+                  "facing": "west",
+                  "flower_amount": "4"
+                }
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              },
+              {
+                "Name": "natures_spirit:purple_wildflower"
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air"
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:grass_block"
+                ],
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tries": 70,
+    "xz_spread": 4,
+    "y_spread": 3
+  }
+}

@@ -6,10 +6,144 @@
         "type": "minecraft:simple_block",
         "config": {
           "to_place": {
-            "type": "minecraft:simple_state_provider",
-            "state": {
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 3562252237,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.025,
+            "threshold": 0.2099,
+            "high_chance": 0.95,
+            "default_state": {
               "Name": "minecraft:poppy"
-            }
+            },
+            "low_states": [
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              },
+              {
+                "Name": "minecraft:poppy"
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:carnation"
+              },
+              {
+                "Name": "natures_spirit:snapdragon"
+              },
+              {
+                "Name": "natures_spirit:snapdragon"
+              },
+              {
+                "Name": "natures_spirit:snapdragon"
+              },
+              {
+                "Name": "natures_spirit:snapdragon"
+              },
+              {
+                "Name": "natures_spirit:snapdragon"
+              },
+              {
+                "Name": "natures_spirit:snapdragon"
+              },
+              {
+                "Name": "natures_spirit:snapdragon"
+              }
+            ]
           }
         }
       },

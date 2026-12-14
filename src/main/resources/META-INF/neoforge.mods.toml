@@ -7,7 +7,7 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "Still Life: Naturalized"
 authors = "Sondre"
-description = '''Brings Nature's Spirit into Still Life (<% if (edition == 'ftf') { %>FreeTerraForged<% } else { %>Lithosphere<% } %> edition) without its biomes. Still Life's own trees, shapes and biomes stay, but grow Nature's Spirit wood, leaves and plants where they fit: fir, redwood, aspen, larch, cypress, olive, willow, wisteria and more, matching fallen logs, river banks, swapped-in flowers and grasses that grow in natural patches, and Nature's Spirit stone in place of the terracotta. Do not use with Lithostitched or TerraBlender.'''
+description = '''Still Life's biomes and tree shapes, built with Nature's Spirit wood, leaves and plants (<% if (edition == 'ftf') { %>FreeTerraForged<% } else { %>Lithosphere<% } %> edition).'''
 
 [[dependencies."${mod_id}"]]
 modId = "neoforge"
@@ -23,7 +23,7 @@ versionRange = "[1.21,1.21.1]"
 ordering = "NONE"
 side = "BOTH"
 
-# 2.3.0+ only adds its biomes when TerraBlender or Lithostitched is installed, so the stock jar works as a block library
+# blocks only; its biomes stay off without TerraBlender, and with Lithostitched through LithostitchedGuard
 [[dependencies."${mod_id}"]]
 modId = "natures_spirit"
 type = "required"
@@ -31,7 +31,6 @@ versionRange = "[2.3.2,)"
 ordering = "AFTER"
 side = "BOTH"
 
-# poplar wood, shelf mushrooms and the dry grass Still Life uses come from VanillaBackport 1.2
 [[dependencies."${mod_id}"]]
 modId = "vanillabackport"
 type = "required"
@@ -42,28 +41,26 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "mr_still_life"
 type = "required"
-versionRange = "[0.3,)"
+versionRange = "<% if (edition == 'ftf') { %>[0.3.6-ftf,)<% } else { %>[0.3,)<% } %>"
 ordering = "AFTER"
 side = "BOTH"
 
-<% if (edition == 'ftf') { %># FreeTerraForged edition: carries a copy of the FTF edition of Still Life's noise settings (in mod_data, under FTF's preset)
-[[dependencies."${mod_id}"]]
+<% if (edition == 'ftf') { %>[[dependencies."${mod_id}"]]
 modId = "freeterraforged"
 type = "required"
-versionRange = "[1.0.0014,)"
+versionRange = "[1.0.0027,)"
 ordering = "AFTER"
 side = "BOTH"
 
-# Still Life's heights in the noise settings and features are written with the bridge's datapack types (stilllife_ftf_bridge:y_above,
-# stilllife_ftf_bridge:height_range), which resolve them through each world's measured height curve
+# 1.3.0 is generated from the Lifeforged Still Life FTF edition 0.3.6-ftf, made for the Lifeforged bridge 5.x
+# (https://github.com/jhurdme/lifeforged); older bridges belong to the 0.3-ftf setup (use Naturalized 1.2.x there)
 [[dependencies."${mod_id}"]]
 modId = "stilllife_ftf_bridge"
-type = "required"
-versionRange = "[2.1.0,)"
+type = "optional"
+versionRange = "[5.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
-<% } else { %># Lithosphere edition: carries a copy of the Lithosphere edition of Still Life's noise settings, which uses Lithosphere's density functions
-[[dependencies."${mod_id}"]]
+<% } else { %>[[dependencies."${mod_id}"]]
 modId = "mr_lithosphere"
 type = "required"
 versionRange = "[1.8,)"
@@ -73,7 +70,7 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "freeterraforged"
 type = "incompatible"
-reason = "This is the Lithosphere edition of Still Life: Naturalized. With FreeTerraForged, use the -ftf jar instead."
+reason = "This is the Lithosphere edition. Use the -ftf jar with FreeTerraForged."
 versionRange = "*"
 ordering = "NONE"
 side = "BOTH"
@@ -81,15 +78,10 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "terrablender"
 type = "discouraged"
-reason = "Nature's Spirit adds its own biomes when TerraBlender is installed; they do not belong in a Still Life world."
+reason = "Nature's Spirit adds its own biomes when TerraBlender is installed."
 versionRange = "*"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies."${mod_id}"]]
-modId = "lithostitched"
-type = "discouraged"
-reason = "Nature's Spirit adds its own biomes when Lithostitched is installed; they do not belong in a Still Life world."
-versionRange = "*"
-ordering = "NONE"
-side = "BOTH"
+# Lithostitched (required by Lithosphere 1.9+) is fine: LithostitchedGuard removes Nature's Spirit's biome, region and surface-rule
+# listeners from it before any world loads.

@@ -1,10 +1,12 @@
-"""Extras (0.10.0): riverbank plants and trees placed by distance to water, and fallen poplar logs.
+"""Extras (0.10.0): riverbank plants and trees placed by distance to water; red tundra patches and chert ores (1.2.0).
 
 Still Life's river banks are mostly bare dirt and gravel. These features add to the river biomes only, and only where the water is at a
 given distance: bank plants (sedge, with stands of cattails and tall sedge) within a few blocks of the water and in the shallow water at
 the edge, Nature's Spirit's river flowers further back, and now and then a willow, black poplar or balsam poplar (Still Life shapes, see
 tools/mapping.json). Plants choose their block from a smooth noise, so each kind grows in its own drifts, and how many patches a chunk gets
-follows a large-scale noise, so some stretches of river are lush and others nearly bare. Config: tools/extras.json.
+follows a large-scale noise, so some stretches of river are lush and others nearly bare. Red tundra: small red moss patches with Nature's
+Spirit's own tundra plants on them. Chert ores: a twin of every vanilla ore feature a Still Life biome runs that only replaces chert (the
+terracotta strata it replaces had no ores). Config: tools/extras.json.
 """
 from __future__ import annotations
 
@@ -170,6 +172,49 @@ def plan_extras(sl: Jar, cfg: dict, report: BlockReport | None, known_features: 
             OrderedDict(type="minecraft:would_survive", state=OrderedDict(Name="minecraft:oak_sapling", Properties=OrderedDict(stage="0"))),
             water_near(lo, hi)]))]
         add(e["id"], cf, _placed(f"{ns}:extras/{e['id']}", count=e["count"], extra=checks), e["sets"], f"{e['count']} tries per chunk", e["why"])
+
+    rt = cfg.get("red_tundra")
+    if rt:
+        on_grass = OrderedDict(type="minecraft:all_of", predicates=[
+            OrderedDict(type="minecraft:matching_blocks", blocks="minecraft:grass_block"),
+            OrderedDict(type="minecraft:matching_blocks", blocks="minecraft:air", offset=[0, 1, 0])])
+        moss = _patch(OrderedDict(type="minecraft:simple_state_provider", state=_state("natures_spirit:red_moss_block", report)),
+                      rt["patch"], on_grass)
+        plan.files[f"{ns}/worldgen/configured_feature/extras/red_tundra_moss.json"] = moss
+        plan.files[f"{ns}/worldgen/placed_feature/extras/red_tundra_moss.json"] = _placed(f"{ns}:extras/red_tundra_moss", density=rt["density"])
+        # rt['plants'] is a Nature's Spirit placed feature (not in known_features, which covers this pack and Still Life)
+        # one modifier for both, so the plants are placed after the moss they need
+        biomes = sorted({f"still_life:{b}" for s_ in rt["sets"] for b in sets[s_]})
+        plan.files[f"{ns}/neoforge/biome_modifier/extras/red_tundra.json"] = OrderedDict(
+            type="neoforge:add_features", biomes=biomes, features=[f"{ns}:extras/red_tundra_moss", rt["plants"]], step=STEP)
+        plan.rows.append(("red_tundra", biomes, f"{rt['density'][0]}-{rt['density'][1]} patches per chunk", "red moss patches with tundra plants"))
+
+    co = cfg.get("chert_ores")
+    if co:
+        rock = _state(co["rock"], report)["Name"]
+        users: dict = {}
+        for n in sl.names(prefix="data/still_life/worldgen/biome/", suffix=".json"):
+            feats = sl.read_json(n).get("features", [])
+            for o in (feats[6] if len(feats) > 6 else []):
+                if o in co["ores"]:
+                    users.setdefault(o, []).append("still_life:" + n[len("data/still_life/worldgen/biome/"):-5])
+        for vid, o in co["ores"].items():
+            if vid not in users:
+                continue
+            short = vid.split(":", 1)[1]
+            kind, lo, hi = o["height"]
+            height = OrderedDict(type=f"minecraft:{kind}", min_inclusive=lo, max_inclusive=hi)
+            plan.files[f"{ns}/worldgen/configured_feature/extras/chert/{short}.json"] = OrderedDict(type="minecraft:ore", config=OrderedDict(
+                size=o["size"], discard_chance_on_air_exposure=o["discard"], targets=[OrderedDict(
+                    target=OrderedDict(predicate_type="minecraft:block_match", block=rock), state=_state(o["ore"], report))]))
+            plan.files[f"{ns}/worldgen/placed_feature/extras/chert/{short}.json"] = OrderedDict(
+                feature=f"{ns}:extras/chert/{short}", placement=[
+                    OrderedDict(type="minecraft:count", count=o["count"]), OrderedDict(type="minecraft:in_square"),
+                    OrderedDict(type="minecraft:height_range", height=height), OrderedDict(type="minecraft:biome")])
+            biomes = sorted(users[vid])
+            plan.files[f"{ns}/neoforge/biome_modifier/extras/chert/{short}.json"] = OrderedDict(
+                type="neoforge:add_features", biomes=biomes, features=[f"{ns}:extras/chert/{short}"], step="underground_ores")
+            plan.rows.append((f"chert/{short}", biomes, f"{o['count']} tries per chunk", f"{o['ore']} in chert, like {vid}"))
 
     for e in cfg.get("fallen_poplar", []):
         # on dry, plantable ground only (without it the log also lands on the water surface)

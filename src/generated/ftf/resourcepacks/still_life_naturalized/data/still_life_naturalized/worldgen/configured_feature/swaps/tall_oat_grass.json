@@ -7,7 +7,7 @@
         "config": {
           "to_place": {
             "type": "minecraft:noise_threshold_provider",
-            "seed": 3578729783,
+            "seed": 1237012800,
             "noise": {
               "firstOctave": 0,
               "amplitudes": [
@@ -15,7 +15,7 @@
               ]
             },
             "scale": 0.045,
-            "threshold": 0.3109,
+            "threshold": 0.2023,
             "high_chance": 0.8,
             "default_state": {
               "Name": "minecraft:tall_grass",
@@ -143,6 +143,12 @@
                 "Properties": {
                   "half": "lower"
                 }
+              },
+              {
+                "Name": "natures_spirit:tall_melic_grass",
+                "Properties": {
+                  "half": "lower"
+                }
               }
             ],
             "high_states": [
@@ -219,49 +225,49 @@
                 }
               },
               {
-                "Name": "natures_spirit:tall_oat_grass",
+                "Name": "natures_spirit:tall_melic_grass",
                 "Properties": {
                   "half": "lower"
                 }
               },
               {
-                "Name": "natures_spirit:tall_oat_grass",
+                "Name": "natures_spirit:tall_melic_grass",
                 "Properties": {
                   "half": "lower"
                 }
               },
               {
-                "Name": "natures_spirit:tall_oat_grass",
+                "Name": "natures_spirit:tall_melic_grass",
                 "Properties": {
                   "half": "lower"
                 }
               },
               {
-                "Name": "natures_spirit:tall_oat_grass",
+                "Name": "natures_spirit:tall_melic_grass",
                 "Properties": {
                   "half": "lower"
                 }
               },
               {
-                "Name": "natures_spirit:tall_oat_grass",
+                "Name": "natures_spirit:tall_melic_grass",
                 "Properties": {
                   "half": "lower"
                 }
               },
               {
-                "Name": "natures_spirit:tall_oat_grass",
+                "Name": "natures_spirit:tall_melic_grass",
                 "Properties": {
                   "half": "lower"
                 }
               },
               {
-                "Name": "natures_spirit:tall_oat_grass",
+                "Name": "natures_spirit:tall_melic_grass",
                 "Properties": {
                   "half": "lower"
                 }
               },
               {
-                "Name": "natures_spirit:tall_oat_grass",
+                "Name": "natures_spirit:tall_melic_grass",
                 "Properties": {
                   "half": "lower"
                 }

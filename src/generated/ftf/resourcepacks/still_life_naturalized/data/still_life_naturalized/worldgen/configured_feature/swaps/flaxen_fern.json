@@ -15,7 +15,7 @@
               ]
             },
             "scale": 0.045,
-            "threshold": 0.3109,
+            "threshold": 0.2953,
             "high_chance": 0.8,
             "default_state": {
               "Name": "minecraft:fern"
@@ -80,6 +80,9 @@
               },
               {
                 "Name": "natures_spirit:flaxen_fern"
+              },
+              {
+                "Name": "natures_spirit:large_flaxen_fern"
               }
             ],
             "high_states": [
@@ -129,19 +132,19 @@
                 "Name": "natures_spirit:flaxen_fern"
               },
               {
-                "Name": "natures_spirit:flaxen_fern"
+                "Name": "natures_spirit:large_flaxen_fern"
               },
               {
-                "Name": "natures_spirit:flaxen_fern"
+                "Name": "natures_spirit:large_flaxen_fern"
               },
               {
-                "Name": "natures_spirit:flaxen_fern"
+                "Name": "natures_spirit:large_flaxen_fern"
               },
               {
-                "Name": "natures_spirit:flaxen_fern"
+                "Name": "natures_spirit:large_flaxen_fern"
               },
               {
-                "Name": "natures_spirit:flaxen_fern"
+                "Name": "natures_spirit:large_flaxen_fern"
               }
             ]
           }

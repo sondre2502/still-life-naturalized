@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "still_life_naturalized:fallen/fallen_stripped_spruce_log/pine",
+        "placement": []
+      },
+      {
+        "feature": "still_life_naturalized:fallen/fallen_stripped_spruce_log/sugi",
+        "placement": []
+      }
+    ]
+  }
+}

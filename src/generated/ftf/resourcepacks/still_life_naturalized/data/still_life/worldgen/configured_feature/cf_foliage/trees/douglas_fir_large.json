@@ -10,7 +10,7 @@
               {
                 "type": "natures_spirit:polypore_decorator",
                 "chance": 0.04,
-                "big_probability": 0.3,
+                "big_probability": 0.0,
                 "small_probability": 0.2,
                 "block_provider": {
                   "type": "minecraft:simple_state_provider",
@@ -99,7 +99,7 @@
               {
                 "type": "natures_spirit:polypore_decorator",
                 "chance": 0.04,
-                "big_probability": 0.3,
+                "big_probability": 0.0,
                 "small_probability": 0.2,
                 "block_provider": {
                   "type": "minecraft:simple_state_provider",
@@ -188,7 +188,7 @@
               {
                 "type": "natures_spirit:polypore_decorator",
                 "chance": 0.04,
-                "big_probability": 0.3,
+                "big_probability": 0.0,
                 "small_probability": 0.2,
                 "block_provider": {
                   "type": "minecraft:simple_state_provider",

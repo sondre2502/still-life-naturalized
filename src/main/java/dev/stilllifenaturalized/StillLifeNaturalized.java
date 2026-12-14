@@ -7,6 +7,7 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
@@ -22,6 +23,8 @@ public class StillLifeNaturalized {
     public StillLifeNaturalized(IEventBus modEventBus) {
         modEventBus.addListener(this::addPackFinders);
         modEventBus.addListener(this::gatherData); // only fires in `gradlew runData`
+        // after every mod's common setup (Nature's Spirit registers its Lithostitched listeners there), before any world loads
+        modEventBus.addListener((FMLLoadCompleteEvent event) -> event.enqueueWork(LithostitchedGuard::stripNaturesSpirit));
     }
 
     private void addPackFinders(AddPackFindersEvent event) {

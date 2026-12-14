@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:aspen_taiga",
+    "still_life:coniferous_woodlands"
+  ],
+  "features": [
+    "still_life:pf_foliage/trees/fallen/fallen_stripped_spruce_log"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

@@ -17,15 +17,6 @@
       "heightmap": "OCEAN_FLOOR"
     },
     {
-      "type": "stilllife_ftf_bridge:height_range",
-      "min_inclusive": {
-        "absolute": 60
-      },
-      "max_inclusive": {
-        "absolute": 62
-      }
-    },
-    {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:all_of",

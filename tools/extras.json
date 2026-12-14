@@ -9,6 +9,7 @@
   ],
   "enabled": true,
   "biome_sets": {
+    "tundra_open": ["barren_tundra", "lush_tundra", "wooded_tundra", "alpine_tundra", "boreal_alpine_tundra"],
     "rivers_mild": [
       "temperate_river",
       "warm_temperate_river",
@@ -136,7 +137,7 @@
       "sets": [
         "rivers_temperate"
       ],
-      "count": 10,
+      "count": 5,
       "trees": [
         "still_life:cf_foliage/trees/willow",
         "still_life_naturalized:scoped/black_poplar/oak"
@@ -148,7 +149,7 @@
       "sets": [
         "rivers_warm"
       ],
-      "count": 6,
+      "count": 3,
       "trees": [
         "still_life:cf_foliage/trees/willow",
         "still_life_naturalized:scoped/black_poplar/oak"
@@ -160,7 +161,7 @@
       "sets": [
         "rivers_steppe"
       ],
-      "count": 10,
+      "count": 4,
       "trees": [
         "still_life_naturalized:scoped/black_poplar/oak"
       ],
@@ -171,7 +172,7 @@
       "sets": [
         "rivers_boreal"
       ],
-      "count": 6,
+      "count": 3,
       "trees": [
         "still_life_naturalized:scoped/balsam_poplar/birch_large"
       ],
@@ -193,5 +194,29 @@
     "scale": 0.04,
     "threshold": 0.15,
     "high_chance": 0.85
+  }
+  ,"red_tundra": {
+    "_note": "1.2.0: Nature's Spirit's red tundra look in small patches: a few red moss block patches replace the grass, and Nature's Spirit's own tundra plant patch (bitter sprouts, bearberries) grows on them. Not on snowy or frozen tundra.",
+    "sets": ["tundra_open"],
+    "density": [0, 2],
+    "patch": {"tries": 80, "xz_spread": 5, "y_spread": 1},
+    "plants": "natures_spirit:patch_tundra_red_vegetation"
+  },
+  "chert_ores": {
+    "_note": "1.2.0: Still Life's terracotta strata had no ores, and neither does the chert that replaces them. Nature's Spirit has chert ores, so every vanilla ore feature a Still Life biome runs gets a twin that only replaces chert, with vanilla's vein size, count and heights. Kaolin and travertine (soft sediments) stay without ores.",
+    "rock": "natures_spirit:chert",
+    "ores": {
+      "minecraft:ore_coal_upper":   {"ore": "natures_spirit:chert_coal_ore", "size": 17, "discard": 0.0, "count": 30, "height": ["uniform", {"absolute": 136}, {"below_top": 0}]},
+      "minecraft:ore_coal_lower":   {"ore": "natures_spirit:chert_coal_ore", "size": 17, "discard": 0.5, "count": 20, "height": ["trapezoid", {"absolute": 0}, {"absolute": 192}]},
+      "minecraft:ore_iron_upper":   {"ore": "natures_spirit:chert_iron_ore", "size": 9, "discard": 0.0, "count": 90, "height": ["trapezoid", {"absolute": 80}, {"absolute": 384}]},
+      "minecraft:ore_iron_middle":  {"ore": "natures_spirit:chert_iron_ore", "size": 9, "discard": 0.0, "count": 10, "height": ["trapezoid", {"absolute": -24}, {"absolute": 56}]},
+      "minecraft:ore_iron_small":   {"ore": "natures_spirit:chert_iron_ore", "size": 4, "discard": 0.0, "count": 10, "height": ["uniform", {"above_bottom": 0}, {"absolute": 72}]},
+      "minecraft:ore_copper":       {"ore": "natures_spirit:chert_copper_ore", "size": 10, "discard": 0.0, "count": 16, "height": ["trapezoid", {"absolute": -16}, {"absolute": 112}]},
+      "minecraft:ore_gold":         {"ore": "natures_spirit:chert_gold_ore", "size": 9, "discard": 0.5, "count": 4, "height": ["trapezoid", {"absolute": -64}, {"absolute": 32}]},
+      "minecraft:ore_gold_extra":   {"ore": "natures_spirit:chert_gold_ore", "size": 9, "discard": 0.0, "count": 50, "height": ["uniform", {"absolute": 32}, {"absolute": 256}]},
+      "minecraft:ore_lapis":        {"ore": "natures_spirit:chert_lapis_ore", "size": 7, "discard": 0.0, "count": 2, "height": ["trapezoid", {"absolute": -32}, {"absolute": 32}]},
+      "minecraft:ore_lapis_buried": {"ore": "natures_spirit:chert_lapis_ore", "size": 7, "discard": 1.0, "count": 4, "height": ["uniform", {"above_bottom": 0}, {"absolute": 64}]},
+      "minecraft:ore_emerald":      {"ore": "natures_spirit:chert_emerald_ore", "size": 3, "discard": 0.0, "count": 100, "height": ["trapezoid", {"absolute": -16}, {"absolute": 480}]}
+    }
   }
 }

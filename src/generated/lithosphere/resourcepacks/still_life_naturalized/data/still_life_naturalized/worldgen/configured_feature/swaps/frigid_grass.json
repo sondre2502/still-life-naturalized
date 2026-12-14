@@ -15,7 +15,7 @@
               ]
             },
             "scale": 0.045,
-            "threshold": 0.1907,
+            "threshold": 0.185,
             "high_chance": 0.8,
             "default_state": {
               "Name": "minecraft:short_grass"
@@ -82,6 +82,9 @@
                 "Name": "natures_spirit:frigid_grass"
               },
               {
+                "Name": "natures_spirit:tall_frigid_grass"
+              },
+              {
                 "Name": "natures_spirit:red_bitter_sprouts"
               },
               {
@@ -138,10 +141,10 @@
                 "Name": "natures_spirit:frigid_grass"
               },
               {
-                "Name": "natures_spirit:frigid_grass"
+                "Name": "natures_spirit:tall_frigid_grass"
               },
               {
-                "Name": "natures_spirit:frigid_grass"
+                "Name": "natures_spirit:tall_frigid_grass"
               },
               {
                 "Name": "natures_spirit:red_bitter_sprouts"

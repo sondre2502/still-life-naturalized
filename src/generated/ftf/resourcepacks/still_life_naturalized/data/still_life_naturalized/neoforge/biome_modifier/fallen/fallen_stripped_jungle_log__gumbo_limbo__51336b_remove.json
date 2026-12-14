@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:tropical_thorn_clearings",
+    "still_life:tropical_thorn_forest"
+  ],
+  "features": [
+    "still_life:pf_foliage/trees/fallen/fallen_stripped_jungle_log"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

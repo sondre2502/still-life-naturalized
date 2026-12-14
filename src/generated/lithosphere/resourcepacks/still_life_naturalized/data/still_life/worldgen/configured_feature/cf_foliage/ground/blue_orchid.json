@@ -1,0 +1,182 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 316701108,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.025,
+            "threshold": 0.3009,
+            "high_chance": 0.95,
+            "default_state": {
+              "Name": "minecraft:blue_orchid"
+            },
+            "low_states": [
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              },
+              {
+                "Name": "minecraft:blue_orchid"
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              },
+              {
+                "Name": "natures_spirit:begonia"
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air"
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:grass_block",
+                  "minecraft:podzol",
+                  "minecraft:moss_block"
+                ],
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tries": 32,
+    "xz_spread": 2,
+    "y_spread": 3
+  }
+}

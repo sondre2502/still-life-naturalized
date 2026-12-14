@@ -238,7 +238,8 @@
     "natures_spirit:flower_fir_placed": ["boreal_forest"],
     "natures_spirit:flower_tropical_woods": ["tropical_forest"],
     "natures_spirit:flower_xeric": ["mediterranean", "shrub_arid"],
-    "natures_spirit:rooted_desert_turnip_placed": ["desert_core"]
+    "natures_spirit:rooted_desert_turnip_placed": ["desert_core"],
+    "natures_spirit:alluaudia_placed": {"sets": ["savanna"], "keep": 0.5}
   },
   "patches": [],
   "include_ambiguous": [],

@@ -7,7 +7,7 @@
         "config": {
           "to_place": {
             "type": "minecraft:noise_threshold_provider",
-            "seed": 4005647787,
+            "seed": 844433704,
             "noise": {
               "firstOctave": 0,
               "amplitudes": [

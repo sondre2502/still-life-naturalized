@@ -66,6 +66,14 @@
               "minecraft:gravel",
               "minecraft:dirt",
               "minecraft:grass_block",
+              "minecraft:stone",
+              "minecraft:granite",
+              "minecraft:diorite",
+              "minecraft:andesite",
+              "minecraft:tuff",
+              "minecraft:calcite",
+              "minecraft:deepslate",
+              "minecraft:smooth_basalt",
               "natures_spirit:sandy_soil"
             ]
           }

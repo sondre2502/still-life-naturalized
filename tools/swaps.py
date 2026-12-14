@@ -233,7 +233,8 @@ def plan_swaps(sl: Jar, pack: Path, cfg: dict, report: BlockReport | None, writt
             raise SystemExit(f"swaps.json {sw['id']}: mode must be 'patch' or 'tuft'")
         pairs = [(sw["from"], sw["to"])] + [(a["from"], a["to"]) for a in sw.get("also", [])]
         params = dict(defaults[mode], **sw.get("drift", {}))
-        seed = int(hashlib.sha1(sw["id"].encode()).hexdigest()[:8], 16)
+        # a tall partner (tall grass, large fern) takes its short plant's seed so both grow in the same drifts
+        seed = int(hashlib.sha1(sw.get("seed_from", sw["id"]).encode()).hexdigest()[:8], 16)
         rel = f"still_life/worldgen/configured_feature/{feature}.json"
         src = cur.read(rel)
         new, count = _drift(src, pairs, report, params, seed)

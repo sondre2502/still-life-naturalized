@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "still_life:alpine_tundra",
+    "still_life:barren_tundra",
+    "still_life:boreal_alpine_tundra",
+    "still_life:lush_tundra",
+    "still_life:wooded_tundra"
+  ],
+  "features": [
+    "still_life_naturalized:extras/red_tundra_moss",
+    "natures_spirit:patch_tundra_red_vegetation"
+  ],
+  "step": "vegetal_decoration"
+}

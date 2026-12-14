@@ -10,13 +10,15 @@
     "geology: overrides merged into tools/geology.json for this edition.",
     "geology.bridge_heights: true = Still Life's heights (surface rule y_above, feature height ranges) are written with the Still Life x FTF bridge's",
     "  datapack types (bridge 2.1+), which resolve them in each world through the bridge's measured height curve, so they follow any",
-    "  FreeTerraForged preset; band_remap (one preset's numbers baked in) is then not used. See tools/bridge.py."
+    "  FreeTerraForged preset; band_remap (one preset's numbers baked in) is then not used. See tools/bridge.py.",
+    "  Off since 1.2.0: FreeTerraForged 1.0.0016 only accepts vanilla surface-rule conditions in packs over Still Life (every chunk",
+    "  failed at the surface step), and bridge 3.0.0 dropped the types."
   ],
   "default": "ftf",
   "ftf": {
     "title": "FreeTerraForged edition",
     "noise_settings": "mod_data",
-    "geology": {"band_remap": {"enabled": false}, "bridge_heights": true}
+    "geology": {"band_remap": {"enabled": true}}
   },
   "lithosphere": {
     "title": "Lithosphere edition",

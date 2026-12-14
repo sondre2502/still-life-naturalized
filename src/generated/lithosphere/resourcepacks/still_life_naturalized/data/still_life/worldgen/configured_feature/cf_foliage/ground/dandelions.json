@@ -6,10 +6,144 @@
         "type": "minecraft:simple_block",
         "config": {
           "to_place": {
-            "type": "minecraft:simple_state_provider",
-            "state": {
+            "type": "minecraft:noise_threshold_provider",
+            "seed": 2359699467,
+            "noise": {
+              "firstOctave": 0,
+              "amplitudes": [
+                1.0
+              ]
+            },
+            "scale": 0.025,
+            "threshold": 0.3009,
+            "high_chance": 0.95,
+            "default_state": {
               "Name": "minecraft:dandelion"
-            }
+            },
+            "low_states": [
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              },
+              {
+                "Name": "minecraft:dandelion"
+              }
+            ],
+            "high_states": [
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              },
+              {
+                "Name": "natures_spirit:marigold"
+              }
+            ]
           }
         }
       },

@@ -1,0 +1,19 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "still_life:evergreen_taiga",
+    "still_life:fen",
+    "still_life:frozen_muskeg",
+    "still_life:pine_woods",
+    "still_life:pinelands",
+    "still_life:scorched_taiga",
+    "still_life:snowy_muskeg",
+    "still_life:temperate_mixed_forest"
+  ],
+  "features": [
+    "still_life:pf_foliage/trees/fallen/fallen_stripped_spruce_log"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

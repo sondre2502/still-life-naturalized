@@ -103,7 +103,8 @@ def write_tree_pack(plans, comps, fallen_plan, scoped_plan, pack: Path):
     ns = PACK_NAMESPACE
     for d in (pack / "data/still_life", pack / f"data/{ns}/neoforge/biome_modifier/fallen",
               pack / f"data/{ns}/worldgen/configured_feature/trees", pack / f"data/{ns}/worldgen/configured_feature/fallen",
-              pack / f"data/{ns}/worldgen/configured_feature/scoped", pack / f"data/{ns}/worldgen/placed_feature/fallen",
+              pack / f"data/{ns}/worldgen/configured_feature/scoped", pack / f"data/{ns}/worldgen/configured_feature/ns_shapes",
+              pack / f"data/{ns}/worldgen/placed_feature/fallen",
               pack / f"data/{ns}/worldgen/placed_feature/scoped"):
         if d.exists():
             shutil.rmtree(d)

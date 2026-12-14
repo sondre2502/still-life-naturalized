@@ -15,7 +15,7 @@
               ]
             },
             "scale": 0.045,
-            "threshold": 0.3109,
+            "threshold": 0.2023,
             "high_chance": 0.8,
             "default_state": {
               "Name": "minecraft:short_grass"
@@ -80,6 +80,9 @@
               },
               {
                 "Name": "natures_spirit:oat_grass"
+              },
+              {
+                "Name": "natures_spirit:melic_grass"
               }
             ],
             "high_states": [
@@ -120,28 +123,28 @@
                 "Name": "natures_spirit:oat_grass"
               },
               {
-                "Name": "natures_spirit:oat_grass"
+                "Name": "natures_spirit:melic_grass"
               },
               {
-                "Name": "natures_spirit:oat_grass"
+                "Name": "natures_spirit:melic_grass"
               },
               {
-                "Name": "natures_spirit:oat_grass"
+                "Name": "natures_spirit:melic_grass"
               },
               {
-                "Name": "natures_spirit:oat_grass"
+                "Name": "natures_spirit:melic_grass"
               },
               {
-                "Name": "natures_spirit:oat_grass"
+                "Name": "natures_spirit:melic_grass"
               },
               {
-                "Name": "natures_spirit:oat_grass"
+                "Name": "natures_spirit:melic_grass"
               },
               {
-                "Name": "natures_spirit:oat_grass"
+                "Name": "natures_spirit:melic_grass"
               },
               {
-                "Name": "natures_spirit:oat_grass"
+                "Name": "natures_spirit:melic_grass"
               }
             ]
           }

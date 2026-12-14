@@ -28,7 +28,7 @@
       },
       {
         "type": "minecraft:shelf_mushroom",
-        "probability": 0.5
+        "probability": 0.2
       }
     ],
     "log_length": {
