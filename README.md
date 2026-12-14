@@ -2,13 +2,16 @@
 
 Still Life's terrain and biomes, grown with Nature's Spirit wood, leaves, plants and stone. None of Nature's Spirit's own biomes are added. NeoForge 1.21.1.
 
+Built for the 1.21.1 backport of Still Life from [Jayzet's Discord](https://discord.gg/cba3Bpjyc7). The Modrinth release is for newer Minecraft versions.
+
 ## The mods
 
-- **Still Life**: by Jayzet. A worldgen datapack that replaces the Overworld with realistic terrain, biomes and trees, using vanilla blocks.
-- **Lithosphere**: by Jayzet. A worldgen datapack for more cinematic terrain. The Lithosphere version is for regular Still Life played with Lithosphere.
-- **Still Life FTF edition + bridge**: an unofficial Still Life edition for FreeTerraForged terrain, with the Still Life x FTF bridge placing its biomes on that terrain.
-- **Nature's Spirit**: by Team Hibiscus. Adds a lot of new wood, leaves, plants and stone, and its own biomes.
-- **VanillaBackport**: by BlackGear. Backports newer vanilla content; the poplars come from here.
+- **[Still Life](https://modrinth.com/datapack/still-life)**: by Jayzet. A worldgen datapack that replaces the Overworld with realistic terrain, biomes and trees, using vanilla blocks.
+- **[Lithosphere](https://modrinth.com/datapack/lithosphere)**: by Jayzet. A worldgen datapack for more cinematic terrain. Version 1.9+ needs [Lithostitched](https://modrinth.com/mod/lithostitched).
+- **[FreeTerraForged](https://modrinth.com/mod/freeterraforged)**: highly customizable terrain generation, the TerraForged lineage.
+- **Still Life FTF edition + bridge**: an unofficial Still Life edition for FreeTerraForged, with the Still Life x FTF bridge placing its biomes on that terrain. Part of [Lifeforged](https://github.com/jhurdme/lifeforged).
+- **[Nature's Spirit](https://modrinth.com/mod/natures-spirit)**: by Team Hibiscus. Adds a lot of new wood, leaves, plants and stone, and its own biomes.
+- **[VanillaBackport](https://modrinth.com/mod/vanillabackport)**: by BlackGear. Backports newer vanilla content; the poplars come from here.
 
 ## How it works
 
@@ -39,10 +42,10 @@ Trees, plants and stone are the same in both. Each version is built from its own
 | | Lithosphere | FreeTerraForged |
 |---|---|---|
 | Latest | 1.3.0 | 1.3.2 |
-| Still Life | Still Life | FTF edition ([Lifeforged](https://github.com/jhurdme/lifeforged)) |
-| Also needs | Lithosphere 1.8+ | Still Life x FTF bridge 3.0+, FreeTerraForged 1.0.0014+ |
+| Still Life | 1.21.1 backport ([Jayzet's Discord](https://discord.gg/cba3Bpjyc7)) | FTF edition ([Lifeforged](https://github.com/jhurdme/lifeforged)) |
+| Also needs | [Lithosphere](https://modrinth.com/datapack/lithosphere) 1.8+ ([Lithostitched](https://modrinth.com/mod/lithostitched) for 1.9+) | Still Life x FTF bridge 3.0+, [FreeTerraForged](https://modrinth.com/mod/freeterraforged) 1.0.0014+ |
 
-Both need Nature's Spirit 2.3.2+ and VanillaBackport 1.2+.
+Both need [Nature's Spirit](https://modrinth.com/mod/natures-spirit) 2.3.2+ and [VanillaBackport](https://modrinth.com/mod/vanillabackport) 1.2+.
 
 Download from [Releases](https://github.com/sondre2502/still-life-naturalized/releases).
 
@@ -52,7 +55,7 @@ Download from [Releases](https://github.com/sondre2502/still-life-naturalized/re
 2. In `config/natures_spirit-common.toml`, set everything under `[datapack]` to `false`.
 3. Create a new world. Only new chunks are affected.
 
-Works with Lithostitched. Not compatible with TerraBlender.
+Works with [Lithostitched](https://modrinth.com/mod/lithostitched). Not compatible with [TerraBlender](https://modrinth.com/mod/terrablender).
 
 ## Bugs and suggestions
 
