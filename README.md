@@ -4,6 +4,23 @@ Still Life's terrain and biomes, grown with Nature's Spirit wood, leaves, plants
 
 ![Still Life tree shapes with Nature's Spirit leaves](docs/img/maple_aspen_autumn.png)
 
+## What it does
+
+- **Trees.** Still Life's tree shapes grow Nature's Spirit wood and leaves: fir, redwood, aspen, larch, cypress, olive, willow, cedar, mahogany, wisteria and more, with matching fallen logs.
+- **Bark.** Pines get redwood bark, gumbo limbo red peeling bark, teak mahogany, maples maple bark. Black and balsam poplars (VanillaBackport) in prairies, birch woods and along rivers.
+- **Plants.** Lavender, heather, foxglove, bluebells, carnations, tiger lilies, marigolds, bearberries, oat and melic grass, beach grass, shiitake and succulents, in natural patches.
+- **Tundra and savanna.** Red moss with bitter sprouts and bearberries; the odd alluaudia.
+- **Rivers.** Reeds, cattails, river flowers and the odd willow or poplar on the banks.
+- **Mushrooms.** Shelf mushrooms and polypores on old and dead trees.
+- **Stone.** Still Life's terracotta rock becomes kaolin, chert and travertine, with chalk on coastal cliffs. Chert has its own ores.
+
+## Differences
+
+Trees, plants and stone are the same in both. Each version is built from its own Still Life, so it only differs in what fits that terrain:
+
+- **Lithosphere:** for Still Life on Lithosphere terrain. Keeps Nature's Spirit's biomes out even with Lithostitched installed.
+- **FreeTerraForged:** for the Still Life FTF edition (Lifeforged). Keeps that edition's salt lakes, aspen swamps, river beds and snow fixes, and fits the rock layers to FTF's terrain heights.
+
 ## Versions
 
 | | Lithosphere | FreeTerraForged |
