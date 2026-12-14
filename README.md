@@ -8,9 +8,9 @@ Still Life's terrain and biomes, grown with Nature's Spirit wood, leaves, plants
 
 | | Lithosphere | FreeTerraForged |
 |---|---|---|
-| Jar | `-lithosphere.jar` | `-ftf.jar` |
-| Still Life | Lithosphere | FTF edition 0.3.6-ftf ([Lifeforged](https://github.com/jhurdme/lifeforged)) |
-| Also needs | | Still Life x FTF bridge 5.0+, FreeTerraForged 1.0.0027+ |
+| Latest | 1.3.0 | 1.3.2 |
+| Still Life | Still Life | FTF edition ([Lifeforged](https://github.com/jhurdme/lifeforged)) |
+| Also needs | Lithosphere 1.8+ | Still Life x FTF bridge 3.0+, FreeTerraForged 1.0.0014+ |
 
 Both need Nature's Spirit 2.3.2+ and VanillaBackport 1.2+.
 
