@@ -1,0 +1,11 @@
+name: Suggestion
+description: A plant, tree, block or placement you'd like to see
+labels: [suggestion]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What, and where it should show up.
+    validations:
+      required: true
