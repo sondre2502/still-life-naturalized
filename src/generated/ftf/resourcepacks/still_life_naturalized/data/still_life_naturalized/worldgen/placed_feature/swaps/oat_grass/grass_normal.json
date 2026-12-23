@@ -13,6 +13,11 @@
       "heightmap": "WORLD_SURFACE_WG"
     },
     {
+      "type": "stilllife_ftf_bridge:terrain",
+      "wind_thinning": 0.35,
+      "ridge_thinning": 0.25
+    },
+    {
       "type": "minecraft:biome"
     }
   ]

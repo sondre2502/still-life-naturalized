@@ -13,6 +13,12 @@
       "heightmap": "WORLD_SURFACE_WG"
     },
     {
+      "type": "stilllife_ftf_bridge:terrain",
+      "prefer_facing": "north",
+      "facing_bias": 0.4,
+      "wind_thinning": 0.3
+    },
+    {
       "type": "minecraft:biome"
     }
   ]

@@ -41,23 +41,23 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "mr_still_life"
 type = "required"
-versionRange = "<% if (edition == 'ftf') { %>[0.3.6-ftf,)<% } else { %>[0.3,)<% } %>"
+versionRange = "[0.3,)"
 ordering = "AFTER"
 side = "BOTH"
 
 <% if (edition == 'ftf') { %>[[dependencies."${mod_id}"]]
 modId = "freeterraforged"
 type = "required"
-versionRange = "[1.0.0027,)"
+versionRange = "[1.0.0054,)"
 ordering = "AFTER"
 side = "BOTH"
 
-# 1.3.0 is generated from the Lifeforged Still Life FTF edition 0.3.6-ftf, made for the Lifeforged bridge 5.x
-# (https://github.com/jhurdme/lifeforged); older bridges belong to the 0.3-ftf setup (use Naturalized 1.2.x there)
+# Lifeforged (https://github.com/sondre2502/lifeforged_sondre) adapts the original Still Life 0.3 jar in memory from 6.1.0 on.
+# This edition's data is generated from that same adapted Still Life and uses Lifeforged's terrain filter, so it cannot load without it.
 [[dependencies."${mod_id}"]]
 modId = "stilllife_ftf_bridge"
-type = "optional"
-versionRange = "[5.0.0,)"
+type = "required"
+versionRange = "[6.1.0,)"
 ordering = "AFTER"
 side = "BOTH"
 <% } else { %>[[dependencies."${mod_id}"]]

@@ -1,0 +1,112 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "features": [
+      {
+        "chance": 0.2,
+        "feature": "still_life:pf_foliage/trees/spruce"
+      },
+      {
+        "chance": 0.2,
+        "feature": "still_life:pf_foliage/trees/spruce_large_noise"
+      },
+      {
+        "chance": 0.15,
+        "feature": "still_life:pf_foliage/trees/spruce_large"
+      },
+      {
+        "chance": 0.1,
+        "feature": "still_life:pf_foliage/trees/spruce_dead"
+      },
+      {
+        "chance": 0.3,
+        "feature": {
+          "feature": "still_life:cf_foliage/bushes/spruce_bush",
+          "placement": [
+            {
+              "type": "minecraft:rarity_filter",
+              "chance": 2
+            },
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:podzol",
+                      "minecraft:snow_block",
+                      "minecraft:rooted_dirt",
+                      "minecraft:dirt",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:powder_snow",
+                      "natures_spirit:sandy_soil"
+                    ],
+                    "offset": [
+                      0,
+                      -1,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "chance": 0.4,
+        "feature": {
+          "feature": "still_life:cf_foliage/bushes/spruce_bush",
+          "placement": [
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:podzol",
+                      "minecraft:snow_block",
+                      "minecraft:rooted_dirt",
+                      "minecraft:dirt",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:powder_snow",
+                      "natures_spirit:sandy_soil"
+                    ],
+                    "offset": [
+                      0,
+                      -1,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "default": "still_life:pf_foliage/trees/spruce"
+  }
+}

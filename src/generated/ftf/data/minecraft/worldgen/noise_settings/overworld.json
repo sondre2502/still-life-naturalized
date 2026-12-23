@@ -689,12 +689,10 @@
               "then_run": {
                 "type": "minecraft:condition",
                 "if_true": {
-                  "type": "minecraft:y_above",
-                  "add_stone_depth": false,
-                  "anchor": {
-                    "absolute": 52
-                  },
-                  "surface_depth_multiplier": 1
+                  "type": "minecraft:water",
+                  "offset": -11,
+                  "surface_depth_multiplier": 1,
+                  "add_stone_depth": false
                 },
                 "then_run": {
                   "type": "minecraft:sequence",
@@ -704,12 +702,10 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
-                          "add_stone_depth": false,
-                          "anchor": {
-                            "absolute": 63
-                          },
-                          "surface_depth_multiplier": 0
+                          "type": "minecraft:water",
+                          "offset": 0,
+                          "surface_depth_multiplier": 0,
+                          "add_stone_depth": false
                         }
                       },
                       "then_run": {
@@ -829,12 +825,10 @@
               "then_run": {
                 "type": "minecraft:condition",
                 "if_true": {
-                  "type": "minecraft:y_above",
-                  "add_stone_depth": false,
-                  "anchor": {
-                    "absolute": 52
-                  },
-                  "surface_depth_multiplier": 1
+                  "type": "minecraft:water",
+                  "offset": -11,
+                  "surface_depth_multiplier": 1,
+                  "add_stone_depth": false
                 },
                 "then_run": {
                   "type": "minecraft:sequence",
@@ -844,12 +838,10 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
-                          "add_stone_depth": false,
-                          "anchor": {
-                            "absolute": 63
-                          },
-                          "surface_depth_multiplier": 0
+                          "type": "minecraft:water",
+                          "offset": 0,
+                          "surface_depth_multiplier": 0,
+                          "add_stone_depth": false
                         }
                       },
                       "then_run": {
@@ -1006,12 +998,10 @@
               "then_run": {
                 "type": "minecraft:condition",
                 "if_true": {
-                  "type": "minecraft:y_above",
-                  "add_stone_depth": false,
-                  "anchor": {
-                    "absolute": 52
-                  },
-                  "surface_depth_multiplier": 1
+                  "type": "minecraft:water",
+                  "offset": -11,
+                  "surface_depth_multiplier": 1,
+                  "add_stone_depth": false
                 },
                 "then_run": {
                   "type": "minecraft:sequence",
@@ -1021,12 +1011,10 @@
                       "if_true": {
                         "type": "minecraft:not",
                         "invert": {
-                          "type": "minecraft:y_above",
-                          "add_stone_depth": false,
-                          "anchor": {
-                            "absolute": 63
-                          },
-                          "surface_depth_multiplier": 0
+                          "type": "minecraft:water",
+                          "offset": 0,
+                          "surface_depth_multiplier": 0,
+                          "add_stone_depth": false
                         }
                       },
                       "then_run": {

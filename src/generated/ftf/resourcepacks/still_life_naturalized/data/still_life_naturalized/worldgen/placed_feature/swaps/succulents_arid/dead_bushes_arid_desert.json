@@ -19,6 +19,24 @@
       "heightmap": "WORLD_SURFACE_WG"
     },
     {
+      "type": "stilllife_ftf_bridge:terrain",
+      "max_slope": 0.8,
+      "avoid_talus": [
+        "fresh",
+        "rock"
+      ],
+      "faces": [
+        "open",
+        "ledge"
+      ],
+      "treeline": [
+        -10.0,
+        4.0
+      ],
+      "treeline_ragged": 10.0,
+      "treeline_shelter": 15.0
+    },
+    {
       "type": "minecraft:biome"
     }
   ]

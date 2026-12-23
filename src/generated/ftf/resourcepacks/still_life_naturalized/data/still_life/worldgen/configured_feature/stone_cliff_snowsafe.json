@@ -1,0 +1,5429 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "tries": 90,
+    "xz_spread": 7,
+    "y_spread": 10,
+    "feature": {
+      "feature": {
+        "type": "minecraft:disk",
+        "config": {
+          "half_height": 3,
+          "radius": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 3,
+            "min_inclusive": 2
+          },
+          "state_provider": {
+            "fallback": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:stone"
+              }
+            },
+            "rules": [
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:granite",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:granite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:granite",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:granite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:granite",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:granite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:granite",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:granite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:granite",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:granite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:granite",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:granite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:diorite",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:diorite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:diorite",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:diorite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:diorite",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:diorite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:diorite",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:diorite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:diorite",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:diorite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:diorite",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:diorite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:andesite",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:andesite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:andesite",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:andesite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:andesite",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:andesite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:andesite",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:andesite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:andesite",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:andesite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:andesite",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:andesite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:deepslate",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:deepslate",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:deepslate",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:deepslate",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:deepslate",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:deepslate",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:tuff",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:tuff"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:tuff",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:tuff"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:tuff",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:tuff"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:tuff",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:tuff"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:tuff",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:tuff"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:tuff",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:tuff"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:basalt",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:basalt",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:basalt",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:basalt",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:basalt",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:basalt",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:smooth_basalt",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:smooth_basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:smooth_basalt",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:smooth_basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:smooth_basalt",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:smooth_basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:smooth_basalt",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:smooth_basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:smooth_basalt",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:smooth_basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:smooth_basalt",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:smooth_basalt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:stone",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:stone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:stone",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:stone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:stone",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:stone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:stone",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:stone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:stone",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:stone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:stone",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:stone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:yellow_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:yellow_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:yellow_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:yellow_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:yellow_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:yellow_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:yellow_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:yellow_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:yellow_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:yellow_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:yellow_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:yellow_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:brown_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:brown_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:brown_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:brown_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:brown_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:brown_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:orange_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:orange_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:orange_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:orange_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:orange_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:orange_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:orange_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:orange_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:orange_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:orange_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:orange_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:orange_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:red_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:red_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:red_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:red_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:red_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:red_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:red_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:red_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:red_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:red_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:red_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:red_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cyan_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cyan_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cyan_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cyan_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cyan_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cyan_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cyan_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cyan_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cyan_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cyan_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cyan_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cyan_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:blue_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:blue_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:blue_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:blue_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:blue_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:blue_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:blue_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:blue_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:blue_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:blue_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:blue_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:blue_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:green_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:green_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:green_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:green_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:green_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:green_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:green_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:green_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:green_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:green_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:green_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:green_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:white_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:white_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:white_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:white_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:white_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:white_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:white_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:white_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:white_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:white_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:white_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:white_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gray_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gray_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gray_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gray_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gray_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gray_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:light_gray_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:light_gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:light_gray_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:light_gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:light_gray_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:light_gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:light_gray_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:light_gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:light_gray_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:light_gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:light_gray_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:light_gray_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:black_terracotta",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:black_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:black_terracotta",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:black_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:black_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:black_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:black_terracotta",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:black_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:black_terracotta",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:black_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:black_terracotta",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:black_terracotta"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:calcite",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:calcite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:calcite",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:calcite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:calcite",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:calcite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:calcite",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:calcite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:calcite",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:calcite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:calcite",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:calcite"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:dripstone_block",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:dripstone_block"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:dripstone_block",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:dripstone_block"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:dripstone_block",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:dripstone_block"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:dripstone_block",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:dripstone_block"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:dripstone_block",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:dripstone_block"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:dripstone_block",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:dripstone_block"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobblestone",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobblestone",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobblestone",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobblestone",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobblestone",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobblestone",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:mossy_cobblestone",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:mossy_cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:mossy_cobblestone",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:mossy_cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:mossy_cobblestone",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:mossy_cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:mossy_cobblestone",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:mossy_cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:mossy_cobblestone",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:mossy_cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:mossy_cobblestone",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:mossy_cobblestone"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobbled_deepslate",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobbled_deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobbled_deepslate",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobbled_deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobbled_deepslate",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobbled_deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobbled_deepslate",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobbled_deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobbled_deepslate",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobbled_deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:cobbled_deepslate",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:cobbled_deepslate"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gravel",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gravel"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gravel",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gravel"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gravel",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gravel"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gravel",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gravel"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gravel",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gravel"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gravel",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gravel"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:brown_kaolin",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:brown_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:brown_kaolin",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:brown_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:brown_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:brown_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:brown_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:brown_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:brown_kaolin",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:brown_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:brown_kaolin",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:brown_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:chert",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:chert"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:chert",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:chert"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:chert",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:chert"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:chert",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:chert"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:chert",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:chert"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:chert",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:chert"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:gray_kaolin",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:gray_kaolin",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:gray_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:gray_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:gray_kaolin",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:gray_kaolin",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:kaolin",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:kaolin",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:kaolin",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:kaolin",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:light_gray_kaolin",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:light_gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:light_gray_kaolin",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:light_gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:light_gray_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:light_gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:light_gray_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:light_gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:light_gray_kaolin",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:light_gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:light_gray_kaolin",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:light_gray_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:orange_kaolin",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:orange_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:orange_kaolin",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:orange_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:orange_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:orange_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:orange_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:orange_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:orange_kaolin",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:orange_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:orange_kaolin",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:orange_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:red_kaolin",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:red_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:red_kaolin",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:red_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:red_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:red_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:red_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:red_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:red_kaolin",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:red_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:red_kaolin",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:red_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:travertine",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:travertine",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:travertine",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:travertine",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:travertine",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:travertine",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_chalk",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_chalk"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_chalk",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_chalk"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_chalk",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_chalk"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_chalk",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_chalk"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_chalk",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_chalk"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_chalk",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_chalk"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_kaolin",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_kaolin",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_kaolin",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:white_kaolin",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:white_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:yellow_kaolin",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:yellow_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:yellow_kaolin",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:yellow_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:yellow_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:yellow_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:yellow_kaolin",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:yellow_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:yellow_kaolin",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:yellow_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:yellow_kaolin",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:yellow_kaolin"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:cobbled_travertine",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:cobbled_travertine",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:cobbled_travertine",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:cobbled_travertine",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:cobbled_travertine",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:cobbled_travertine",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:mossy_cobbled_travertine",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:mossy_cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:mossy_cobbled_travertine",
+                  "offset": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:mossy_cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:mossy_cobbled_travertine",
+                  "offset": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:mossy_cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:mossy_cobbled_travertine",
+                  "offset": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:mossy_cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:mossy_cobbled_travertine",
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:mossy_cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:mossy_cobbled_travertine",
+                  "offset": [
+                    0,
+                    -2,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:mossy_cobbled_travertine"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:sand",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:sand"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:gravel",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:gravel"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:red_sand",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:red_sand"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:podzol",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:podzol"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:coarse_dirt",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:coarse_dirt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:packed_mud",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:packed_mud"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:mud",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:mud"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:dirt",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:dirt"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:light_gray_concrete",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:light_gray_concrete"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:grass_block",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:grass_block"
+                  }
+                }
+              },
+              {
+                "if_true": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "natures_spirit:sandy_soil",
+                  "offset": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "natures_spirit:sandy_soil"
+                  }
+                }
+              }
+            ]
+          },
+          "target": {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:sand",
+              "minecraft:gravel",
+              "minecraft:red_sand",
+              "minecraft:podzol",
+              "minecraft:coarse_dirt",
+              "minecraft:packed_mud",
+              "minecraft:mud",
+              "minecraft:dirt",
+              "minecraft:light_gray_concrete",
+              "minecraft:grass_block",
+              "natures_spirit:sandy_soil"
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:any_of",
+            "predicates": [
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -2,
+                      -3,
+                      -2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      1,
+                      -1,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      2,
+                      -3,
+                      -2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -1,
+                      -1,
+                      1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -2,
+                      -3,
+                      2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      1,
+                      -1,
+                      1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      2,
+                      -3,
+                      2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -1,
+                      -3,
+                      -2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      1,
+                      -1,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      1,
+                      -3,
+                      -2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -1,
+                      -1,
+                      1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -1,
+                      -3,
+                      2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      1,
+                      -1,
+                      1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      1,
+                      -3,
+                      2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -2,
+                      -3,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      1,
+                      -1,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      2,
+                      -3,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -1,
+                      -1,
+                      1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -2,
+                      -3,
+                      1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      1,
+                      -1,
+                      1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      2,
+                      -3,
+                      1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      -1,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      -3,
+                      -2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -1,
+                      -1,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -2,
+                      -3,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      -1,
+                      1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      -3,
+                      2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      -1,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      -3,
+                      -2
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      1,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:stone",
+                      "minecraft:andesite",
+                      "minecraft:deepslate",
+                      "minecraft:granite",
+                      "minecraft:diorite",
+                      "minecraft:terracotta",
+                      "minecraft:cyan_terracotta",
+                      "minecraft:white_terracotta",
+                      "minecraft:light_gray_terracotta",
+                      "minecraft:gray_terracotta",
+                      "minecraft:black_terracotta",
+                      "minecraft:brown_terracotta",
+                      "minecraft:red_terracotta",
+                      "minecraft:orange_terracotta",
+                      "minecraft:yellow_terracotta",
+                      "minecraft:tuff",
+                      "minecraft:calcite",
+                      "minecraft:deepslate",
+                      "minecraft:basalt",
+                      "minecraft:smooth_basalt",
+                      "minecraft:blackstone",
+                      "minecraft:sandstone",
+                      "minecraft:red_sandstone",
+                      "minecraft:smooth_sandstone",
+                      "minecraft:smooth_red_sandstone",
+                      "natures_spirit:brown_kaolin",
+                      "natures_spirit:chert",
+                      "natures_spirit:gray_kaolin",
+                      "natures_spirit:kaolin",
+                      "natures_spirit:light_gray_kaolin",
+                      "natures_spirit:orange_kaolin",
+                      "natures_spirit:red_kaolin",
+                      "natures_spirit:travertine",
+                      "natures_spirit:white_chalk",
+                      "natures_spirit:white_kaolin",
+                      "natures_spirit:yellow_kaolin"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      -1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      1,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:stone",
+                      "minecraft:andesite",
+                      "minecraft:deepslate",
+                      "minecraft:granite",
+                      "minecraft:diorite",
+                      "minecraft:terracotta",
+                      "minecraft:cyan_terracotta",
+                      "minecraft:white_terracotta",
+                      "minecraft:light_gray_terracotta",
+                      "minecraft:gray_terracotta",
+                      "minecraft:black_terracotta",
+                      "minecraft:brown_terracotta",
+                      "minecraft:red_terracotta",
+                      "minecraft:orange_terracotta",
+                      "minecraft:yellow_terracotta",
+                      "minecraft:tuff",
+                      "minecraft:calcite",
+                      "minecraft:deepslate",
+                      "minecraft:basalt",
+                      "minecraft:smooth_basalt",
+                      "minecraft:blackstone",
+                      "minecraft:sandstone",
+                      "minecraft:red_sandstone",
+                      "minecraft:smooth_sandstone",
+                      "minecraft:smooth_red_sandstone",
+                      "natures_spirit:brown_kaolin",
+                      "natures_spirit:chert",
+                      "natures_spirit:gray_kaolin",
+                      "natures_spirit:kaolin",
+                      "natures_spirit:light_gray_kaolin",
+                      "natures_spirit:orange_kaolin",
+                      "natures_spirit:red_kaolin",
+                      "natures_spirit:travertine",
+                      "natures_spirit:white_chalk",
+                      "natures_spirit:white_kaolin",
+                      "natures_spirit:yellow_kaolin"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      1
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      1,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:stone",
+                      "minecraft:andesite",
+                      "minecraft:deepslate",
+                      "minecraft:granite",
+                      "minecraft:diorite",
+                      "minecraft:terracotta",
+                      "minecraft:cyan_terracotta",
+                      "minecraft:white_terracotta",
+                      "minecraft:light_gray_terracotta",
+                      "minecraft:gray_terracotta",
+                      "minecraft:black_terracotta",
+                      "minecraft:brown_terracotta",
+                      "minecraft:red_terracotta",
+                      "minecraft:orange_terracotta",
+                      "minecraft:yellow_terracotta",
+                      "minecraft:tuff",
+                      "minecraft:calcite",
+                      "minecraft:deepslate",
+                      "minecraft:basalt",
+                      "minecraft:smooth_basalt",
+                      "minecraft:blackstone",
+                      "minecraft:sandstone",
+                      "minecraft:red_sandstone",
+                      "minecraft:smooth_sandstone",
+                      "minecraft:smooth_red_sandstone",
+                      "natures_spirit:brown_kaolin",
+                      "natures_spirit:chert",
+                      "natures_spirit:gray_kaolin",
+                      "natures_spirit:kaolin",
+                      "natures_spirit:light_gray_kaolin",
+                      "natures_spirit:orange_kaolin",
+                      "natures_spirit:red_kaolin",
+                      "natures_spirit:travertine",
+                      "natures_spirit:white_chalk",
+                      "natures_spirit:white_kaolin",
+                      "natures_spirit:yellow_kaolin"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      1,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:grass_block",
+                      "minecraft:sand",
+                      "minecraft:sandstone",
+                      "minecraft:snow_block",
+                      "minecraft:powder_snow",
+                      "minecraft:gravel",
+                      "minecraft:podzol",
+                      "minecraft:coarse_dirt",
+                      "minecraft:packed_mud",
+                      "minecraft:mud",
+                      "minecraft:dirt",
+                      "natures_spirit:sandy_soil"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      1,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:stone",
+                      "minecraft:andesite",
+                      "minecraft:deepslate",
+                      "minecraft:granite",
+                      "minecraft:diorite",
+                      "minecraft:terracotta",
+                      "minecraft:cyan_terracotta",
+                      "minecraft:white_terracotta",
+                      "minecraft:light_gray_terracotta",
+                      "minecraft:gray_terracotta",
+                      "minecraft:black_terracotta",
+                      "minecraft:brown_terracotta",
+                      "minecraft:red_terracotta",
+                      "minecraft:orange_terracotta",
+                      "minecraft:yellow_terracotta",
+                      "minecraft:tuff",
+                      "minecraft:calcite",
+                      "minecraft:deepslate",
+                      "minecraft:basalt",
+                      "minecraft:smooth_basalt",
+                      "minecraft:blackstone",
+                      "minecraft:sandstone",
+                      "minecraft:red_sandstone",
+                      "minecraft:smooth_sandstone",
+                      "minecraft:smooth_red_sandstone",
+                      "natures_spirit:brown_kaolin",
+                      "natures_spirit:chert",
+                      "natures_spirit:gray_kaolin",
+                      "natures_spirit:kaolin",
+                      "natures_spirit:light_gray_kaolin",
+                      "natures_spirit:orange_kaolin",
+                      "natures_spirit:red_kaolin",
+                      "natures_spirit:travertine",
+                      "natures_spirit:white_chalk",
+                      "natures_spirit:white_kaolin",
+                      "natures_spirit:yellow_kaolin"
+                    ]
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      -1,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:air",
+                      "minecraft:snow",
+                      "minecraft:water"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "blocks": [
+                      "minecraft:light_gray_concrete"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

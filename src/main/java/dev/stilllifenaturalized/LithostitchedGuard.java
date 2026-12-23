@@ -20,7 +20,8 @@ import org.slf4j.Logger;
  */
 final class LithostitchedGuard {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final String NS_PACKAGE = "net.hibiscus.naturespirit.";
+    // net.hibiscus.naturespirit up to Nature's Spirit 2.3, net.hibiscus.natures_spirit from 2.4
+    private static final String NS_PACKAGE = "net.hibiscus.";
     private static final String[] EVENTS = {
             "dev.worldgen.lithostitched.api.event.AddRegionsEvent",
             "dev.worldgen.lithostitched.api.event.AddBiomeInjectorsEvent",
